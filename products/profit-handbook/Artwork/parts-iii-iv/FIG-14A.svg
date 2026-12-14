@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390" role="img" aria-labelledby="title desc">
+<title id="title">Compare quotes on the same scope</title><desc id="desc">A $4,000 tile quote becomes $4,750 after $480 of labor and $270 of supplies, compared with $4,600 for the complete scope.</desc>
+<rect x="0" y="0" width="900" height="390" rx="0" fill="#FAFCFF"/>
+<rect x="0" y="0" width="900" height="6" rx="0" fill="#164D93"/>
+<text x="30" y="39" fill="#164D93" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">FIG-14A</text>
+<text x="30" y="77" fill="#172D43" font-family="Liberation Sans, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="start">Compare quotes on the same scope</text>
+<text x="30" y="145.0" fill="#172D43" font-family="Liberation Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start">Prep included</text>
+<rect x="265" y="126.0" width="465" height="23" rx="4" fill="#EBF2FA"/>
+<rect x="265" y="126.0" width="427.8" height="23" rx="4" fill="#00645F"/>
+<text x="865" y="145.0" fill="#172D43" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="end">$4,600</text>
+<text x="30" y="240.0" fill="#172D43" font-family="Liberation Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start">Prep excluded; normalized</text>
+<rect x="265" y="221.0" width="465" height="23" rx="4" fill="#EBF2FA"/>
+<rect x="265" y="221.0" width="441.8" height="23" rx="4" fill="#164D93"/>
+<text x="865" y="240.0" fill="#172D43" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="end">$4,750</text>
+<line x1="30" y1="338" x2="870" y2="338" stroke="#B8C9DA" stroke-width="2"/>
+<text x="30" y="367" fill="#46617D" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Normalized: $4,000 subcontractor quote + $480 internal labor + $270 supplies.</text>
+</svg>

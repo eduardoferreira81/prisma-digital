@@ -1,0 +1,4 @@
+codespell 2.4.1, local run with clear,rare,en-GB_to_en-US dictionaries.
+Scope: 27 chapter Markdown files, front matter, appendices, notes,
+Toolkit Guide and English commercial draft. No files transmitted.
+Exit 0, no flagged tokens in this narrowly scoped run. Not a grammar or style guarantee.

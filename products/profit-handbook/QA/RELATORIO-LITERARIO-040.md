@@ -1,0 +1,11 @@
+# Relatório literário · 0.4.0
+
+A 0.4.0 preserva as seis partes, 27 capítulos e quatro casos. A prova não foi expandida por meta de volume. Foram preservados o subtítulo, a autoria institucional e a abordagem de seguir o trabalho da estimativa até a análise do dinheiro e da capacidade.
+
+O primeiro bloco passou a nomear quem fez o quê, onde os números saíram dos trilhos e qual comparação realmente testa a hipótese. No cap. 1, a empresa de Ben enfrenta caixa apertado, ainda que tenha trabalho; a revisão troca diagnósticos gerais por preço inicial, execução, recebimentos e capacidade não usada. No cap. 10, os modelos de cobrança ganham transições que deixam claro quem carrega cada risco. No cap. 11, o custo adicional de um encaixe no roteiro e a contribuição da visita deslocada são alternativas contadas sob premissas explícitas.
+
+O segundo bloco foi editado para deixar as decisões de Maya, Ben e Denise pertencerem aos personagens. A narrativa de West Alder mantém as datas de observação e a deterioração da margem sem substituir estimativa por caixa. No caso dos dois extras assinados, emitir a fatura muda o que está aberto, não faz dinheiro entrar no mesmo instante. No cap. 27, o último movimento não promete um resultado após 30 dias; compara mudanças observáveis e razões para tomar outra medição.
+
+Confrontamos os nomes completos e os nomes das três empresas em ambas as provas. Os casos não partem de pressuposto uniforme de sucesso. O livro mantém os limites dos estudos fictícios e não mistura trabalho adicional de Denise, o reparo de Ben, West Alder e os projetos independentes de Maya. Mudanças de estilo não rebatizaram empresas nem fundiram linhas do tempo. Os resultados financeiros permanecem verificáveis no relatório C.
+
+A voz foi mantida direta em cenas e exercícios. Listas foram preservadas nos usos de consulta (cotação, fórmulas e revisão). Passagens que convertiam observação em ordem passaram a expor escolhas e efeitos. Forçar a mesma construção em todos os finais de capítulo, simplificar terminologia que diferencia estágios de caixa ou prescrever uma prática universal foram opções rejeitadas. Sem parecer humano nativo ou avaliação independente desta versão, não se atribui nota à edição.

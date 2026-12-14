@@ -1,0 +1,4 @@
+The-Small-Contractors-Profit-Handbook-Release-Candidate-0.4.1.pdf: 149 pages; full-cover 7x10in source pixels identical; metadata 0.4.1.
+Handbook-Reading-Sample-PRIVATE.pdf: 13 pages; full-cover 7x10in source pixels identical; metadata 0.4.1.
+EPUB: source PNG embedded byte-for-byte, correct manifest cover designation and edition metadata.
+Rendered differences versus frozen 0.4.0; pages: [1, 2, 4, 136, 137]

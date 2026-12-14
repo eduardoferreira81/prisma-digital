@@ -1,0 +1,15 @@
+# Notes and Selected Reading {#notes}
+
+The examples are original, fictional management models. The sources below support specific concepts. They do not supply the characters, job records, dollar amounts, contract terms, or business outcomes.
+
+1. **Financial statements and working capital (Chapters 2, 17, and 20).** U.S. Securities and Exchange Commission, [Beginners’ Guide to Financial Statements](https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements). The guide explains the distinction between income and cash-flow statements and the conventional definition of working capital. The book's cash forecast is an operating schedule, not a substitute for formal statements.
+2. **Break-even modeling (Chapter 7).** U.S. Small Business Administration, [Plan your business: break-even analysis](https://www.sba.gov/counseling/plan-your-business/). A break-even estimate depends on the cost behavior and sales assumptions used, which are especially important for a business with mixed job types.
+3. **Labor compensation (Chapter 5).** U.S. Bureau of Labor Statistics, [Employer Costs for Employee Compensation](https://www.bls.gov/ecec/). The series separates wages and salaries from benefits and uses hours worked; its denominator is not a contractor's recoverable hours.
+4. **Owner withdrawals (Chapters 3 and 5).** Internal Revenue Service, [Publication 334, Tax Guide for Small Business](https://www.irs.gov/publications/p334), 2025 edition, written for individuals who use Schedule C. The book's internal owner-labor allowance is a pricing assumption, not an instruction to process payroll or claim a deduction.
+5. **Scope, risk, and updating against actuals (Chapters 9, 10, 15, and 16).** U.S. Government Accountability Office, [Cost Estimating and Assessment Guide](https://www.gao.gov/products/gao-20-195g), GAO-20-195G, March 12, 2020. The book adapts general estimating concepts; procurement guidance and government program requirements are not prescriptions for small construction businesses.
+6. **Local contracting rules (Chapters 12 and 18).** California Contractors State License Board, [Learn About Home Improvement Contracts](https://www.cslb.ca.gov/Consumers/Hire_A_Contractor/Home_Improvement_Contracts/What_Is_A_Contract.aspx). California’s rules illustrate why the applicable local requirements matter. The book does not apply those rules to its fictional projects.
+7. **Further sector-specific reading.** Shawn Van Dyke, *Profit First for Contractors*; Michael C. Stone, *Markup & Profit: A Contractor’s Guide Revisited*; Thomas C. Schleifer and Aaron B. Cohen, *The Business of Construction Contracting: Schleifer’s Guide to Financial Success* (Wiley, 2025). These are separate works, not affiliated with or endorsing Prisma Digital.
+
+Public sources accessed December 12, 2026. See the separate evidence register for attribution, scope, and review notes.
+
+For a model you can populate with your own records, see the [decision ledger](#decision-ledger) for a model you can populate from your own evidence.

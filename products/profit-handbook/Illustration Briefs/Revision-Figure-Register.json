@@ -1,0 +1,68 @@
+[
+  {
+    "ch": 8,
+    "id": "F08-R2",
+    "title": "One discount, two different decisions",
+    "caption": "Discounting the original scope removes $960 of the planned result; selling a smaller scope at the same lower price leaves $2,850 after assigned overhead.",
+    "alt": "Result after overhead: original full scope $3,000; discounted full scope $2,040; narrower scope at the discounted price $2,850.",
+    "kind": "currency",
+    "labels": [
+      "Full scope, original price",
+      "Full scope, lower price",
+      "Narrower scope, lower price"
+    ],
+    "values": [
+      3000,
+      2040,
+      2850
+    ],
+    "placement": "Alternative for the same booking window"
+  },
+  {
+    "ch": 17,
+    "id": "F17-R2",
+    "title": "Two jobs share one bank balance",
+    "caption": "Staggering the second job by one week reduces the low point, but even the staggered schedule breaches the $1,500 cash floor.",
+    "alt": "Weeks 0–4, same start: $9,000, $3,500, negative $2,500, $3,000, $11,000. Weeks 0–5, staggered start: $9,000, $5,000, negative $500, $1,500, $7,000, $10,000.",
+    "kind": "line",
+    "labels": [
+      "Both start in week 1",
+      "B starts one week later"
+    ],
+    "values": [
+      [
+        9000,
+        3500,
+        -2500,
+        3000,
+        11000
+      ],
+      [
+        9000,
+        5000,
+        -500,
+        1500,
+        7000,
+        10000
+      ]
+    ],
+    "placement": "Week | A receipts"
+  },
+  {
+    "ch": 23,
+    "id": "F23-R2",
+    "title": "Fewer sales, more contribution per quote",
+    "caption": "At constant modeled variable cost, the higher price increases contribution per eligible quote, despite the lower completion count. The comparison does not establish a causal demand response.",
+    "alt": "Earlier price: 25 of 40 jobs, $112.50 contribution per eligible quote. Higher price: 20 of 40 jobs, $120.00 contribution per eligible quote.",
+    "kind": "currency",
+    "labels": [
+      "Earlier: 25 of 40",
+      "Higher: 20 of 40"
+    ],
+    "values": [
+      112.5,
+      120
+    ],
+    "placement": "## What fewer jobs can tell you"
+  }
+]

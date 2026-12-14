@@ -1,0 +1,3 @@
+27 matched chapter headings; six part openers same leaf as first chapter; 12 fiction/financial/version sentinels in both outputs.
+44 distinct image IDs with printed captions and alternate text. Quantitative and qualitative figure pixels unchanged from 0.3.0.
+PDF tag tree, marked state and en-US language found; not PDF/UA certification.

@@ -1,0 +1,190 @@
+[
+  {
+    "ch": 21,
+    "id": "F21-01",
+    "title": "The biggest customer did not contribute most",
+    "caption": "After attributable service costs and before shared overhead, Juniper made the larger contribution.",
+    "alt": "Bay Street sold $36,000 and contributed $4,000. Juniper sold $24,000 and contributed $7,200.",
+    "kind": "currency",
+    "values": [
+      36000,
+      24000,
+      4000,
+      7200
+    ],
+    "labels": [
+      "Bay Street revenue",
+      "Juniper revenue",
+      "Bay Street contribution",
+      "Juniper contribution"
+    ]
+  },
+  {
+    "ch": 22,
+    "id": "F22-01",
+    "title": "Two bids, one 80-hour lead opening",
+    "caption": "A smaller commitment can preserve scarce lead time and working cash.",
+    "alt": "Upgrade: 80 hours, $5,800 contribution and $7,000 peak cash deficit. Visits: 44 booked hours, 36 available, $4,300 contribution and $2,000 deficit.",
+    "kind": "hour",
+    "values": [
+      80,
+      44,
+      5800,
+      4300,
+      7000,
+      2000
+    ],
+    "labels": [
+      "Upgrade hours",
+      "Visit hours",
+      "Upgrade contribution",
+      "Visit contribution",
+      "Upgrade peak deficit",
+      "Visit peak deficit"
+    ]
+  },
+  {
+    "ch": 23,
+    "id": "F23-01",
+    "title": "At a higher price, count two thresholds",
+    "caption": "Operating break-even and preserving the previous $1,500 profit are different thresholds.",
+    "alt": "At $540 per job, costs assumed unchanged, break-even is 12.5 modeled jobs. Matching $1,500 operating profit takes 18.75. Whole-job thresholds: 13 and 19.",
+    "kind": "line",
+    "values": [
+      240,
+      3000,
+      12.5,
+      18.75,
+      13,
+      19
+    ],
+    "labels": [
+      "contribution per job",
+      "fixed costs",
+      "break-even modeled jobs",
+      "preserve result modeled jobs",
+      "break-even whole jobs",
+      "preserve result whole jobs"
+    ]
+  },
+  {
+    "ch": 24,
+    "id": "F24-01",
+    "title": "Growth changes what overhead has to recover",
+    "caption": "At $80,000 in revenue, the larger operation earns less operating profit than it did at $60,000.",
+    "alt": "Existing capacity: $15,000 fixed and $6,000 operating result. Slow expansion: $23,500 fixed and $2,100 result. Stronger expansion: $23,500 fixed and $6,900 result.",
+    "kind": "currency",
+    "values": [
+      15000,
+      23500,
+      23500,
+      6000,
+      2100,
+      6900
+    ],
+    "labels": [
+      "Existing fixed",
+      "Slow ramp fixed",
+      "Stronger demand fixed",
+      "Existing result",
+      "Slow ramp result",
+      "Stronger demand result"
+    ]
+  },
+  {
+    "ch": 25,
+    "id": "F25-01",
+    "title": "The part fits; the fastener pattern does not",
+    "caption": "The incompatible mounting pattern added one short return visit.",
+    "alt": "The existing plate shows two fastening points on a common centerline. The replacement shows two fastening points offset from it.",
+    "kind": "diagram",
+    "values": [],
+    "labels": []
+  },
+  {
+    "ch": 25,
+    "id": "F25-02",
+    "title": "A remodel’s cash gap can reopen",
+    "caption": "The remodel finishes with $4,450 of job cash but first needs up to $7,550.",
+    "alt": "Opening $0; booked $8,000; staged −$5,000; progress paid $9,000; remaining costs paid −$7,550; cutoff $4,450.",
+    "kind": "line",
+    "values": [
+      0,
+      8000,
+      -5000,
+      9000,
+      -7550,
+      4450
+    ],
+    "labels": [
+      "Opening",
+      "Booked",
+      "Staged",
+      "Progress paid",
+      "Costs paid",
+      "Cutoff"
+    ]
+  },
+  {
+    "ch": 25,
+    "id": "F25-03",
+    "title": "Earned revenue is not all billed or collected",
+    "caption": "Only $4,200 of the $6,000 still to collect is on issued invoices.",
+    "alt": "Earned $30,000 equals collected $24,000 plus billed and unpaid $4,200 plus earned and not billed $1,800.",
+    "kind": "currency",
+    "values": [
+      24000,
+      4200,
+      1800
+    ],
+    "labels": [
+      "Cash collected",
+      "Billed and unpaid",
+      "Earned, not billed"
+    ]
+  },
+  {
+    "ch": 25,
+    "id": "F25-04",
+    "title": "The intervention reduced a loss; it did not erase it",
+    "caption": "The contractor spent $900 less on remaining work than forecast and still closed at a loss.",
+    "alt": "Incurred $16,000 plus forecast $10,600 gave $26,600. Actual remaining cost $9,700 gave $25,700. Contract price $24,000; initial cost estimate $18,000.",
+    "kind": "currency",
+    "values": [
+      16000,
+      10600,
+      9700,
+      24000,
+      18000
+    ],
+    "labels": [
+      "incurred at review",
+      "to finish forecast",
+      "to finish actual",
+      "contract",
+      "initial cost estimate"
+    ]
+  },
+  {
+    "ch": 26,
+    "id": "F26-01",
+    "title": "A receipt changes the week only if it arrives on time",
+    "caption": "Without the expected receipt, the near-term forecast shows a funding gap.",
+    "alt": "Opening cash $8,200 minus $11,400 due leaves −$3,200 confirmed-only; a $4,000 receipt first would leave $800.",
+    "kind": "currency",
+    "values": [
+      8200,
+      -11400,
+      -3200,
+      4000,
+      800
+    ],
+    "labels": [
+      "opening",
+      "scheduled payments",
+      "confirmed-only balance",
+      "expected receipt",
+      "balance if received first"
+    ]
+  }
+]

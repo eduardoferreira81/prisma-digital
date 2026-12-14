@@ -1,0 +1,7 @@
+# Limitações e gates externos · 0.4.0
+
+1. **Nota editorial:** 9,1/10 é o resultado preliminar da auditoria independente da 0.3.0, reportado pelo responsável. A 0.4.0 ainda não recebeu nota independente; 9,5/10 é meta, não alegação.
+2. **Revisão profissional jurídica:** obrigatória antes de publicar. Alcance de normas por jurisdição, comunicação de mudanças e pagamentos, licenças, marca, direitos em ativos e em contribuições assistidas por IA, política de erratas e descrição comercial devem ser examinados. A busca pública de similaridade não inclui concorrentes completos nem bases restritas. Os quatro exemplos não constituem aconselhamento. Não houve contratação ou envio a terceiros.
+3. **Plataformas nativas:** Excel e Google Sheets não testados para estes binários. LibreOfficeDev Calc foi usado para reabrir e recalcular; resultados não autorizam alegar menus, proteção, layout, importação ou compatibilidade nativos.
+4. **Dispositivos, impressão e acessibilidade:** verificação do EPUB em EPUBCheck e simulação Chromium não substituem Apple Books/Kobo/Kindle, leitor de tela ou auditoria PDF/UA. Sem prova de gráfica, sangria, papel ou encadernação. Índice clicável, sem remissivo físico palavra a página.
+5. **Liberação:** somente após revisão editorial independente, jurídica profissional e autorização expressa. Não há anúncio, catálogo alterado, compra ou despesa autorizada por este pacote.

@@ -10,7 +10,7 @@ Independent software, practical financial tools and editorial work. This is the 
 | [Prisma ChangeOrder](products/changeorder/) | 1.1.1 | Release candidate; native Windows validation pending. |
 | [Prisma Billable](products/billable/) | 0.3.0 | Release candidate; native Windows validation pending. |
 | [Field service management application](products/fieldops/) | 0.4.1 QA | Frozen QA candidate. FieldOps is an internal codename, not an approved commercial name. |
-| [The Small Contractor's Profit Handbook](products/profit-handbook/) | 0.4.1 RC | Editorial candidate; see product intake status. |
+| [The Small Contractor's Profit Handbook](products/profit-handbook/) | 0.4.1 RC | Editorial candidate; canonical PDF, EPUB and toolkits preserved. |
 | The Small Service Business Playbook | Unversioned | Planned; no complete manuscript verified. |
 
 [Full portfolio and roadmap](planning/PORTFOLIO.md) includes Prisma Core, Gaming, comics, romance lines and institutional materials.

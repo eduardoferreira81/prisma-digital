@@ -1,0 +1,19 @@
+body { line-height: 1.52; }
+h1 { line-height: 1.15; margin: 1.5em 0 0.75em; }
+h2, h3 { line-height: 1.2; margin-top: 1.4em; }
+p { margin: 0.75em 0; }
+blockquote { margin: 1em 1%; border-inline-start: 0.18em solid #558396; padding: 0.12em 0.8em; }
+table { border-collapse: collapse; width: 100%; table-layout: auto; font-size: 0.93em; margin-block: 1em; }
+th, td { border-bottom: 1px solid #7290a0; padding: 0.35em; overflow-wrap: anywhere; vertical-align: top; }
+img { max-width: 100%; height: auto; }
+figure { margin: 1.5em 0; page-break-inside: avoid; }
+figcaption { font-size: 0.92em; text-align: left; }
+a { text-decoration: underline; }
+.table-scroll { width: 100%; overflow-x: auto; }
+.table-scroll:focus { outline: 2px solid #5690a5; }
+/* Let wide financial tables scroll rather than breaking words or dollar amounts. */
+.table-scroll col { width: auto !important; }
+figure { border-block-start: 1px solid #7290a0; padding-block-start: .55em; }
+
+.table-scroll table { width: 100%; min-width: 0; max-width: 100%; table-layout: fixed; font-size: 0.72em; } .table-scroll th, .table-scroll td { padding: 0.12em; min-width: 0; max-width: none; overflow-wrap: break-word; word-break: normal; }
+@supports (overflow-x: auto) and (width: max-content) { .table-scroll table { width: max-content; min-width: 100%; max-width: none; table-layout: auto; font-size: 0.93em; } .table-scroll th, .table-scroll td { padding: 0.35em; min-width: 4.4em; max-width: 14em; overflow-wrap: normal; word-break: normal; } .table-scroll td[style*="right"] { white-space: nowrap; } h1[id^="part-"] { border-block-end: 0.18em solid #4F8B9E; padding-block-end: .35em; } h1[id^="ch"] { border-block-end: 1px solid #7290a0; padding-block-end: .28em; } }

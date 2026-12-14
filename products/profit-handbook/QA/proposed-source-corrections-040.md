@@ -1,0 +1,8 @@
+# Encaminhamentos da revisão de fontes · 0.4.0
+
+1. **Notas ao leitor, EV-04:** onde se lê “2025 edition for the intended federal scope”, escrever de forma específica: “2025 edition, written for individuals who use Schedule C.” A frase que distingue o modelo da folha e da dedução deve permanecer. Edição de 2025 é o ano fiscal, não alcance jurídico mundial.
+2. **Notas ao leitor, EV-07:** legibilidade idiomática: “California’s rules illustrate why the applicable local requirements matter.” Não adicionar limites numéricos ou declarar que a Califórnia se aplica aos casos.
+3. **Ch. 25, introdução de casos:** os quatro cenários de recebimentos iniciais aparecem longe da ressalva do Ch. 18. Sugestão no próprio capítulo: “The cash schedules illustrate timing. They do not propose payment terms or determine what an agreement or local law permits.” Não mudar as tabelas.
+4. **Ch. 25, Case 2:** “If the guarantee failed to reduce the remobilization…” dá a entender que havia uma garantia, quando a premissa anterior é um prêmio hipotético por janela de entrega mais estreita. Sugestão: “If the narrower delivery window did not prevent the extra mobilization, the premium would only add cost.”
+5. **Notas, Selected Reading:** incluir link da [ficha oficial Wiley](https://www.wiley.com/en-us/the-business-of-construction-contracting-schleifer%27s-guide-to-financial-success-p-9781394279128) se desejado; a menção aos livros é bibliográfica, não fonte de seus exemplos nem endosso.
+6. **Permalink do EV-02:** usar a seção da SBA que contém a fórmula; o calculador pode ficar como link suplementar. A nota já aponta para a página de planejamento, então não alterar a fonte pública por outra não verificada.

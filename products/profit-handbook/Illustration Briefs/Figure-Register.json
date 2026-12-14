@@ -1,0 +1,406 @@
+[
+  {
+    "ch": 1,
+    "id": "F01",
+    "title": "Follow one job",
+    "caption": "Four records answer different questions about a single job.",
+    "alt": "Price promised; then Resources used; then Invoice sent; then Cash received.",
+    "kind": "process",
+    "values": [
+      "Price promised",
+      "Resources used",
+      "Invoice sent",
+      "Cash received"
+    ]
+  },
+  {
+    "ch": 2,
+    "id": "F02",
+    "title": "From revenue to operating income",
+    "caption": "The same month at three points in the operating statement.",
+    "alt": "Revenue: $54,000.00; Gross profit: $16,200.00; Operating income: $4,700.00.",
+    "kind": "currency",
+    "labels": [
+      "Revenue",
+      "Gross profit",
+      "Operating income"
+    ],
+    "values": [
+      54000,
+      16200,
+      4700
+    ]
+  },
+  {
+    "ch": 3,
+    "id": "F03",
+    "title": "Build the overhead ledger",
+    "caption": "The pricing allowance and cash schedule are two views of the same underlying expense.",
+    "alt": "Find recurring costs; then Choose one treatment; then Spread for pricing; then Schedule actual cash.",
+    "kind": "process",
+    "values": [
+      "Find recurring costs",
+      "Choose one treatment",
+      "Spread for pricing",
+      "Schedule actual cash"
+    ]
+  },
+  {
+    "ch": 4,
+    "id": "F04",
+    "title": "Classify in two dimensions",
+    "caption": "A job-traceable cost is not automatically variable, and shared overhead is not automatically fixed.",
+    "alt": "Trace to job?; then Check cost behavior; then Assign exactly once; then Document exceptions.",
+    "kind": "process",
+    "values": [
+      "Trace to job?",
+      "Check cost behavior",
+      "Assign exactly once",
+      "Document exceptions"
+    ]
+  },
+  {
+    "ch": 5,
+    "id": "F05",
+    "title": "A smaller denominator raises labor cost",
+    "caption": "Annual loaded labor is $72,000 in both cases; paid hours stay at 2,080.",
+    "alt": "1,800 productive hours: $40.00; 1,500 productive hours: $48.00.",
+    "kind": "hour",
+    "labels": [
+      "1,800 productive hours",
+      "1,500 productive hours"
+    ],
+    "values": [
+      40,
+      48
+    ]
+  },
+  {
+    "ch": 6,
+    "id": "F06",
+    "title": "Price materials at the job",
+    "caption": "Track purchase quantities separately from what can actually be installed.",
+    "alt": "Purchase quantity; then Delivery and handling; then Usable yield; then Credit or disposal.",
+    "kind": "process",
+    "values": [
+      "Purchase quantity",
+      "Delivery and handling",
+      "Usable yield",
+      "Credit or disposal"
+    ]
+  },
+  {
+    "ch": 7,
+    "id": "F07",
+    "title": "Break-even at a 40% contribution margin ratio",
+    "caption": "At $15,000 in illustrative sales, $6,000 of contribution exactly covers fixed operating costs.",
+    "alt": "Fixed operating costs: $6,000.00; Contribution at $15,000 sales: $6,000.00.",
+    "kind": "currency",
+    "labels": [
+      "Fixed operating costs",
+      "Contribution at $15,000 sales"
+    ],
+    "values": [
+      6000,
+      6000
+    ]
+  },
+  {
+    "ch": 8,
+    "id": "F08",
+    "title": "One $8,000 cost, two selling prices",
+    "caption": "The same percentage uses a different denominator. The markup price earns a 20% margin.",
+    "alt": "25% markup: $10,000.00; 25% target margin: $10,666.67.",
+    "kind": "currency",
+    "labels": [
+      "25% markup",
+      "25% target margin"
+    ],
+    "values": [
+      10000,
+      10666.67
+    ]
+  },
+  {
+    "ch": 9,
+    "id": "F09",
+    "title": "Build a quote from scope",
+    "caption": "Contingency is a planned cost allowance, not the target profit.",
+    "alt": "Define what is included; then Estimate resources; then Assign overhead and risk; then Set and review price.",
+    "kind": "process",
+    "values": [
+      "Define what is included",
+      "Estimate resources",
+      "Assign overhead and risk",
+      "Set and review price"
+    ]
+  },
+  {
+    "ch": 10,
+    "id": "F10",
+    "title": "Stress-test the same quote",
+    "caption": "Hold scope and price constant when isolating the effect of a cost assumption.",
+    "alt": "Favorable assumptions; then Expected assumptions; then Adverse assumptions; then Decision and trigger.",
+    "kind": "process",
+    "values": [
+      "Favorable assumptions",
+      "Expected assumptions",
+      "Adverse assumptions",
+      "Decision and trigger"
+    ]
+  },
+  {
+    "ch": 11,
+    "id": "F11",
+    "title": "Identify a change",
+    "caption": "Keep clarification, correction, and requested additions separate.",
+    "alt": "Compare to scope; then Record the request; then Flag cost and schedule; then Resolve before proceeding.",
+    "kind": "process",
+    "values": [
+      "Compare to scope",
+      "Record the request",
+      "Flag cost and schedule",
+      "Resolve before proceeding"
+    ]
+  },
+  {
+    "ch": 12,
+    "id": "F12",
+    "title": "Do not collapse the change-order stages",
+    "caption": "At the cutoff, the extra has a signed $2,500 value and $1,500 incurred cost, but no separate invoice or receipt.",
+    "alt": "Signed extra: $2,500.00; Invoiced for extra: $0.00; Collected for extra: $0.00.",
+    "kind": "currency",
+    "labels": [
+      "Signed extra",
+      "Invoiced for extra",
+      "Collected for extra"
+    ],
+    "values": [
+      2500,
+      0,
+      0
+    ]
+  },
+  {
+    "ch": 13,
+    "id": "F13",
+    "title": "Investigate a production loss",
+    "caption": "Rework and wasted materials consume real capacity even without a separate customer invoice.",
+    "alt": "Notice the variance; then Separate cause from symptom; then Test a process change; then Compare the next job.",
+    "kind": "process",
+    "values": [
+      "Notice the variance",
+      "Separate cause from symptom",
+      "Test a process change",
+      "Compare the next job"
+    ]
+  },
+  {
+    "ch": 14,
+    "id": "F14",
+    "title": "Follow a subcontract scope",
+    "caption": "A cheap quote and a complete quote are different things.",
+    "alt": "Define boundaries; then Verify dependencies; then Record exceptions; then Close and reconcile.",
+    "kind": "process",
+    "values": [
+      "Define boundaries",
+      "Verify dependencies",
+      "Record exceptions",
+      "Close and reconcile"
+    ]
+  },
+  {
+    "ch": 15,
+    "id": "F15",
+    "title": "Forecast vs. actual gross profit",
+    "caption": "The $20,000 price stays fixed while direct cost rises from $14,000 to $17,000.",
+    "alt": "Estimated gross profit: $6,000.00; Actual gross profit: $3,000.00.",
+    "kind": "currency",
+    "labels": [
+      "Estimated gross profit",
+      "Actual gross profit"
+    ],
+    "values": [
+      6000,
+      3000
+    ]
+  },
+  {
+    "ch": 16,
+    "id": "F16",
+    "title": "Re-estimate the finish",
+    "caption": "Old assumptions do not get to survive just because the estimate originally balanced.",
+    "alt": "Record actual cost; then Rebuild remaining cost; then Confirm supported revenue; then Choose corrective action.",
+    "kind": "process",
+    "values": [
+      "Record actual cost",
+      "Rebuild remaining cost",
+      "Confirm supported revenue",
+      "Choose corrective action"
+    ]
+  },
+  {
+    "ch": 17,
+    "id": "F17",
+    "title": "Cumulative project cash by week",
+    "caption": "With no opening project cash, the worst balance is −$5,000 in week 2; final net cash is $6,000.",
+    "alt": "0: $4,000.00; 1: $-1,000.00; 2: $-5,000.00; 3: $1,000.00; 4: $-4,000.00; 5: $6,000.00.",
+    "kind": "line",
+    "labels": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "values": [
+      4000,
+      -1000,
+      -5000,
+      1000,
+      -4000,
+      6000
+    ]
+  },
+  {
+    "ch": 18,
+    "id": "F18",
+    "title": "Plan collection milestones",
+    "caption": "Run the cash forecast with a realistic collection date, not just the date printed on an invoice.",
+    "alt": "Confirm local requirements; then Connect payment to scope; then Map outgoing cash; then Test a late receipt.",
+    "kind": "process",
+    "values": [
+      "Confirm local requirements",
+      "Connect payment to scope",
+      "Map outgoing cash",
+      "Test a late receipt"
+    ]
+  },
+  {
+    "ch": 19,
+    "id": "F19",
+    "title": "Review an outstanding invoice",
+    "caption": "An administrative problem and a disputed amount call for different conversations.",
+    "alt": "Confirm delivery; then Check the due date; then Identify the blocker; then Set the next step.",
+    "kind": "process",
+    "values": [
+      "Confirm delivery",
+      "Check the due date",
+      "Identify the blocker",
+      "Set the next step"
+    ]
+  },
+  {
+    "ch": 20,
+    "id": "F20",
+    "title": "Size a reserve from exposure",
+    "caption": "A cash forecast can show what a reserve would need to cover in a given scenario.",
+    "alt": "Set a cash floor; then Find the projected low; then Stress-test delays; then Plan staged funding.",
+    "kind": "process",
+    "values": [
+      "Set a cash floor",
+      "Find the projected low",
+      "Stress-test delays",
+      "Plan staged funding"
+    ]
+  },
+  {
+    "ch": 21,
+    "id": "F21",
+    "title": "Read profit by customer",
+    "caption": "Treat long payment timing as a cash and risk characteristic, not an invented expense.",
+    "alt": "Start from job margin; then Add account-specific burden; then Check collection patterns; then Choose terms and capacity.",
+    "kind": "process",
+    "values": [
+      "Start from job margin",
+      "Add account-specific burden",
+      "Check collection patterns",
+      "Choose terms and capacity"
+    ]
+  },
+  {
+    "ch": 22,
+    "id": "F22",
+    "title": "Decide whether to bid",
+    "caption": "Large revenue can still be a poor use of the next available crew week.",
+    "alt": "Confirm scope fit; then Check scarce capacity; then Model downside and cash; then Accept, redesign, or pass.",
+    "kind": "process",
+    "values": [
+      "Confirm scope fit",
+      "Check scarce capacity",
+      "Model downside and cash",
+      "Accept, redesign, or pass"
+    ]
+  },
+  {
+    "ch": 23,
+    "id": "F23",
+    "title": "Test a price change",
+    "caption": "Keep observed quote outcomes separate from assumed customer response.",
+    "alt": "Set a viable price; then Model volume response; then Compare contribution; then Review observed results.",
+    "kind": "process",
+    "values": [
+      "Set a viable price",
+      "Model volume response",
+      "Compare contribution",
+      "Review observed results"
+    ]
+  },
+  {
+    "ch": 24,
+    "id": "F24",
+    "title": "Model the capacity step",
+    "caption": "A new truck or crew can raise overhead before extra production pays for it.",
+    "alt": "List incremental costs; then Allow for ramp-up; then Test collections; then Define a stop trigger.",
+    "kind": "process",
+    "values": [
+      "List incremental costs",
+      "Allow for ramp-up",
+      "Test collections",
+      "Define a stop trigger"
+    ]
+  },
+  {
+    "ch": 25,
+    "id": "F25",
+    "title": "Reconcile the job records",
+    "caption": "A single cutoff makes billed, collected, and unpaid amounts auditable.",
+    "alt": "Original baseline; then Approved revisions; then Cost and billing cutoff; then Cash and final result.",
+    "kind": "process",
+    "values": [
+      "Original baseline",
+      "Approved revisions",
+      "Cost and billing cutoff",
+      "Cash and final result"
+    ]
+  },
+  {
+    "ch": 26,
+    "id": "F26",
+    "title": "Close the weekly review",
+    "caption": "Write down what someone will do, by when, instead of simply noting the variance.",
+    "alt": "Read the few exceptions; then Rank by consequence; then Assign a next action; then Return to prior decisions.",
+    "kind": "process",
+    "values": [
+      "Read the few exceptions",
+      "Rank by consequence",
+      "Assign a next action",
+      "Return to prior decisions"
+    ]
+  },
+  {
+    "ch": 27,
+    "id": "F27",
+    "title": "Thirty days in four passes",
+    "caption": "The usable output is a small routine and a baseline, not a stack of unused forms.",
+    "alt": "Four stages: record baseline costs, compare pricing scenarios, review active jobs, and repeat the measurement.",
+    "kind": "process",
+    "values": [
+      "Record baseline costs",
+      "Compare pricing scenarios",
+      "Review active jobs",
+      "Repeat the measurement"
+    ]
+  }
+]

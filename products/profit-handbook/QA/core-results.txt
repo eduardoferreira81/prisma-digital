@@ -1,0 +1,17 @@
+test_A_markup_and_margin (__main__.CoreFinance.test_A_markup_and_margin) ... ok
+test_B_contribution (__main__.CoreFinance.test_B_contribution) ... ok
+test_C_variance (__main__.CoreFinance.test_C_variance) ... ok
+test_D_cumulative (__main__.CoreFinance.test_D_cumulative) ... ok
+test_E_unbilled (__main__.CoreFinance.test_E_unbilled) ... ok
+test_F_recoverable_labor (__main__.CoreFinance.test_F_recoverable_labor) ... ok
+test_ch01_direct_and_owner_labor (__main__.CoreFinance.test_ch01_direct_and_owner_labor) ... ok
+test_ch02_statement_and_cash (__main__.CoreFinance.test_ch02_statement_and_cash) ... ok
+test_ch03_overhead (__main__.CoreFinance.test_ch03_overhead) ... ok
+test_ch09_no_double_count_and_contingency (__main__.CoreFinance.test_ch09_no_double_count_and_contingency) ... ok
+test_figures_match_reference_totals (__main__.CoreFinance.test_figures_match_reference_totals) ... ok
+test_markup_appendix_display_rounding (__main__.CoreFinance.test_markup_appendix_display_rounding) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.001s
+
+OK

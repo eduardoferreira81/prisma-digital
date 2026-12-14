@@ -1,0 +1,6 @@
+/tmp/prisma040tools/py/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+149 pages byte-equivalent at rendered-pixel level; identical extracted text, internal/external links, outline and tag-root presence. The delivered container bytes are authoritative.
+27 matched chapter headings; six part openers same leaf as first chapter; 12 fiction/financial/version sentinels in both outputs.
+44 distinct image IDs with printed captions and alternate text. Quantitative and qualitative figure pixels unchanged from 0.3.0.
+PDF tag tree, marked state and en-US language found; not PDF/UA certification.
