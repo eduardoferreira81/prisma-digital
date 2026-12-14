@@ -1,0 +1,6 @@
+Windows x64 static verification only; Windows installation or execution not tested.
+PASS: packaged main/preload/protocol match source; exact web overlay (18 files, 307,211 bytes); product 0.3.0; no capture prototype staged.
+PASS: 7-Zip integrity test and extraction; compared 40 runtime files, 324,771,418 bytes, exact byte match; NSIS marker also verified.
+PASS: setup PE machine=0x014c (NSIS stub); Electron PE machine=0x8664 (x64). Both lack an Authenticode certificate.
+Installer: Prisma-Billable-0.3.0-Setup-x64.exe (108,398,564 bytes)
+SHA-256: 5bce7b3da36f903abe69c412c610cfc97d7f7b049c5a39d2ff2c03115716e225

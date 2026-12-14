@@ -1,0 +1,7 @@
+Windows x64 static verification only; Windows installation or execution not tested.
+PASS: packaged main/preload/protocol/storage match source; exact web overlay (40 files, 507,577 bytes); product 0.4.1.
+PASS: 7-Zip integrity test and extraction; compared 62 runtime files, 325,131,201 bytes, exact byte match; NSIS marker also verified.
+PASS: setup PE machine=0x014c (NSIS stub); Electron PE machine=0x8664 (x64). Both lack an Authenticode certificate.
+PASS: Electron fuses require ASAR with embedded integrity and disable node runtime, environment options, CLI inspector, and excess file protocol privileges.
+Installer: Prisma-FieldOps-0.4.1-Setup-x64.exe (146,233,668 bytes)
+SHA-256: 154d7c4b208240c0c36858dbfddb7274743854f6e1d0ca4cdc6fdee3cf1202fd

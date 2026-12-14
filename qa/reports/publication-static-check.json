@@ -1,0 +1,58 @@
+[
+  {
+    "file": "products\\profit-handbook\\Releases\\0.4.1\\The-Small-Contractors-Profit-Handbook-Release-Candidate-0.4.1.pdf",
+    "pages": 149,
+    "metadata": {
+      "format": "PDF 1.7",
+      "title": "The Small Contractor's Profit Handbook",
+      "author": "Prisma Digital",
+      "subject": "Estimating Job Prices, Tracking Costs, and Understanding Profit. Private Release Candidate 0.4.1.",
+      "keywords": "construction, contractor, job costing, markup, cash flow",
+      "creator": "",
+      "producer": "WeasyPrint 68.1",
+      "creationDate": "",
+      "modDate": "",
+      "trapped": "",
+      "encryption": null
+    },
+    "chars": 254733,
+    "empty_pages": [
+      1
+    ],
+    "links": 209,
+    "starts": "\nPRISMA DIGITAL · FIELD LIBRARY\nThe Small Contractor's\nProfit Handbook\nEstimating Job Prices, Tracking Costs,\nand Understanding Profit\nRelease Candidate 0.4.1 · Private proof\n\nContents\nA Note to the Reader\n................................\n4\nPart I. The Profit Problem\n.....................\n5\n1. Busy but Broke\n.....................................\n5\n2. Revenue Is Not Profit\n...........................\n9\n3. The Hidden Cost of Running a Business\n......................................................"
+  },
+  {
+    "file": "products\\profit-handbook\\Releases\\0.4.1\\The-Small-Contractors-Profit-Handbook-Release-Candidate-0.4.1.epub",
+    "zip_bad": null,
+    "members": 95,
+    "opf": [
+      "EPUB/content.opf"
+    ],
+    "nav": [
+      "EPUB/toc.ncx",
+      "EPUB/nav.xhtml"
+    ]
+  },
+  {
+    "file": "products\\maker-profit-kit\\releases\\1.0\\Prisma-Maker-Profit-Kit-Quick-Start.pdf",
+    "pages": 2,
+    "metadata": {
+      "format": "PDF 1.4",
+      "title": "Maker Profit Kit | Quick Start",
+      "author": "Prisma Digital",
+      "subject": "Track stock and compare what you keep across markets and online sales",
+      "keywords": "",
+      "creator": "anonymous",
+      "producer": "ReportLab PDF Library - (opensource)",
+      "creationDate": "D:20261211143416-03'00'",
+      "modDate": "D:20261211143416-03'00'",
+      "trapped": "",
+      "encryption": null
+    },
+    "chars": 3579,
+    "empty_pages": [],
+    "links": 2,
+    "starts": "PRISMA DIGITAL\nQUICK START\nMaker Profit Kit\nSee which market days and online sales leave you with more after costs.\nCHOOSE YOUR FILE\nTry the demo: Prisma-Maker-Profit-Kit-Demo.xlsx has a worked example.\nStart your own: Make a copy of Prisma-Maker-Profit-Kit.xlsx and enter your own figures.\nPlan prices: Prisma-Pricing-and-Break-Even.xlsx is a separate forecast. It is not linked.\n01\nStart Here: set your reporting window\nChoose one base currency for everything you enter. Set Report From and Report "
+  }
+]
