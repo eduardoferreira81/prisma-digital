@@ -5,6 +5,7 @@
 The 0.4.1 release candidate includes 27 chapters, fictional case studies and ten educational worksheets. It teaches analytical methods rather than prescribing business decisions. It is not approved for commercial release.
 
 - [Canonical candidate PDF, EPUB and workbooks](releases/0.4.1/)
+- Historical review artifacts: [0.2.0](releases/0.2.0/), [0.3.0](releases/0.3.0/), [0.4.0](releases/0.4.0/). The 0.1.0 PDF hashes remain under reconciliation.
 - [Editable manuscript](Manuscript/) and [build pipeline](Layout/REBUILD.md)
 - [Artwork and license inventory](Artwork/ASSET-LICENSES.md)
 - [Blueprint PDF cover](QA/Evidence/041/pdf-cover.png) and [EPUB reader view](QA/Evidence/041/calibre-ch8.png)
