@@ -1,0 +1,43 @@
+.report-head{display:grid;gap:.45rem;margin-bottom:1rem;overflow-wrap:anywhere}
+.report-head h2,.report-head p{margin:0}
+.report-brand{display:flex;align-items:center;gap:12px;margin-bottom:.5rem}
+.report-brand img{width:auto;max-width:55px;height:auto;max-height:46px;object-fit:contain}
+.report-company{font-weight:720}
+.report-meta,.report-scope{color:var(--muted)}
+.report-table .num{text-align:right;white-space:nowrap;overflow-wrap:normal;font-variant-numeric:tabular-nums}
+.report-table .report-date{white-space:nowrap}
+.report-table th.num{white-space:normal}
+.report-table th.report-date{white-space:normal}
+@page{size:A4;margin:14mm}
+@page billableWide{size:A4 landscape;margin:14mm}
+@media print{
+ :root{color-scheme:light;font-size:11pt}
+ html,body,.shell,.workspace,main{height:auto!important;min-height:0!important;width:auto;overflow:visible;background:#fff;color:#15243a}
+ .shell,.workspace{display:block!important}
+ main{display:block!important;margin:0!important;padding:0!important;max-width:none!important}
+ .rail,#timer,#notice,footer,.head,.no-print,.skip,dialog{display:none!important}
+ .print-sheet{background:#fff;color:#15243a;border:0;border-radius:0;box-shadow:none;margin:0;padding:0}
+ .print-sheet.print-wide{page:billableWide}
+ .report-head{break-inside:avoid;break-after:avoid;gap:3pt;padding-bottom:8pt;margin:0}
+ .report-head h2{font-size:18pt;line-height:1.14}
+ .report-brand{gap:9pt;margin-bottom:5pt}
+ .report-brand img{max-width:45pt;max-height:34pt;print-color-adjust:exact}
+ .report-meta,.report-scope,.print-sheet .muted{color:#3f5169}
+ .report-meta,.report-scope{font-size:9pt}
+ .print-sheet .report-table{overflow:visible!important;display:block}
+ .report-table table{max-width:100%;width:100%;color:inherit;font-size:9.5pt;line-height:1.34}
+ .report-table thead{display:table-header-group}
+ .report-table tr{break-inside:avoid;page-break-inside:avoid}
+ .report-table th,.report-table td{padding:5pt 4pt;border-bottom:0.4pt solid #d1dbe9;vertical-align:top}
+ .report-table th{font-size:9pt;background:#edf2f9;color:#23364e;print-color-adjust:exact}
+ .report-table td.report-text{overflow-wrap:anywhere}
+ .report-table td.num,.report-table td.report-date{white-space:nowrap;overflow-wrap:normal}
+ .print-sheet .empty,.print-sheet .warning{background:#fff;color:#34465c;margin:4pt 0 0}
+}
+@media print{
+ .report-table.overflow{border:0;border-radius:0}
+ .report-table.overflow table{border-collapse:collapse}
+ .report-table tbody tr:nth-child(even){background:#f4f7fc;print-color-adjust:exact}
+ .report-table th{white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:none}
+ .report-table tbody tr:last-child td{border-bottom:0.4pt solid #d1dbe9}
+}

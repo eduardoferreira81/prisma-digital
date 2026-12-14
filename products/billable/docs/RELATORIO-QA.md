@@ -1,0 +1,15 @@
+# Prisma Billable 0.3.0 | Testes do candidato à auditoria
+
+**81 aprovados, 0 reprovados, 0 ignorados** na regressão interna. Não se trata do resultado independente relatado para 0.2.0. A matriz de telas foi reexecutada depois de adaptar o teste à nova abertura explícita dos filtros; o log incluído é da rodada completa final.
+
+- **Ambiente:** Node v24.24.0, Chrome for Testing Headless Shell 159.0.8154.59, Linux x64. CPU visível AMD EPYC 9V74 e aproximadamente 9,7 GiB de RAM. Escalas simuladas por redução equivalente do viewport CSS, não escala nativa Windows.
+- **Interface:** dez áreas examinadas em 1280×720, 1366×768, 1920×1080, escalas equivalentes 125% e 150% e 390×830. Os seis indicadores couberam sem rolagem nas cinco configurações desktop com a demonstração. Testes de nomes extensos, dinheiro de 12 dígitos, estados vazios, sobreposição e jornada do calendário, privacidade de relatórios e ajuste por teclado.
+- **Financeiro:** os valores A/B/C, validação de cobrança duplicada, estorno, orçamento e fuso permanecem no conjunto de regressão. Teste de coortes: US$ 250 faturados no período, US$ 300 recebidos líquidos sobre uma cobrança anterior, US$ 250 de saldo das cobranças emitidas no período e US$ 950 de saldo atual geral. Os links de origem mostram exatamente as cobranças e os eventos pertinentes.
+- **Relatórios:** 12 modelos internos e 12 versões para clientes, um caso vazio válido e exemplo de 140 linhas em cinco páginas. Checados texto, páginas, valores, cabeçalho, marca do comprador fictício e ausência de dados de outros clientes. Os PDFs foram gerados pelo Chromium/Linux, não pelo diálogo de arquivo nativo.
+- **Backup:** formato auditável por decodificador independente Node/OpenSSL; senha errada, arquivo truncado, alteração em cabeçalho/corpo/tag, reordenação, preenchimento posterior e recuperação de anexos. Backups reais sintéticos 0.1.0/0.2.0 restaurados. 100.000 registros mais 25 MiB de anexos (51.506.439 bytes de arquivo). No Chromium offline, simulação de quota e senha errada preservaram a revisão anterior. Disco físico cheio não foi testado.
+- **Escala:** 100.000 linhas persistidas no Chromium/Linux, 100 visíveis por vez, IDs preservados; log embutido. Repetição independente da cadeia CSV → finanças → backup simples → restauração em `evidence/scale-node.json`.
+- **Migração:** mapeamento, relatório por linha, transação única e falhas de validação ensaiados. Perfil Clockify limitado; ver documentos de migração para origem e limites. Não foram feitas tentativas de contornar contas, exportações pagas ou segurança.
+- **Recuperação:** oito testes sintéticos do protótipo isolado não equivalem a teste de captura nem captura comercial. Empacotamento confere ausência desse código no instalador.
+- **Instalador:** extração e comparação estática em `evidence/installer.txt`. Sem Windows autorizado conectado: instalação, SmartScreen, atalhos, suspensão real, atualização, reinstalação e desinstalação permanecem pendentes (W01–W13).
+
+Os relatórios e capturas contêm apenas dados fictícios. A auditoria independente e a validação nativa ainda são necessárias. Não houve despesa nem publicação.

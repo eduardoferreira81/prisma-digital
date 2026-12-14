@@ -1,0 +1,12 @@
+# FieldOps 0.1.0 — asset and dependency inventory
+
+| Item | Source / handling | License / permission status |
+|---|---|---|
+| Prisma Digital Midnight Premium logo (proposal 08) | Official original in `assets/prisma-digital-original.png`; SHA-256 `8f4ac9cb068227cc96f722f58f05b099241f109ff107ec96d61a24acfa18fda7`. Setup and executable icon render this unredrawn image as standard Windows sizes with transparent padding. | Prisma Digital supplied and approved the asset for its own use; no license granted to redistribute the logo separately. |
+| Interface, demo, report and charts source | Created for this project in original HTML/CSS/JavaScript. Uses operating-system UI fonts, not embedded font files. No competitor code, screenshots, icons, fonts or images are shipped. | Prisma Digital; not an open-source license grant. |
+| Electron 45.7.0 / Chromium and embedded components | [Electron official release](https://github.com/electron/electron/releases/tag/v45.7.0); Windows x64 distribution ZIP hash pinned in build source. Distributed original Electron and Chromium notices retained. | MIT for Electron; dependencies' applicable license notices in installed `LICENSES.chromium.html`. |
+| NSIS 3.12 installer tool/runtime | [Official electron-builder binary bundle release](https://github.com/electron-userland/electron-builder-binaries/releases/tag/nsis%401.2.1). Pinned bundle digest observed: `56997fdefe25e7928a1a68b4583d08b240b66cf660234053b20131a74cc082f4`. | NSIS core/System: zlib/libpng; LZMA component: Common Public License 1.0 with linking exception; shipped notices list applicable exceptions and other components. MS Windows and builds carry no purchased signing service. |
+| Electron Builder 26.18.0, static verification, conversion tools | Build only; pinned npm lockfile retains transitive build dependency versions. 7-Zip and ImageMagick tools are not included in the installer. | Electron Builder MIT; their own component licenses apply during build. No added npm runtime dependencies. |
+| Northstar Service Co. sample business records | Original fictional demo, not customer data, testimonials, or competitive sample data. | Prisma Digital internal product material. |
+
+See `desktop/THIRD-PARTY-NOTICES.txt` and `desktop/installer/LICENSE-NSIS.txt`; authoritative licenses accompany the runtime. This inventory does not constitute legal or trademark clearance or establish freedom from all similarity. Professional legal review remains required before public release.

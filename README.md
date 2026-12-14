@@ -38,3 +38,9 @@ See [repository intake status](documentation/REPOSITORY-INTAKE.md) and [quality 
 ## Development
 
 Use descriptive commits. Avoid committing generated installers, large build outputs, local databases, secrets, customer data or temporary files unless a specific release-artifact decision authorizes them.
+## Portfolio and verification
+
+- [Full portfolio and roadmap](planning/PORTFOLIO.md)
+- [Windows validation on Dell G7](qa/DELL-G7.md)
+- [Maker Profit Kit 1.0](products/maker-profit-kit/)
+- [Midnight Premium](branding/) · [Rights notice](RIGHTS.md)

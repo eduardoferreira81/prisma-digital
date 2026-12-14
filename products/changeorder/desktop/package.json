@@ -1,0 +1,63 @@
+{
+  "name": "prisma-changeorder-desktop",
+  "version": "1.1.1",
+  "private": true,
+  "description": "Offline desktop edition of Prisma ChangeOrder",
+  "author": "Prisma Digital",
+  "license": "UNLICENSED",
+  "main": "main.cjs",
+  "scripts": {
+    "build:win": "node build-windows.cjs",
+    "build:unpacked": "electron-builder --dir --publish never",
+    "test": "node --test test/*.test.cjs"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "digital.prisma.changeorder",
+    "productName": "Prisma ChangeOrder",
+    "asar": true,
+    "npmRebuild": false,
+    "directories": {
+      "output": "out"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "protocol.cjs",
+      "package.json",
+      "!node_modules/**"
+    ],
+    "extraResources": [
+      {
+        "from": "../web",
+        "to": "web"
+      },
+      {
+        "from": "THIRD-PARTY-NOTICES.txt",
+        "to": "THIRD-PARTY-NOTICES.txt"
+      },
+      {
+        "from": "installer/LICENSE-NSIS.txt",
+        "to": "LICENSE-NSIS.txt"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "signExecutable": false
+    },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "grantFileProtocolExtraPrivileges": false,
+      "onlyLoadAppFromAsar": true
+    },
+    "electronLanguages": [
+      "en-US"
+    ],
+    "compression": "maximum"
+  }
+}

@@ -1,0 +1,17 @@
+# Windows distribution decision | private review
+
+**Selected: Electron with a per-user offline NSIS installer on x64 Windows.** Electron includes Chromium and Node.js in the app binary; setup can launch ChangeOrder and provide Start and desktop shortcuts without requiring a separate runtime, browser, console, or local server. One runtime/version per installer makes testing reproducible. The tradeoff is a substantially larger download than the former browser ZIP, and Prisma must refresh and regression-test the embedded runtime as security releases become available. There is no background auto-update or entitlement service.
+
+| Option | Reason for selecting or declining |
+|---|---|
+| Electron + offline installer | Self-contained, familiar UX, known Chromium version, private app workspace and native file-save dialog. Bundles the runtime and its notices. |
+| WebView2 Evergreen | Smaller app binary if already present. A clean, offline machine may need the redistributable installer, and runtime behavior changes independently of ChangeOrder. |
+| WebView2 Fixed Version | Self-contained UI, but Microsoft documents over 250 MB of unpacked runtime files. Still needs careful versioning and redistribution review. |
+| Node with native launcher + default browser | Could avoid installing Node separately and reduce download size, but still depends on browser behavior, profile/origin, an open loopback server and managing exit. |
+| Hosted or installed browser web app | Useful separately for cross-browser checks, but not a self-contained first install; HTTPS provisioning or a launcher and browser-specific setup are required. |
+
+**Licenses and alerts.** Electron is MIT-licensed; its shipments include the Electron license and Chromium/third-party notices. Keep original notices and the installer/build-tool license records with the distribution. The Prisma app and brand are not relicensed by those notices. No Prisma code-signing certificate is in use. An unsigned build can produce a Microsoft Defender SmartScreen warning, and Smart App Control or an organizational policy can block it. SHA-256 checks the exact file but does not authenticate its publisher or change Windows reputation. No change to security settings is recommended.
+
+**Commercial delivery proposal (not published).** Use a single ZIP containing Setup, the exact English PDF offered separately, a short start guide and component checksums. The [official Hotmart registration guide](https://suportehotmart.zendesk.com/hc/pt-br/articles/215828518-Como-cadastrar-meu-produto-na-Hotmart) describes distribution of downloadable programs. Confirm the actual product upload limit, download and buyer-visible instructions only after authorization. No DRM, remote license validation, or entitlement revocation after download. US$29.90 remains a price hypothesis only. No expense, public upload or offer change.
+
+**Official references:** [Electron overview](https://www.electronjs.org/docs/latest/), [Electron MIT license](https://github.com/electron/electron/blob/main/LICENSE), [Electron application paths and instance management](https://www.electronjs.org/docs/latest/api/app), [NSIS configuration](https://www.electron.build/docs/nsis/), [WebView2 distribution](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution), [Microsoft SmartScreen reputation](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation).

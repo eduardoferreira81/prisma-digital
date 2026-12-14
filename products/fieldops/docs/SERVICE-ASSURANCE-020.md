@@ -1,0 +1,18 @@
+# Service assurance: operator guide and validation
+
+Service assurance combines three offline records. It does not determine whether a claim is covered, issue legal documents, communicate with customers, or submit payment demands.
+
+1. Create an ordinary maintenance plan from an asset. In **Service agreements**, select **Record agreement**. Enter a first term that includes the plan’s next unprocessed occurrence. Record the included services, conditions or exclusions, and the optional maximum number of noncanceled generated orders within that term.
+2. Use the ordinary **Maintenance → Generate** flow with an explicit cutoff inside the recorded period. If any order in that batch would be outside recorded terms or exceed a term limit, no order or plan-cursor change is saved. Adjust the cutoff or record a legitimate renewal before trying again. If a term’s order limit is reached, use the existing skip exception with a documented reason for any unperformed occurrence before generating later terms; renewal alone does not carry unused or excess orders across terms. Existing work is not deleted. Terms are consecutive; if service resumes after a gap, use a new maintenance plan. **Terms history** preserves the original information after renewal.
+3. **Record warranty** records a warranty reference, date range and notes against a completed original work order. The date status is only a date calculation, not a coverage decision. Enter dates and terms based on the source you actually have.
+4. **Log return** creates a different work order at the original customer, location and asset. It links the original service and optionally a warranty record, including when its date range has passed; the user decides how to classify the incident. A return never creates an invoice or expense automatically. Record travel costs, labor and inventory use on the new work order as usual. A blank return revenue remains unknown; an explicit zero is a no-charge estimate entered by the operator.
+
+The dashboard shows date-based status and reminders for records expiring within 30 days of the chosen date. Work status and cost amounts are current ledger values; this is not a reconstruction of historical costs as of the selected status date. Direct cost is expense plus stock-use cost net of corrections, excluding recorded overhead. Until costs are reviewed and underlying material costs are known, the actual amount is unavailable even when some direct cost has been recorded. Gross result is the independently recognized return revenue minus reviewed direct costs; it is blank when unavailable. Return costs remain in their own ordinary work order, avoiding duplicate posting onto the original.
+
+## Verification
+
+- Four Node tests: out-of-term/cap guard with exact state preservation, contiguous renewal and old term snapshot, warranty/source validation and separate reviewed expenses, password-protected backup + restore and invalid link rejection.
+- One Chromium/Linux browser journey using the real local Node disk store with test transport: record the agreement, reject and correct a generation cutoff, renew and inspect history, link a warranty to the original, log a return, add a $35.00 expense and reopen. Synthetic data only; no external requests observed in the journey. Native Windows dialogs/installation are not part of this test.
+- Files: `tests/service-assurance-020.test.mjs`, `qa/assurance-020-browser.cjs`, `qa/assurance-020-browser.log`, and `qa/assurance-020.png`.
+
+Limitations: one plan per agreement, no automatic scheduling or default rework charge, no customer notifications, and no determination of legal coverage. The register searches text and permits a local date check; it is not an insurance/claims or audited contract platform.

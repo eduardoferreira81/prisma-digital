@@ -1,0 +1,29 @@
+/* Use the available horizontal space before shrinking or breaking business data. */
+@page fieldops-wide {
+  size: A4 landscape;
+  margin: 12mm;
+}
+@media print {
+  :root, body { background: #fff; color-scheme: light; }
+  #print-area.report-wide { page: fieldops-wide; }
+  #print-area.report-wide table { width: 100%; }
+  #print-area.report-wide th,
+  #print-area.report-wide td { padding: 3pt; overflow-wrap: anywhere; }
+  #print-area.report-wide td { hyphens: none; }
+  #print-area.report-wide td.amount { white-space: nowrap; text-align: right; }
+  #print-area.report-wide th { text-align: left; }
+}
+@media print {
+  #print-area table { width: 100%; }
+  #print-area:not(.report-wide) th,
+  #print-area:not(.report-wide) td { padding-block: 4.5pt; }
+}
+@media print {
+  #print-area td.report-no-split { white-space: nowrap; overflow-wrap: normal; }
+}
+/* Short label words should wrap at spaces, not between letters. */
+@media print {
+  #print-area.report-wide th { overflow-wrap: normal; }
+  #print-area.report-wide th:first-child,
+  #print-area.report-wide td:first-child { min-width: 34pt; }
+}

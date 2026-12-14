@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Market vs. Online Profit Demo | Prisma Digital</title>
+<style>
+/*__THEME_TOKENS__*/
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(ellipse at 80% 0%,#231a47 0%,transparent 45%),var(--bg)}
+main{width:min(1020px,100%);margin:auto;padding:32px clamp(16px,4vw,40px) 48px}
+.brand,.eyebrow{margin:0;color:var(--accent);font-size:.76rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.06;letter-spacing:-.055em;margin:16px 0 12px}
+h2{margin:0 0 16px;font-size:1.3rem}p{margin:0}.lead{max-width:58ch;color:var(--muted);margin-bottom:24px}
+.summary{background:#281f48;border:1px solid #7361a9;border-radius:18px;padding:17px 19px;margin-bottom:16px}
+.summary p:last-child{font-size:1.1rem;margin-top:4px;font-weight:700;overflow-wrap:anywhere}
+.toolbar{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.unit{display:grid;grid-template-columns:minmax(0,1fr) 112px;align-items:center;gap:12px}
+.field label,.unit label{color:var(--muted);font-size:.89rem;line-height:1.35;font-weight:600}
+.unit small{display:block;font-weight:400}button,input{font:inherit}
+input{width:100%;min-height:44px;padding:7px 11px;min-width:0;border-radius:10px;border:1px solid var(--line);background:var(--field);color:var(--ink);font-variant-numeric:tabular-nums}
+input[aria-invalid=true]{border-color:var(--pink)}
+button{min-height:44px;padding:8px 14px;border-radius:10px;background:#2f2355;border:1px solid #7865b3;color:var(--ink);cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.lane{padding:clamp(15px,3vw,23px);background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.field{display:grid;gap:4px;align-content:end}
+.score{margin:17px 0 0;padding:13px 0 0;display:grid;gap:6px;border-top:1px solid var(--line)}
+.score div{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px}
+.score dt{color:var(--muted)}.score dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.score .profit dd{font-size:1.4rem;color:var(--accent)}.score .profit[data-loss=true] dd{color:var(--pink)}
+.error{min-height:1.5em;color:var(--pink);margin-top:8px;font-size:.85rem}
+.details{margin-top:18px;color:var(--muted);font-size:.92rem;max-width:72ch}.details p+p{margin-top:7px}
+@media(max-width:610px){main{padding-top:25px}.lanes{grid-template-columns:1fr}.toolbar{align-items:start}.unit{flex:1 1 100%}}
+@media(max-width:340px){.fields{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<p class="brand">Prisma Digital</p>
+<h1>Market vs. online profit</h1>
+<p class="lead">Change the numbers to see which channel would leave you with more. This standalone demo uses fictional projections in USD.</p>
+<section class="summary" aria-label="Channel comparison">
+<p class="eyebrow">Projected difference</p>
+<p id="summary" role="status" aria-live="polite">Online leaves $30.00 more.</p>
+</section>
+<div class="toolbar">
+<div class="unit"><label for="cost">Full cost per unit <small>Materials, labor and packaging</small></label><input id="cost" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" value="8" required></div>
+<button id="reset" type="button">Reset sample numbers</button>
+</div>
+<div class="lanes">
+<section class="lane" aria-labelledby="m-title">
+<h2 id="m-title">Market</h2>
+<div class="fields">
+<div class="field"><label for="m-qty">Units sold</label><input id="m-qty" type="number" inputmode="numeric" min="0" max="100000" step="1" value="15" required></div>
+<div class="field"><label for="m-price">Price per unit</label><input id="m-price" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" value="20" required></div>
+<div class="field"><label for="m-fee">Selling fee per unit</label><input id="m-fee" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" value="1" required></div>
+<div class="field"><label for="m-fixed">Other costs (total)</label><input id="m-fixed" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" value="85" required></div>
+</div>
+<dl class="score">
+<div><dt>Projected sales</dt><dd id="m-sales">$300.00</dd></div>
+<div class="profit" id="m-profit-row"><dt>Estimated profit</dt><dd id="m-profit">$80.00</dd></div>
+</dl>
+<p class="error" id="m-error"></p>
+</section>
+<section class="lane" aria-labelledby="o-title">
+<h2 id="o-title">Online</h2>
+<div class="fields">
+<div class="field"><label for="o-qty">Units sold</label><input id="o-qty" type="number" inputmode="numeric" min="0" max="100000" step="1" value="10" required></div>
+<div class="field"><label for="o-price">Price per unit</label><input id="o-price" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" value="20" required></div>
+<div class="field"><label for="o-fee">Selling fee per unit</label><input id="o-fee" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" value="1" required></div>
+<div class="field"><label for="o-fixed">Other costs (total)</label><input id="o-fixed" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" value="0" required></div>
+</div>
+<dl class="score">
+<div><dt>Projected sales</dt><dd id="o-sales">$200.00</dd></div>
+<div class="profit" id="o-profit-row"><dt>Estimated profit</dt><dd id="o-profit">$110.00</dd></div>
+</dl>
+<p class="error" id="o-error"></p>
+</section>
+</div>
+<div class="details">
+<p>Other costs can include booth rental or shipping you pay. Estimated profit is projected sales minus product costs, selling fees and other costs.</p>
+<p>This demo is not the Maker Profit Kit workbook. It doesn’t track stock, returns or taxes. It runs offline; edits are not saved or sent anywhere.</p>
+</div>
+<noscript><p>Enable JavaScript to try different numbers.</p></noscript>
+</main>
+<script>
+"use strict";
+const get=id=>document.getElementById(id);
+const money=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
+const dollars=cents=>money.format(cents/100);
+const ids=["cost","m-qty","m-price","m-fee","m-fixed","o-qty","o-price","o-fee","o-fixed"];
+function read(id,isQty=false){
+  const input=get(id), n=input.valueAsNumber;
+  const ok=input.value!=="" && input.validity.valid && Number.isFinite(n) && n>=0;
+  input.setAttribute("aria-invalid",String(!ok));
+  return ok ? (isQty ? n : Math.round(n*100)) : null;
+}
+/*__MAKER_CALCULATOR__*/
+function lane(key,cost){
+  const qty=read(key+"-qty",true), price=read(key+"-price"), fee=read(key+"-fee"), fixed=read(key+"-fixed");
+  const valid=[qty,price,fee,fixed,cost].every(v=>v!==null);
+  const result=valid?calculate(qty,price,cost,fee,fixed):null;
+  get(key+"-sales").textContent=result?dollars(result.sales):"—";
+  get(key+"-profit").textContent=result?dollars(result.profit):"—";
+  get(key+"-profit-row").dataset.loss=String(Boolean(result&&result.profit<0));
+  get(key+"-error").textContent=valid?"":cost===null?"Enter a valid full cost per unit above.":"Use nonnegative amounts, whole units and up to two decimal places for money.";
+  return result;
+}
+function update(){
+  const cost=read("cost"), m=lane("m",cost), o=lane("o",cost);
+  let text="Check the highlighted inputs to compare.";
+  if(m&&o){
+    const diff=o.profit-m.profit;
+    text=diff===0?"Both channels show the same estimated profit.":(diff>0?"Online":"Market")+" leaves "+dollars(Math.abs(diff))+" more.";
+    if(m.profit<0&&o.profit<0) text+=" Both scenarios show a loss.";
+  }
+  get("summary").textContent=text;
+}
+ids.forEach(id=>get(id).addEventListener("input",update));
+get("reset").addEventListener("click",()=>{ids.forEach(id=>{get(id).value=get(id).defaultValue;});update();});
+update();
+</script>
+</body>
+</html>

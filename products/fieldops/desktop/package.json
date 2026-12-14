@@ -1,0 +1,66 @@
+{
+  "name": "prisma-fieldops-desktop",
+  "version": "0.4.1",
+  "private": true,
+  "description": "Offline desktop edition of Prisma FieldOps",
+  "author": "Prisma Digital",
+  "license": "UNLICENSED",
+  "main": "main.cjs",
+  "scripts": {
+    "build:win": "node build-windows.cjs",
+    "test": "node --test ../tests/storage.test.mjs"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "digital.prisma.fieldops.qa041",
+    "productName": "Prisma FieldOps 0.4.1 QA",
+    "asar": true,
+    "npmRebuild": false,
+    "directories": {
+      "output": "out"
+    },
+    "files": [
+      "main.cjs",
+      "validators.cjs",
+      "notifications-030.cjs",
+      "preload.cjs",
+      "protocol.cjs",
+      "storage.cjs",
+      "package.json",
+      "!node_modules/**"
+    ],
+    "extraResources": [
+      {
+        "from": "build/web",
+        "to": "web"
+      },
+      {
+        "from": "THIRD-PARTY-NOTICES.txt",
+        "to": "THIRD-PARTY-NOTICES.txt"
+      },
+      {
+        "from": "installer/LICENSE-NSIS.txt",
+        "to": "LICENSE-NSIS.txt"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "signExecutable": false
+    },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "grantFileProtocolExtraPrivileges": false,
+      "onlyLoadAppFromAsar": true,
+      "enableEmbeddedAsarIntegrityValidation": true
+    },
+    "electronLanguages": [
+      "en-US"
+    ],
+    "compression": "maximum"
+  }
+}

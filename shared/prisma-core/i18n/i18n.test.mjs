@@ -1,0 +1,25 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {makeI18n,resolveLanguage,validateCatalogs} from './i18n.mjs';
+import {example} from './example-catalogs.mjs';
+const copy=()=>structuredClone(example);
+test('preferred languages and deterministic fallback',()=>{
+  assert.equal(resolveLanguage('es-ES'),'es');assert.equal(resolveLanguage('pt-PT'),'pt-BR');
+  assert.equal(resolveLanguage('en-GB'),'en-US');assert.equal(resolveLanguage('x_bad'),'en-US');
+});
+test('strict message key parity',()=>{let x=copy();delete x.es['orders.saved'];assert.throws(()=>validateCatalogs(x),/key parity/);});
+test('reject additional keys',()=>{let x=copy();x.es.new='hola';assert.throws(()=>validateCatalogs(x),/key parity/);});
+test('placeholder parity',()=>{let x=copy();x.es['orders.saved']='Guardado {name}';assert.throws(()=>validateCatalogs(x),/entry/);});
+test('reject bad brace form',()=>{let x=copy();x.es['orders.saved']='Guardado {id} {foo';assert.throws(()=>validateCatalogs(x),/entry/);});
+test('missing catalogs cannot silently ship',()=>{let x=copy();delete x.es;assert.throws(()=>validateCatalogs(x),/missing/);});
+test('required localized plural forms',()=>{let x=copy();delete x.es['orders.count'].many;assert.throws(()=>validateCatalogs(x),/plural forms/);});
+test('repeatable locale plural rules',()=>{assert.equal(makeI18n(example,'es').plural('orders.count',2),'2 órdenes de trabajo');assert.equal(makeI18n(example,'en').plural('orders.count',1),'1 work order');});
+test('invalid plural input / missing substitution',()=>{let m=makeI18n(example,'en');assert.throws(()=>m.plural('orders.count',-1));assert.throws(()=>m.t('orders.saved'));});
+test('only owned message properties resolvable',()=>{assert.throws(()=>makeI18n(example,'es').t('constructor'))});
+test('stored catalog is a defensive immutable copy',()=>{let x=copy(),m=makeI18n(x,'es');x.es['app.heading']='otro';assert.equal(m.t('app.heading'),'Espacio de trabajo');});
+test('format region is independent from the Spanish writing standard',()=>{assert.equal(makeI18n(example,'es',{formatLocale:'es-MX'}).lang,'es');assert.throws(()=>makeI18n(example,'es',{formatLocale:'en-US'}));});
+test('equivalent amounts, different formatting, no FX',()=>{const en=makeI18n(example,'en'),pt=makeI18n(example,'pt');assert.match(en.money(123456n,'USD',2),/1,234.56/);assert.match(pt.money(123456n,'USD',2),/1.234,56/);assert.match(pt.money(123456n,'USD',2),/USD/);});
+test('zero, negative and exact large minor units',()=>{let en=makeI18n(example,'en');assert.match(en.money(-1n,'USD',2),/-USD\s+0\.01/);assert.match(en.money(0n,'JPY',0),/JPY\s+0$/);assert.match(en.money(9007199254740993123n,'KWD',3),/9,007,199,254,740,993\.123/);});
+test('reject lossy Number and malformed money metadata',()=>{let en=makeI18n(example,'en');assert.throws(()=>en.money(123,'USD',2));assert.throws(()=>en.money(123n,'usd',2));assert.throws(()=>en.money(123n,'USD',4));});
+test('timezone changes display, not absolute stored data',()=>{let time=Date.parse('2026-12-14T01:30:00Z');assert.notEqual(makeI18n(example,'pt',{timeZone:'America/Sao_Paulo'}).instant(time),makeI18n(example,'pt').instant(time));});
+test('invalid instant and timezone rejected',()=>{assert.throws(()=>makeI18n(example,'pt').instant(NaN));assert.throws(()=>makeI18n(example,'es',{timeZone:'fake/place'}));});
