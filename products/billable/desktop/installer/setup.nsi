@@ -8,8 +8,8 @@ Name "Prisma Billable"
 Caption "Prisma Billable Setup"
 InstallDir "$LOCALAPPDATA\Programs\Prisma Billable"
 OutFile "${OUTPUT}"
-Icon "build/icon.ico"
-UninstallIcon "build/icon.ico"
+Icon "${PROJECT_DIR}\build\icon.ico"
+UninstallIcon "${PROJECT_DIR}\build\icon.ico"
 ShowInstDetails show
 ShowUninstDetails show
 VIProductVersion "${APP_VERSION}.0"
@@ -81,7 +81,7 @@ stage:
   IfFileExists "$INSTDIR\.previous\*.*" install_failed
   ClearErrors
   SetOutPath "$INSTDIR\.staging"
-  File "/oname=${MARKER}" "installer/install-marker.txt"
+  File "/oname=${MARKER}" "${PROJECT_DIR}\installer\install-marker.txt"
   File /r "${PAYLOAD}\*.*"
   IfErrors cleanup_staging
   SetOutPath "$INSTDIR"
