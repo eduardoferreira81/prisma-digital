@@ -1,0 +1,28 @@
+Prisma Billable — Third-party runtime notices
+================================================
+Electron 45.7.0 is redistributed under the MIT license. The Electron
+distribution ships LICENSE.electron.txt and LICENSES.chromium.html beside
+the program executable; keep both with the runtime. The app code has no
+third-party npm runtime package dependencies.
+Electron exact source and license:
+https://github.com/electron/electron/tree/v45.7.0
+https://github.com/electron/electron/blob/v45.7.0/LICENSE
+
+Setup and the generated uninstaller use NSIS 3.12 (v312), from the
+electron-builder-binaries nsis@1.2.1 bundle of 2026-05-23. The unmodified
+upstream license notices are provided in LICENSE-NSIS.txt. NSIS core and
+bundled System plug-in use the zlib/libpng license unless separately noted.
+The LZMA compression module used in Setup is under the Common Public
+License 1.0 with the linking exception in that license notice; the notice
+also covers the build tool's bzip2 and zlib compression modules. Prisma
+application code is a separate work. No extra network plugins are used.
+Corresponding NSIS 3.12 source, including compression modules:
+https://sourceforge.net/projects/nsis/files/NSIS%203/3.12/nsis-3.12-src.tar.bz2/download
+https://sourceforge.net/p/nsis/code/HEAD/tree/NSIS/tags/v312/
+Build compiler bundle and license:
+https://github.com/electron-userland/electron-builder-binaries/releases/tag/nsis%401.2.1
+nsis-bundle-3.12.tar.gz SHA-256:
+56997fdefe25e7928a1a68b4583d08b240b66cf660234053b20131a74cc082f4
+
+electron-builder 26.18.0 is an MIT-licensed build tool, not part of the
+installed application: https://github.com/electron-userland/electron-builder

@@ -1,0 +1,52 @@
+✔ only the fixed private host is an allowed app URL (1.152043ms)
+✔ bundled application and imports have expected mime and isolation headers (10.463171ms)
+✔ non-allowlisted files cannot be loaded by the private protocol (3.652537ms)
+Browser version: 159.0.8154.59 engine: chromium platform: linux channel: unspecified
+Installability (browser diagnostics): []
+✔ real app: demo, customer/project, order-to-receipt, navigation, backup, offline and mobile (3541.589163ms)
+✔ cost catalog: create, copy and edit snapshot, update and remove offline, restore full backup (1649.294067ms)
+✔ catalog import validates allowed types, unique records, safe money and bounded lists (1.648295ms)
+✔ Money preserves every minor digit and distinguishes non-USD estimates (13.966986ms)
+✔ Financial calculations separate markup and equivalent margin (1.170379ms)
+✔ Fractional line values round half up independently and reject overflow (0.334234ms)
+✔ Lifecycle rejects invalid transitions and enforces change order history (1.980716ms)
+✔ Approved value is a snapshot and remains unchanged after estimate edit (0.341474ms)
+✔ Partial invoices and receipts separate unbilled and outstanding, with final Billed gate (0.757529ms)
+✔ Imports reject invalid dates, missing relations, duplicate human references and broken base64 (0.723689ms)
+✔ Search includes related customer and line-item text; applies dates, amounts, status, and archive filters (0.523383ms)
+✔ Demo data validates, 8 statuses exist, and summary matches expected fixture values (1.815542ms)
+✔ Large synthetic dataset, 10,000 orders, validates and scopes results without orphaning records (78.713056ms)
+✔ Validating a legacy record fills omitted collection fields without mutating the input (0.459459ms)
+✔ approval age uses the last submission and never asserts a due date (0.335626ms)
+✔ workflows: first job, real draft recovery, mobile and keyboard access across all screens (2873.644524ms)
+✔ real browser: ledger adjusts by keyboard, blocks paid reversal, reopens billing and persists append-only history (895.322252ms)
+✔ receipt correction is atomic, leaves original intact, updates outstanding, and can itself be reversed (4.445848ms)
+✔ already billed order can reopen work after receipt and billing reversals without altering lifecycle history (0.927681ms)
+✔ correction validates only final net balances and rejects overbilling, over-collection and blank reasons (0.519127ms)
+✔ backup domain rules reject forged, reordered and repeated offsets without accepting a partial correction (1.616819ms)
+PDF verified: Change Order Report
+PDF verified: Project Summary
+PDF verified: Approved Extras
+PDF verified: Unbilled Services
+PDF verified: Financial Summary
+PDF verified: Customer History
+60 stored Blob photographs: 12 selectively loaded and printed across multiple pages.
+Company branding, logo removal, scoped photo selection and two embedded PDF images verified.
+Native print control, 96-row report (9 pages), repeated headings, filters, HTML escaping and 360px layout verified. Browser 159.0.8154.59
+✔ tests/reports.e2e.cjs (3045.102398ms)
+✔ backup round-trips a fixture and rejects conflicting format, version, checksum and unsafe keys (11.902874ms)
+✔ validated photo and text cannot be replaced by content with a false MIME type (4.27135ms)
+✔ maximum-size legacy JSON remains readable, with precise timestamp accounting (10304.960917ms)
+✔ raw attachment size rejects 5 MiB + 1 even when the encoded length is unchanged (59.119449ms)
+✔ non-JSON and unsafe workspace values cannot be accepted for future export (3.671097ms)
+✔ CSV escapes quotation, multiline fields and spreadsheet formulas (0.636401ms)
+✔ real-browser IndexedDB reload, conflict, simultaneous writes and clean-profile attachment restore (1495.142407ms)
+✔ scalable backup rejects a changed attachment, truncated file, trailing bytes, malformed header and accepts legacy JSON (6.662264ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25613.410849

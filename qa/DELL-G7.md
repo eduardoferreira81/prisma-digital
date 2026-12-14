@@ -1,0 +1,10 @@
+# Independent Windows validation on Dell G7
+
+Use a disposable test profile and fictional fixtures. Do not install over a live profile or change SmartScreen, antivirus or signing policy. Record commit, date, Windows build, Node/npm versions, display scale, executable hash and the installer message before testing.
+
+1. Clone the repository and verify the intended commit. Use Node 24 x64 for the initial source-validation pass; capture the exact runtime embedded in Electron separately. In each product's directory run `node --test tests/*.test.mjs` and any product-specific suites in its QA guide.
+2. In each application's `desktop` directory run `npm ci` and `npm run build:win`. Keep artifacts local and record SHA-256 using `Get-FileHash -Algorithm SHA256`. Do not treat a rebuilt package as byte-identical to an older installer.
+3. Run clean installation, startup, restart, offline operation, file dialogs, printing, PDF export, backup/restore with fictional attachments, update/rollback, uninstallation and reinstall. Cover 100%, 125% and 150% scaling and an uncropped 1920×1080 capture, where available. Use the product QA instructions for signed/unsigned limitations and scenarios.
+4. Check ChangeOrder approval/attachment restoration, Billable billing/receipts and timer suspension/resume, and the field service app's schedule, purchasing, inventory and migration in isolated profiles. Preserve smart-screen findings without circumventing protections.
+5. Open Excel workbook copies in native Microsoft Excel. Record desktop and web separately. Confirm formula values, invalid inputs, edit protection and display of negative/zero cases. Check PDF/EPUB appearance and navigation on actual target readers, identifying OS, app, viewport and display settings.
+6. Save cropped previews only as clearly labeled secondary images. Native acceptance evidence must include raw resolution, feature/version, fictional data and exact environment. Redact all device-identifying, account and customer data before submitting evidence. Record actual result or pending status for each case.

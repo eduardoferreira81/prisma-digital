@@ -46,3 +46,15 @@ venv/
 # Test artifacts that may contain local/private data
 qa/local/
 qa/private-evidence/
+
+# Compiled software distributions; preserve original document and artwork formats.
+*.exe
+*.msi
+*.dll
+*.iso
+*.zip
+*.7z
+*.dmg
+!products/*/desktop/build/
+products/*/desktop/build/*
+!products/*/desktop/build/icon.ico

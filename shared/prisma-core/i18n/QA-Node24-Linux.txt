@@ -1,0 +1,25 @@
+✔ preferred languages and deterministic fallback (1.345115ms)
+✔ strict message key parity (2.278961ms)
+✔ reject additional keys (0.302385ms)
+✔ placeholder parity (0.34481ms)
+✔ reject bad brace form (0.275194ms)
+✔ missing catalogs cannot silently ship (0.168964ms)
+✔ required localized plural forms (0.262856ms)
+✔ repeatable locale plural rules (28.451763ms)
+✔ invalid plural input / missing substitution (0.527855ms)
+✔ only owned message properties resolvable (1.168088ms)
+✔ stored catalog is a defensive immutable copy (0.373582ms)
+✔ format region is independent from the Spanish writing standard (0.81691ms)
+✔ equivalent amounts, different formatting, no FX (2.093973ms)
+✔ zero, negative and exact large minor units (0.593884ms)
+✔ reject lossy Number and malformed money metadata (0.346422ms)
+✔ timezone changes display, not absolute stored data (0.951553ms)
+✔ invalid instant and timezone rejected (0.827075ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 129.984011

@@ -1,0 +1,22 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),path=require('node:path'),os=require('node:os');
+const {mkdtemp,rm}=require('node:fs/promises');
+const oldRoot=process.env.FIELDOPS_FROZEN; if(!oldRoot)throw Error('Point FIELDOPS_FROZEN to verified frozen 0.1.0 source');
+const {WorkspaceStore:FrozenStore,unpack:frozenUnpack}=require(path.resolve(oldRoot,'desktop/storage.cjs'));
+const {WorkspaceStore}=require('../desktop/storage.cjs');
+test('frozen 0.1.0 emits password-protected backup, new profile opens it, old profile does not open schema 2',async t=>{
+ const {seedDemo}=await import(path.resolve(oldRoot,'src/demo.mjs'));
+ const {apply}=await import('../src/engine.mjs');const {inventory}=await import('../src/domain/finance.mjs');
+ const root=await mkdtemp(path.join(os.tmpdir(),'fo-frozen-'));t.after(()=>rm(root,{recursive:true,force:true}));
+ const old=new FrozenStore(path.join(root,'old')),qa=new WorkspaceStore(path.join(root,'qa'));
+ const baseline={...seedDemo(new Date('2026-12-12T17:00:00.000Z')),revision:1};
+ await old.save('live',baseline,0);
+ const raw=await old.backup('live','qa-nonsecret');
+ const p=await qa.preview('live',raw,'qa-nonsecret');assert.equal(p.summary.originalSchema,1);
+ const restored=await qa.restore('live',p.token,0);
+ assert.deepEqual(inventory(restored.state),inventory(baseline));
+ const migrated=apply(restored.state,'purchase.activate',{});
+ await qa.save('live',migrated,1);
+ const newArchive=await qa.backup('live');
+ await assert.rejects(()=>frozenUnpack(newArchive),/Unsupported or invalid workspace schema/);
+ assert.deepEqual((await old.load('live')).state,baseline);
+});

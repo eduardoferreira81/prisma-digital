@@ -1,0 +1,4 @@
+2a5ab8a6e14c48618dffb9a79ac66e48b6554cb4d411078f53b6b1038f6c65de  Prisma-Maker-Profit-Kit.xlsx
+bcf190f15c9de709528f0ba415ed7b23ddd497bedcfebb48b2254a74e4efa7cb  Prisma-Maker-Profit-Kit-Demo.xlsx
+59a76f832a57c507b7f10e5c365ec4dc1246d3a972a5cb9c3e92a6dd3f30c3be  Prisma-Pricing-and-Break-Even.xlsx
+3f00dc98e31d797a3a09adfef4199a3e4366dcade12631fd2205ae5ca5662690  Prisma-Maker-Profit-Kit-Quick-Start.pdf

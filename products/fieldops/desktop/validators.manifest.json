@@ -1,0 +1,24 @@
+{
+  "version": "0.27.3",
+  "output": "2c857839962a08d30fd8340b4c762dbe976c29bfb54186ff3d356aa08ce87d89",
+  "inputs": {
+    "desktop/validators.entry.mjs": "20ad66b1574b814f404aad5e3bdb4f729fa73093a01a3dce71d7e1b9b683f582",
+    "src/domain/alerts-030.mjs": "42e66553f9c26b31eb2531d0d7d01ca61ae6e1aa9aa0c0b400e0dc3ca858d322",
+    "src/domain/analytics-030.mjs": "c5d997483554dab25944f910ae0bd428593b2fa6890aade1e71d98c0e53df9a5",
+    "src/domain/currency-030.mjs": "42b8b218948ca397c97676067a34e23c1a5c0be8e20252835ea49dfa073df344",
+    "src/domain/dashboard-020.mjs": "dda9826e7fdd11c2a52b4ccf7aad7f2ba8d87ac9783d351db823e541dd80f556",
+    "src/domain/extras.mjs": "48a1a2576c66baa3f9533275ea7e5e50e98daf6253975f4872471bc6b6f0b306",
+    "src/domain/finance.mjs": "de6cde4970ecd488fcf05d8935e698140116551e658379b2fb603f7678d9c7f0",
+    "src/domain/inspections-020.mjs": "a37dded69c58f3dbca2d905b902deb6c6f277764189d38f7ed112ccf3cc2c5b2",
+    "src/domain/planning-core.mjs": "db42ec2babf97adeccf14b277200ed3c68cb0df0df201479f2e9d1b8235ee2d0",
+    "src/domain/procurement.mjs": "f997c152fc86a33fcd67f0e7a0d420cc106ed149921ecafa264ea8f32323ec3d",
+    "src/domain/purchase-manifest.mjs": "865ec880fe8f2b9b7599f54bd28959a2fa9b3cc2d6433485f6ff1eae0be7bb91",
+    "src/domain/quote-scenarios.mjs": "47468f410cf68d71d1137c88b8e49eb7ff496da708fc9c18e2d1dbe10b29e64c",
+    "src/domain/report-builder-030.mjs": "a324ea22cf96ae3439bc3e86a04ef4e99aff0966870ec3101442dbeb4a9de955",
+    "src/domain/reports-020.mjs": "3f809d1d0cb64c2865297d487547a0a3c2ba202502cbf3fc64997526a3f416b1",
+    "src/domain/schedule.mjs": "f58d04bcdf74e6c222ad3cd9aabe559859cc323b772e32c2124ebfbfaa763d5c",
+    "src/domain/service-assurance-020.mjs": "7a848e97c4ada1f574d5ea36400c9ea6981deee873dc5ea3ada683ab39d51ed9",
+    "src/domain/stock-control.mjs": "0821830e6413a7ea52f736c94d4bf31ccb690049c9ee217d65d571ff8d93769b",
+    "src/domain/work.mjs": "0ee93b42c85382ca428b14dac8d95db238dcc85b49e8fb4badd654ff2504eeb8"
+  }
+}

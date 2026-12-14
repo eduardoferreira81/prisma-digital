@@ -1,40 +1,34 @@
+<p><img src="branding/prisma-digital-original.png" alt="Prisma Digital original mark" width="118"></p>
+
 # Prisma Digital
 
-Central repository for Prisma Digital products, shared components, documentation and quality assurance.
+Independent software, practical financial tools and editorial work. This is the central engineering and documentation repository. It is not a storefront and candidate files are not commercial releases.
 
-> Public repository. Never commit credentials, API keys, customer information, private commercial records, or unlicensed third-party material.
+| Product | Current identified version | Status |
+|---|---|---|
+| [Maker Profit Kit](products/maker-profit-kit/) | 1.0 | Published; workbooks, calculator and guide. |
+| [Prisma ChangeOrder](products/changeorder/) | 1.1.1 | Release candidate; native Windows validation pending. |
+| [Prisma Billable](products/billable/) | 0.3.0 | Release candidate; native Windows validation pending. |
+| [Field service management application](products/fieldops/) | 0.4.1 QA | Frozen QA candidate. FieldOps is an internal codename, not an approved commercial name. |
+| [The Small Contractor's Profit Handbook](products/profit-handbook/) | 0.4.1 RC | Editorial candidate; see product intake status. |
+| The Small Service Business Playbook | Unversioned | Planned; no complete manuscript verified. |
 
-## Product portfolio
+[Full portfolio and roadmap](planning/PORTFOLIO.md) includes Prisma Core, Gaming, comics, romance lines and institutional materials.
 
-| Product | Current candidate identified | Source intake |
-|---|---:|---|
-| Prisma FieldOps | 0.4.1 QA | Pending repository import |
-| Prisma ChangeOrder | 1.1.1 | Pending repository import |
-| Prisma Billable | 0.3.0 | Pending repository import |
-| The Small Contractor's Profit Handbook | 0.4.1 RC | Pending source and release-artifact review |
+## Preview
 
-Versions above identify available private audit candidates, not commercial release approvals.
+[![Billable profitability view, fictional data](products/billable/docs/evidence/screens/profitability.jpg)](products/billable/docs/evidence/screens/profitability.jpg)
 
-## Repository layout
+These are product captures, not mockups or native Windows certification. Follow each product README for the environment and limitations.
 
-- `products/fieldops/` — FieldOps application and product documentation.
-- `products/changeorder/` — ChangeOrder application and product documentation.
-- `products/billable/` — Billable application and product documentation.
-- `products/profit-handbook/` — handbook source, workbook and publication assets.
-- `shared/` — reusable components and utilities.
-- `qa/` — test plans, evidence and validation reports.
-- `documentation/` — architecture, security, legal and governance documents.
+## Build and validation
 
-Each product must remain independently buildable and testable. Preserve its own versioning, dependencies, build instructions, tests and third-party notices.
+The desktop products use JavaScript and Electron with independently pinned build dependencies. The Handbook uses editable Markdown and a PDF/EPUB build pipeline; spreadsheet releases preserve formulas and versioned bytes.
 
-## Release and legal gate
+- [Independent Windows validation on Dell G7](qa/DELL-G7.md)
+- [Repository intake status](documentation/REPOSITORY-INTAKE.md)
+- [Shared components](shared/)
+- [Midnight Premium](branding/)
+- [Rights notice](RIGHTS.md) and [quality and legal policy](documentation/QUALITY-AND-LEGAL-POLICY.md)
 
-No product is considered approved for commercial release merely because it builds or installs. Release candidates require documented functional, security, privacy, mathematical, originality, licensing, accessibility and legal review as applicable.
-
-Prisma Digital products are educational and analytical. They must explain assumptions, alternatives, limitations and possible consequences without prescribing individualized business decisions or promising outcomes.
-
-See [repository intake status](documentation/REPOSITORY-INTAKE.md) and [quality and legal policy](documentation/QUALITY-AND-LEGAL-POLICY.md).
-
-## Development
-
-Use descriptive commits. Avoid committing generated installers, large build outputs, local databases, secrets, customer data or temporary files unless a specific release-artifact decision authorizes them.
+Keep releases, products and customer environments separate. Do not commit secrets, personal data, compiled installers, applications or distribution archives. Public repository access does not constitute an open-source license, trademark clearance or commercial release approval.

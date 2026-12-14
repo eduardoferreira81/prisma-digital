@@ -1,0 +1,65 @@
+{
+  "engine": "159.0.8154.59",
+  "machine": "linux",
+  "case": "One customer and one active project. Capture first extra as draft; no price or photos.",
+  "baseline": {
+    "trace": [
+      [
+        "click",
+        "View change orders"
+      ],
+      [
+        "click",
+        "New change order"
+      ],
+      [
+        "select",
+        "Project"
+      ],
+      [
+        "type",
+        "Title"
+      ],
+      [
+        "click",
+        "Save change order"
+      ]
+    ],
+    "pointerClicks": 3,
+    "actions": 5,
+    "timesMs": [
+      150,
+      179,
+      164,
+      145,
+      133
+    ],
+    "medianMs": 150
+  },
+  "candidate": {
+    "trace": [
+      [
+        "click",
+        "Record extra work"
+      ],
+      [
+        "type",
+        "Title"
+      ],
+      [
+        "click",
+        "Save change order"
+      ]
+    ],
+    "pointerClicks": 2,
+    "actions": 3,
+    "timesMs": [
+      101,
+      105,
+      108,
+      99,
+      95
+    ],
+    "medianMs": 101
+  }
+}

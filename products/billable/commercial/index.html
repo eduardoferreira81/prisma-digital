@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Prisma Billable | Private product preview</title>
+<style>
+:root{color-scheme:dark;--bg:#080f1d;--panel:#101c2b;--line:#34465c;--ink:#f3f7fb;--sub:#b9c9da;--cyan:#72e3f4;--violet:#bca1f8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+a{color:var(--cyan);text-underline-offset:.28em}a:focus-visible,summary:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
+.wrap{max-width:71rem;margin:auto;padding:0 clamp(1.1rem,4vw,3rem)}
+.notice{border-bottom:1px solid var(--line);color:var(--sub);font-size:.9rem;margin:0;padding:.6rem 0;text-align:center}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;padding:1.15rem 0;border-bottom:1px solid var(--line)}
+nav span{display:inline-flex;gap:.6rem;align-items:center;font-weight:750} nav img{object-fit:contain} nav a{margin-inline:.35rem}
+.hero{padding:clamp(2.8rem,8vw,6rem) 0 2rem;display:grid;grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);align-items:center}
+h1,h2,h3,p{margin-top:0} h1{font-size:clamp(2.6rem,6vw,4.8rem);line-height:1.05;letter-spacing:-.055em;margin-bottom:1.25rem} h2{font-size:clamp(1.55rem,4vw,2.5rem);line-height:1.18;letter-spacing:-.035em}
+.kicker{color:var(--cyan);font-size:.8rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase}
+.muted,figcaption{color:var(--sub)} .lead{font-size:1.16rem;max-width:43ch;color:var(--sub)}
+.jump{display:inline-block;padding:.6rem .95rem;border:1px solid var(--cyan);border-radius:.45rem;text-decoration:none;font-weight:750}
+section{padding:2rem 0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.card,details{background:var(--panel);border:1px solid var(--line);border-radius:.65rem;padding:1.15rem}
+.card p,details p{margin-bottom:0;color:var(--sub)}.card h3{margin-bottom:.4rem;font-size:1.1rem}
+figure{margin:0}.workshot{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:.65rem;background:#121c2f}figcaption{font-size:.85rem;margin-top:.55rem}
+.evidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem;align-items:start}.evidence h3{margin-bottom:.5rem}
+details+details{margin-top:.65rem}summary{cursor:pointer;font-weight:700}details p{margin-top:.7rem}footer{border-top:1px solid var(--line);padding:1.5rem 0;color:var(--sub);overflow-wrap:anywhere}
+@media(max-width:48rem){.hero,.grid,.evidence{grid-template-columns:1fr}nav{justify-content:flex-start}nav span{flex-basis:100%}}
+</style>
+</head>
+<body>
+<p class="notice">Private review · Development candidate 0.3.0 · Not available for purchase</p>
+<div class="wrap">
+<nav aria-label="Preview navigation">
+<span><img src="prisma-digital.png" width="30" height="30" alt="">Prisma Digital</span>
+<div><a href="#workflow">Workflow</a><a href="#screens">Screens</a><a href="#faq">FAQ</a></div>
+</nav>
+<main>
+<header class="hero">
+<div>
+<p class="kicker">Time tracking &amp; project profitability</p>
+<h1>Prisma Billable</h1>
+<p><strong>Track your time. Recover lost revenue. Know your real profit.</strong></p>
+<p class="lead">See what you worked, what you haven't billed, and whether a project paid enough to cover the time and money you put into it.</p>
+<a class="jump" href="#screens">See the workspace</a>
+</div>
+<figure><a href="overview.png"><img class="workshot" src="overview.png" alt="Prisma Billable Overview with fictional billable hours, outstanding balances, and unbilled work"></a><figcaption>Overview with sample data from the development app.</figcaption></figure>
+</header>
+<section id="workflow" aria-labelledby="workflow-title">
+<p class="kicker">From time to payment</p>
+<h2 id="workflow-title">See where your hours and money went</h2>
+<div class="grid">
+<article class="card"><h3>Capture time while you work</h3><p>Start a timer without setting up a project first, or add time manually. Classify entries later and review overlaps before billing.</p></article>
+<article class="card"><h3>Find work you haven't billed</h3><p>Turn eligible time and expenses into billing records. Track partial payments, reversals and amounts still due.</p></article>
+<article class="card"><h3>Check the real cost of a project</h3><p>Compare recorded revenue, labor and expenses across clients. Test your next hourly rate or fixed-price quote with the pricing tools.</p></article>
+</div>
+</section>
+<section class="evidence" id="screens" aria-labelledby="screens-title">
+<div><p class="kicker">Development screenshots</p><h2 id="screens-title">Does the project still pay?</h2><p class="muted">See how costs and non-billable hours affect the result. Missing costs are flagged so you can see when a margin is incomplete.</p><p class="muted">The screens show fictional data. They are not evidence of native Windows installation or certification.</p></div>
+<figure><a href="profitability.png"><img class="workshot" src="profitability.png" alt="Prisma Billable Profitability workspace showing financial indicators, budgets and rate analysis with fictional data"></a><figcaption>Profitability workspace with sample data.</figcaption></figure>
+</section>
+<section id="faq" aria-labelledby="faq-title">
+<h2 id="faq-title">Frequently asked questions</h2>
+<details><summary>What platform is this built for?</summary><p>Windows x64. The intended desktop installer includes the runtime and does not require a separate Node.js installation or external browser. Native Windows acceptance and the observed security prompt are still pending for this unsigned development build.</p></details>
+<details><summary>Do I need an account or internet connection?</summary><p>The app is designed for offline desktop use with records stored on the device and no required account or telemetry. This version does not sync workspaces or support simultaneous multi-device editing.</p></details>
+<details><summary>Can I move my data in and out?</summary><p>Preview and map CSV columns before confirming imports. Export reports to CSV or PDF. A limited Clockify English Detailed Report preset requires one person, uninvoiced rows and one confirmed offset. PDF preview is limited to the first 5,000 filtered rows; CSV includes all filtered rows.</p></details>
+<details><summary>How do backups work?</summary><p>A .pbak file includes workspace records and supported receipt attachments, with a plain or optional password-encrypted format. Keep the password separately, since it cannot be recovered. This does not encrypt the live workspace. Restoring replaces your current workspace; it does not merge records. Keep a fresh copy somewhere private and separate from the device.</p></details>
+<details><summary>Does it watch active apps or window titles?</summary><p>No. This build relies on the timer, manual records and review of ambiguous time sessions. It does not record your apps, windows or keystrokes.</p></details>
+<details><summary>Does it process payments or issue certified invoices?</summary><p>No. Billable records amounts charged and payments received, and generates commercial documents. It does not process payments, combine currencies or offer tax or accounting certification.</p></details>
+</section>
+</main>
+<footer><strong>Prisma Digital</strong> · prismadigitalglobalcontact@gmail.com · Instagram: @prisma.digital.global</footer>
+</div>
+</body>
+</html>
