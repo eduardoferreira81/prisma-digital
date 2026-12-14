@@ -3,7 +3,7 @@
 **Data:** 14/12/2026 (America/Sao_Paulo)  
 **Ambiente:** Dell G7 7588; Windows 10 Home Single Language 22H2, build 19045, x64.  
 **Fonte auditada:** `eduardoferreira81/prisma-digital`, commit `cd4862141f2fd37cea56437894bfe4c7df807241`.  
-**Escopo:** preparação, integridade, testes automatizados, compilação e inspeção estática. Esta edição não representa homologação de uso final: instalação, execução e a maioria dos testes manuais de GUI aguardam confirmação para executar os instaladores locais e uma tela de teste segura.
+**Escopo:** preparação, integridade, testes automatizados, compilação e inspeção estática. A edição inclui instalação e inspeção visual parcial do FieldOps 0.4.1 QA, com evidências guardadas localmente. A matriz distingue testes executados, bloqueados e ainda não executados; esta não é homologação completa.
 
 ## Resumo do ambiente
 
@@ -26,7 +26,7 @@ O repositório público não lista releases publicados na página [GitHub Releas
 - The Small Contractor's Profit Handbook 0.4.1 (release candidate).
 - Maker Profit Kit 1.0 e planilha auxiliar de preço/break-even.
 
-SHA-256 de Electron 45.7.0 x64 conferido contra o manifesto oficial e o pin do build: `911cf1d9f6f0af55971f53a3e316b5c22706eaba6c54095f976446932c3cfd82`. Installers locais foram gerados a partir da cópia em QA e permanecem sem assinatura Authenticode. Não foram instalados/executados nesta etapa.
+SHA-256 de Electron 45.7.0 x64 conferido contra o manifesto oficial e o pin do build: `911cf1d9f6f0af55971f53a3e316b5c22706eaba6c54095f976446932c3cfd82`. Installers locais foram gerados a partir da cópia em QA e permanecem sem assinatura Authenticode. O instalador FieldOps foi executado no ambiente de QA após autorização do usuário; ChangeOrder e Billable continuam sem instalação visual.
 
 Auditoria de manifestos do repositório: 182 arquivos correspondem no caminho declarado; seis ativos correspondem ao hash, mas estão sob `Releases/0.4.1` em vez de no caminho listado; quatro entradas não foram encontradas (PDF de amostra privada, ZIP de auditoria, ZIP de adendo jurídico e documento de estoque); uma entrada README do FieldOps diverge do hash esperado. Total: 193 linhas/entradas consideradas. Detalhes em `C:\PrismaDigital\QA\Packages\sha256-manifest-audit.json`.
 
@@ -47,13 +47,32 @@ Auditoria de manifestos do repositório: 182 arquivos correspondem no caminho de
 | CO-PKG-01 | Integridade e extração estática do ChangeOrder 1.1.1 | Conteúdo extraído idêntico ao stage | 38 arquivos e 324.834.916 bytes correspondem exatamente; x64; sem certificado | `changeorder-build-win-regression.txt`, `changeorder-extract.txt`; SHA-256 `4f99af807500a35b6f979604719bacd5758d1478a24623abd66cb804598f957a` | Aprovado estático | Média (assinatura ausente) |
 | BILL-PKG-01 | Integridade/extração estática do Billable 0.3.0 | Conteúdo extraído idêntico ao stage | 40 arquivos e 324.771.418 bytes correspondem exatamente; x64; sem certificado | `billable-package-static.txt`; SHA-256 `5bce7b3da36f903abe69c412c610cfc97d7f7b049c5a39d2ff2c03115716e225` | Aprovado estático | Média (assinatura ausente) |
 | HANDBOOK-UNIT-01 | Unittest Python 3.13, UTF-8 ativado no processo QA | Casos do pacote sem falhas | 57/57 passaram com `PYTHONUTF8=1`; execução padrão anterior falhou por decodificação CP1252 em fontes UTF-8 | `handbook-tests-python313-utf8.txt`; `handbook-tests-python313.txt` | Aprovado com configuração; reprodutibilidade padrão reprovada | Baixa |
-| XLSX-STATIC-01 | Auditoria OOXML de 5 arquivos Excel | Fórmulas sem erros, macros ou links externos suspeitos | 322 fórmulas em cada workbook Handbook; 3.436 em cada Maker demo/clean; 14 na auxiliar. Sem erros em fórmulas, macros, links externos ou folhas ocultas | `workbook-static-audit.json` | Aprovado estático | Informativo |`r`n| SEC-DEPS-01 | `npm audit` em dependências instaladas e runtime production-only | Sem advisories de dependências | Cada lockfile reportou 12 vulnerabilidades em dependências de build/desenvolvimento (11 moderadas, 1 alta, 0 críticas); `npm audit --omit=dev` reportou 0 vulnerabilidades em produção nos três apps | `*-npm-audit.json`; `*-npm-audit-production.json` em `C:\PrismaDigital\QA\Reports` | Reprovado no grafo completo; aprovado em produção | Média (alta no grafo de build) |
+| XLSX-STATIC-01 | Auditoria OOXML de 5 arquivos Excel | Fórmulas sem erros, macros ou links externos suspeitos | 322 fórmulas em cada workbook Handbook; 3.436 em cada Maker demo/clean; 14 na auxiliar. Sem erros em fórmulas, macros, links externos ou folhas ocultas | `workbook-static-audit.json` | Aprovado estático | Informativo |
+| SEC-DEPS-01 | `npm audit` em dependências instaladas e runtime production-only | Sem advisories de dependências | Cada lockfile reportou 12 vulnerabilidades em dependências de build/desenvolvimento (11 moderadas, 1 alta, 0 críticas); `npm audit --omit=dev` reportou 0 vulnerabilidades em produção nos três apps | `*-npm-audit.json`; `*-npm-audit-production.json` em `C:\PrismaDigital\QA\Reports` | Reprovado no grafo completo; aprovado em produção | Média (alta no grafo de build) |
 | XLSX-EXCEL-01 | Abrir cópia Demo Handbook no Excel 2016 | Renderizar cálculos de exemplo | A captura mostra overhead mensal US$ 6.000, 200 h produtivas, US$ 30/h, margem 40%, break-even US$ 15.000 | [`evidence/handbook-demo-excel.png`](evidence/handbook-demo-excel.png); metadados na mesma pasta | Aprovado parcial | Informativo |
 | PUB-STATIC-01 | Inspecionar PDF e estrutura EPUB Handbook 0.4.1 | PDF legível sem corrupção; EPUB ZIP íntegro com OPF e navegação | PDF abre estruturalmente: 149 páginas, 209 links, sem criptografia; EPUB íntegro, 95 membros, OPF, nav.xhtml e toc.ncx. Primeira página é capa ilustrada sem texto extraível (visível no render). Leitura profissional em leitor ainda não verificada | `publication-static-check.json`; `handbook-p1-preview.png` | Aprovado estrutural; bloqueado visual em leitor | Baixa |
 | SEC-OS-01 | Avaliar suporte geral do SO | SO em suporte | Windows 10 Home fora de suporte geral desde 14/10/2025 | [ciclo de vida Microsoft](https://learn.microsoft.com/en-us/lifecycle/products/windows-10-home-and-pro) | Reprovado como requisito de segurança do ambiente | Alta |
-| GUI-FOPS-* | Instalação limpa/abertura/fechamento/escala/offline/Demo/Live, CRUD, agenda, financeiro, estoque, anexos, impressão/exportação, backup/restauração, persistência, atualização/reversão, erros, desempenho, privacidade | Evidência visual ou verificável para cada cenário | Não executados. A sessão visível exibia sessões remotas corporativas ativas; interação foi interrompida para não tocar nessas janelas. Instalação/executável local sem assinatura aguarda confirmação explícita de ação no computador | Sem evidência ainda | Bloqueado | Não avaliada |
+| GUI-FOPS-* | Instalação/uso visual do FieldOps | Evidência de execução necessária | Testes discriminados na seção “Sessão visual FieldOps”; o restante segue não executado ou bloqueado | imagem Demo e backup local | Parcial | Alta/Não avaliada |
 | GUI-CO-* / GUI-BILL-* | Instalação e execução dos instaladores auxiliares no Dell | Evidência visual dos fluxos | Não executados; mesma barreira de execução local e tela ocupada | Sem evidência ainda | Bloqueado | Não avaliada |
 | XLSX-MAKER-UI-* | Abrir no Excel as cópias Demo/Clean Maker e validar cenários com valores esperados | Cálculos demonstráveis na GUI do Excel | Auditoria estática passou; cenários interativos e screenshot não executados nesta sessão | Sem evidência ainda | Bloqueado | Não avaliada |
+
+## Sessão visual FieldOps 0.4.1 QA (14/12/2026)
+
+Aplicativo instalado pelo instalador NSIS construído localmente em QA (sem assinatura), inicialmente no destino padrão do usuário. Uma primeira tentativa terminou sem instalar; repetição completou e criou o atalho, então o teste considera somente a segunda tentativa como instalação válida. Não foram aceitos prompts para reduzir proteções do Windows.
+
+| ID | Procedimento executado | Esperado | Observado | Evidência | Classe | Gravidade |
+|---|---|---|---|---|---|---|
+| FOPS-INSTALL-01 | Instalação limpa da compilação QA, após confirmar ausência prévia das chaves/pastas/atalhos do produto | Instalar e iniciar sem modificar outros produtos | Primeira tentativa encerrou sem instalação; segunda instalou no destino padrão e abriu o app. Instalador e executável sem Authenticode | log de build e inspeção local; imagem de tela abaixo | Aprovado com observação; tentativa 1 inconclusiva | Média |
+| FOPS-START-01 | Abrir e maximizar o app; inspecionar título e página Overview | Inicialização sem erro e navegação visível | Abriu como “Prisma FieldOps 0.4.1 QA”; workspace local | captura Demo Overview | Aprovado parcial | Baixa |
+| FOPS-LIVE-01 | Inspecionar estado inicial em Live | Dados de teste isolados, sem semear clientes reais | Overview mostrou 0 agendamentos, solicitações, saldo e ordens; cliente fictício foi criado posteriormente com email `example.invalid` | árvore de acessibilidade da janela; report local | Aprovado parcial | Informativo |
+| FOPS-DEMO-01 | Entrar em Open demo e observar aviso e indicadores | Dados de demonstração identificados e separados do Live | Aviso literal “Fictional demonstration. Changes cannot enter your live workspace.”; demo exibiu contagens de agenda e valores financeiros | [`FO-DEMO-OVERVIEW.png`](evidence/FO-DEMO-OVERVIEW.png) | Aprovado | Informativo |
+| FOPS-CRUD-01 | Criar cliente sintético QA Fictitious Builder no Live | Persistir registro fictício sem dados pessoais reais | Interface confirmou “Saved locally.” e listou customer ativo; edição/exclusão não testadas | árvores de acessibilidade e screenshot atual de Demo; nenhuma imagem individual do formulário | Aprovado criação; edição/exclusão não executadas | Baixa |
+| FOPS-BACKUP-01 | Exportar backup portátil do workspace fictício | Criar arquivo local e confirmar êxito | Interface confirmou “Portable backup saved.”; arquivo 945 bytes SHA-256 `794D5CA1B07ADE7206C4D14DEC53FF5CC135B0C2EF3E8AC6F1133FED49ED72F1`; fluxo salvou em `C:\PrismaDigital\QA\Reports\Prisma-FieldOps-live-2026-12-14.pfbak`. header de formato marca exportação sem senha (`encrypted=false`), apenas com dados sintéticos. Interface informa que a base ativa também não é criptografada | arquivo na pasta local Reports e estado acessível pós-save | Aprovado exportação; segurança/reimportação pendentes | Média |
+| FOPS-RESOURCE-01 | Amostrar processos FieldOps após navegação | Registrar consumo sem threshold fornecido | 5 processos observados, incluindo setup residual; quatro processos do app somaram ~1.26 GB de working set, amostra momentânea; CPU acumulada variou por processo, sem baseline/intervalo de duração | amostra Get-Process em `C:\PrismaDigital\QA\Reports` | Medido, sem veredito de desempenho | Informativo |
+| FOPS-UI-02 | Medir escala/contraste em resolução nativa observada | Legibilidade sem clipping | Interface em 1427x818, nav lateral rolável; escala do Windows não foi alterada. Fluxos em janelas menores e outros DPI não testados | screenshot | Parcial | Baixa |
+| FOPS-REMAINING-* | Offline; modos Demo/Live com mutação bloqueada; edição/remoção; agenda/conflitos; finanças por entrada; estoque; anexos; impressão/export; restauração; reinício/persistência; upgrade/rollback; erros; estabilidade prolongada; privacidade em rede | Casos passam com evidência reprodutível | Ainda não executados nesta sessão. Não foi desconectada rede para preservar sessões de trabalho; nenhum conflito, anexo, impressão, restore ou atualização foi induzido | Sem evidência, portanto não aprovados | Não executado | Não avaliada |
+
+O app foi mantido aberto ao fim desta etapa, no desktop isolado de QA e na página Settings & backup. Não foi apagado o cliente de teste nem o backup: a exclusão da base local alteraria dados, e a restauração ainda não foi validada. Ambos devem ser considerados artefatos exclusivamente de QA.
 
 ## Defeitos e riscos encontrados
 
@@ -68,10 +87,10 @@ Auditoria de manifestos do repositório: 182 arquivos correspondem no caminho de
 
 ## Próximos passos pendentes
 
-- Confirmar autorização imediata para executar os instaladores gerados em QA e os aplicativos de teste.
-- Repetir a parte visual em bloco contínuo e seguro, com somente as janelas de QA ativas; se sessões corporativas precisarem permanecer na tela, manter os testes de GUI bloqueados.
-- Com a autorização, coletar evidência de instalação/uso/desinstalação do FieldOps em conta de teste local, e de abertura interativa das planilhas, sem dados reais.
-- Atualizar esta matriz caso os bloqueios sejam resolvidos. Nenhum teste bloqueado deve ser interpretado como aprovado.
+- Prosseguir com testes restantes da GUI do FieldOps em sessão visual contínua, incluindo conflitos de agenda, edição/exclusão e verificação de restore em cópia de dados.
+- Criar perfil/diretório separado de dados do FieldOps, se suportado, antes de testes de importação/restauração que sobrescrevam estado.
+- Inspecionar CLI/logs de desempenho e registrar encerramento/reabertura do app; executar suites visuais restantes sem tocar nas sessões do desktop principal.
+- Instalar visualmente ChangeOrder/Billable e abrir Maker no Excel em sessão contínua. Nenhum teste ainda sem evidência deve ser interpretado como aprovado.
 
 
 
