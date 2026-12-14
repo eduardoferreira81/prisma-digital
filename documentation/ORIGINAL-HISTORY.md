@@ -17,4 +17,4 @@ The hashes below identify original source-workspace commits recovered from the a
 | Profit Handbook | Editorial Review 0.4.0 | 6af4429 |
 | Profit Handbook | Release Candidate 0.4.1 | f18f245 |
 
-The first Handbook PDF has an already recorded standalone-versus-audit mismatch and is not represented as a byte-identical artifact. The 0.2.0, 0.3.0 and 0.4.0 archived format files are verified against their own original manifests. Current 0.4.1 remains unchanged. The editable historical authoring trees are separate from the archived document artifacts; no attempt is made to label the current source as their source.
+The first Handbook edition has two original PDF variants with distinct hashes. Both are preserved, separately labeled, in [the 0.1.0 archive](../products/profit-handbook/releases/0.1.0/README.md) alongside its original EPUB and workbooks. The 0.2.0, 0.3.0 and 0.4.0 archived format files are verified against their own original manifests. Current 0.4.1 remains unchanged. The editable historical authoring trees are separate from the archived document artifacts; no attempt is made to label the current source as their source.
