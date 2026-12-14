@@ -24,7 +24,7 @@ Command line defined: "APP_VERSION=1.1.1"
 Command line defined: "PROJECT_DIR=C:\PrismaDigital\QA\Work\prisma-digital-lf\products\changeorder\desktop"
 Command line defined: "PAYLOAD=C:\PrismaDigital\QA\Work\prisma-digital-lf\products\changeorder\desktop\out\win-unpacked"
 Command line defined: "OUTPUT=C:\PrismaDigital\QA\Work\prisma-digital-lf\products\changeorder\desktop\out\Prisma-ChangeOrder-installer.pending.exe"
-Processing config: C:\Users\Eduardo\AppData\Local\electron-builder\Cache\nsis@1.2.1\nsis-bundle-3.12-wfwns\windows\nsisconf.nsh
+Processing config: <profile-redacted>\AppData\Local\electron-builder\Cache\nsis@1.2.1\nsis-bundle-3.12-wfwns\windows\nsisconf.nsh
 Processing script file: "installer/setup.nsi" (ACP)
 
 Processed 1 file, writing output (x86-unicode):
@@ -44,3 +44,4 @@ CRC (0xA6A471BE):                  4 / 4 bytes
 
 Total size:                108494349 / 325076397 bytes (33.3%)
 Unsigned offline installer: C:\PrismaDigital\QA\Work\prisma-digital-lf\products\changeorder\desktop\out\Prisma-ChangeOrder-1.1.1-Setup-x64.exe
+
