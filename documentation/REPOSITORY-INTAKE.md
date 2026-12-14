@@ -1,26 +1,9 @@
 # Repository intake status
 
-This file records the source packages identified for migration into this repository. It is not evidence that source code has already been committed.
+The initial batch imports the verified current FieldOps 0.4.1 QA, ChangeOrder 1.1.1 and Billable 0.3.0 sources, Maker Profit Kit 1.0 workbooks/guide and Prisma Core pilot and i18n reference. See per-product manifests and the [portfolio](../planning/PORTFOLIO.md). It is not a declaration of complete historical migration.
 
-## Source candidates located
+Validation on Linux Node 24.24.0: QA app 156 pass; ChangeOrder 37 pass and one IndexedDB browser-only skip; Billable 67 pass and one IndexedDB browser-only skip. No failures in those three runs. These are new runs against the imported current snapshots, not replacements for the separate original release evidence.
 
-| Product | Candidate package | SHA-256 |
-|---|---|---|
-| FieldOps 0.4.1 | Prisma-FieldOps-0.4.1-Source.zip | `a7375624c1eb27f6b652158b25075840c0ca8bd65c3828bfc03e6a3afcb41217` |
-| ChangeOrder 1.1.1 | Prisma-ChangeOrder-1.1.1-Source.zip | `9d2b8129898dc261bb0f71bdeb8cd5d16561eb1cab7640ff9c812dbe5c049e41` |
-| Billable 0.3.0 | Prisma-Billable-0.3.0-Source.zip | `1df0cf414afee00e2b64532d1bd5d21e36b07e32e2fb1406380945da540935ee` |
-| Profit Handbook 0.4.1 | PDF, EPUB, workbook and audit/ legal addendum archives identified | See Library release manifest; source manuscript package still requires identification |
+Implementation snapshots and released documents must preserve original bytes. Rebuild instructions are distinct from reproducible historical binaries. Removed from public intake: one Portuguese FieldOps engineering memo containing a private Library link. Original remains in its source archive. Secret scanning, integrity checking and asset review precede integration; they do not constitute independent legal clearance. The Handbook transfer bundle from initial intake contains two workbook copies that differ from the 0.4.1 manifest. Do not use that bundle as the authority for the 0.4.1 worksheets; use the frozen release manifest and individually verified files.
 
-## Import requirements
-
-1. Obtain the exact source archive for each product and verify its SHA-256 against its release manifest.
-2. Inspect archive paths before extraction. Reject secrets, credentials, real customer data, machine-specific files and unlicensed assets.
-3. Extract source files into the matching `products/<slug>/` directory, removing only the archive's redundant top-level wrapper directory.
-4. Preserve product-specific README, build instructions, tests, third-party notices, licenses and changelogs.
-5. Keep installers and generated build outputs out of source directories. Use GitHub Releases for approved distributable binaries where appropriate.
-6. Run static scans and product tests after import.
-7. Record the source archive checksum, imported commit and exclusions in each product's `IMPORT-MANIFEST.md`.
-
-## Current state
-
-The repository was initially empty. The initial governance scaffold is being established first. Product source code is not yet present until the verified source packages are imported.
+Pending: import the verified Handbook files and source; bring in historical snapshots and version tags with original commit/provenance mapping; review remaining branding, marketing, legal research and editorial planning files for public-repository suitability; obtain actual Windows evidence. Never commit private audit packets or production accounts/customer data. Do not commit executables, installers or full distribution archives.
