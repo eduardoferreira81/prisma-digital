@@ -1,0 +1,48 @@
+# Operating systems and editors
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# Dependencies and generated output
+node_modules/
+dist/
+build/
+release/
+out/
+coverage/
+.cache/
+.tmp/
+temp/
+*.log
+
+# Local databases and user data
+*.sqlite
+*.sqlite3
+*.db
+user-data/
+profiles/
+backups/
+local-data/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Test artifacts that may contain local/private data
+qa/local/
+qa/private-evidence/
