@@ -1,0 +1,15 @@
+Prisma FieldOps 0.4.1 QA — GUI observation log
+Date/time: 2026-12-14 America/Sao_Paulo
+Method: live native Windows UI via accessibility tree and screenshot; actions executed only in QA virtual desktop. All values entered were synthetic.
+
+- Clean install: initial attempt ended without a target installation; second attempt completed, created product shortcut, and started the app. No existing product install was present beforehand.
+- Overview / Demo: live overview opened with 0 appointments, 0 requests, 0 overdue jobs, 0 completed-unbilled, and $0 balance. Demo displayed a persistent banner: “Fictional demonstration. Changes cannot enter your live workspace.” Demo dashboard showed 2 appointments, 1 unassigned visit, 1 open request, 1 overdue job, 2 completed-unbilled and $700 outstanding. Screenshot: Evidence/Spreadsheets/FO-DEMO-OVERVIEW.png.
+- Customers & locations: saved customer “QA Fictitious Builder”, contact “Jordan Example”, fake email qa@example.invalid, phone 555-0100 and synthetic address. UI confirmed “Saved locally.”; customer appeared Active. No edit/delete operation performed.
+- Requests: clicking Save on an empty New request form returned “Please select an item in the list.”; no row was saved.
+- Schedule & dispatch: calendar rendered weekly columns Mon Dec 14–Sun Dec 20 in America/New_York; no work orders/visits. Schedule visit form states “Overlaps are rejected.” and Save on an empty form returned “Please select an item in the list.” No overlap was induced.
+- Inventory: created “QA Synthetic Fastener”, SKU QA-TEST-001, unit box, cost $10.00, price $18.50 and low-stock threshold 2. Initial availability: 0, $0 valuation, Low Stock. Entered receipt quantity 5 at $10, unique reference QA-RECEIPT-001, note Synthetic QA receipt. UI confirmed “Saved locally.”; availability became 5, $50.00 valuation, In Stock; movement history listed Receipt/5.
+- Backup/export: UI confirmed Portable backup saved. PFBak header’s encryption flag is 0 (unencrypted), consistent with leaving password empty; archive includes only synthetic records. SHA-256 794D5CA1B07ADE7206C4D14DEC53FF5CC135B0C2EF3E8AC6F1133FED49ED72F1. No restore performed.
+- Reports: report screen showed Daily Dispatch Schedule, Internal, 0 rows. Export CSV generated FieldOps-Report.csv (82 bytes; contains column header row and no data rows). PDF / print generated FieldOps-Daily-Dispatch-Schedule.pdf (111586 bytes; PDF-1.4 signature) in QA Reports; UI confirmed PDF saved locally. No physical printer was used.
+- Resource sample: four product processes had aggregate working set approximately 1.26 GB during this short UI sample; separate installer process also appeared. This is a single observation without baseline/stress period and is not a performance pass/fail.
+
+The interface was left on Reports in the QA virtual desktop. Uninstall and test-data cleanup were not performed. Remaining cases are identified as not executed in windows-validation.md.
