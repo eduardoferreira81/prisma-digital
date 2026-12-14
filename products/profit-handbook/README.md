@@ -1,7 +1,13 @@
 # The Small Contractor's Profit Handbook
 
-Current identified release candidate: **0.4.1**.
+**Estimating Job Prices, Tracking Costs, and Understanding Profit**
 
-PDF, EPUB, workbook and audit/legal-addendum packages have been identified in the project Library. The editable manuscript/source project has not yet been identified for repository import.
+The 0.4.1 release candidate includes 27 chapters, fictional case studies and ten educational worksheets. It teaches analytical methods rather than prescribing business decisions. It is not approved for commercial release.
 
-Status: source import and artifact review pending. This is not a commercial release approval.
+- [Canonical candidate PDF, EPUB and workbooks](releases/0.4.1/)
+- [Editable manuscript](Manuscript/) and [build pipeline](Layout/REBUILD.md)
+- [Artwork and license inventory](Artwork/ASSET-LICENSES.md)
+- [Blueprint PDF cover](QA/Evidence/041/pdf-cover.png) and [EPUB reader view](QA/Evidence/041/calibre-ch8.png)
+- [Worksheet sources](Worksheets/), [calculation QA](QA/) and [source evidence](Research/EVIDENCE-REGISTER.md)
+
+Use the original pinned renderer versions and documented licensed fonts for the closest rendering. Use the included SHA-256 manifest to recover the frozen artifacts exactly. Versions of Excel, Google Sheets and physical readers must be recorded separately. A valid EPUB or correctly calculated workbook does not imply commercial or legal approval.

@@ -1,0 +1,5 @@
+[
+  {"ch":14,"id":"FIG-14A","title":"Compare bids on the same scope","caption":"The apparent low bid loses when omitted preparation is included.","alt":"Prep-included bid $4,600. Prep-excluded bid $4,000, plus $480 labor and $270 supplies, totals $4,750.","kind":"currency","values":[4600,4000,480,270,4750]},
+  {"ch":18,"id":"FIG-18A","title":"Cash between milestones","caption":"An end-of-week balance can hide how far cash dipped before a collection.","alt":"Before work $3,000; after initial costs negative $4,000; just before the second receipt negative $11,000; after that receipt negative $2,000.","kind":"line","values":[3000,-4000,-11000,-2000]},
+  {"ch":20,"id":"FIG-20A","title":"Base the reserve on the low point","caption":"The forecast low, rather than the final balance, determines the minimum cash needed under these assumptions.","alt":"The stress forecast bottoms at negative $8,500 in week 2 and ends at negative $2,000. With a separate $3,000 cushion, the target is $11,500.","kind":"line","values":[0,-6000,-8500,-4500,-2000]}
+]

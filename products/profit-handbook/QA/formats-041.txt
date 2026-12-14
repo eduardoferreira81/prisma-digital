@@ -1,0 +1,4 @@
+PDF: 149 pages, 42 PDF outline entries, 209 links, 45 image placements; no blank pages; text bounding boxes and placeholders checked.
+Sparse pages requiring visual review: [(2, 24)]
+Sample PDF: 13 pages rendered and selected chapter text confirmed.
+EPUB: ZIP integrity, 44 XHTML resources, all 27 chapter anchors, embedded cover, 44 non-cover image alt attributes, 43 navigation links; no placeholder tokens.

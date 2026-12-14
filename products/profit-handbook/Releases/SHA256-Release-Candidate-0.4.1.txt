@@ -1,0 +1,7 @@
+e12b78cdb4059ec0f5a253e31cf6056b4f757a2f2a23d7b897beeb1f2f104b5d  The-Small-Contractors-Profit-Handbook-Release-Candidate-0.4.1.pdf
+7253d062f4d5114a16b40aacc9fd8de2df47ebfb06f7dcbc822090f9d6b6c346  The-Small-Contractors-Profit-Handbook-Release-Candidate-0.4.1.epub
+7a26af365e68fa9054db20378d01046979a05064036fb1816e22618cd3999e4d  Prisma-Contractor-Toolkit-Clean.xlsx
+67e54602425b734187e3b7a8843c7c0fea08367603afe12e909050b0dd9aece6  Prisma-Contractor-Toolkit-Demo.xlsx
+ac78194ce15984697f6fa13967a309e42e4626c832a6e91e27c2e179c6bf8b74  Handbook-Reading-Sample-PRIVATE.pdf
+c18ef8f598fb913aec6404058ea872d6f576c3020b309ec80162c53de5c1d8cb  Prisma-Handbook-RC-0.4.1-Audit.zip
+94f8c0b51674f8eabffba7fe51bc66b2c2bd8748650399c86b71eade6167b21d  Prisma-Handbook-RC-0.4.1-Legal-Addendum.zip

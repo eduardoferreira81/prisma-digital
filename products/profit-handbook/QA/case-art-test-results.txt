@@ -1,0 +1,8 @@
+test_graph_aligns_to_cash_ledger_and_cutoff (__main__.CaseArtTest.test_graph_aligns_to_cash_ledger_and_cutoff) ... ok
+test_rendered_artwork_metadata_and_resolution (__main__.CaseArtTest.test_rendered_artwork_metadata_and_resolution) ... ok
+test_weekly_figure_scenarios (__main__.CaseArtTest.test_weekly_figure_scenarios) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.007s
+
+OK

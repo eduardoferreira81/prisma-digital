@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390" role="img" aria-labelledby="title desc">
+<title id="title">Size the reserve to the low point</title><desc id="desc">The cumulative stress forecast falls from zero to negative $6,000, negative $8,500, negative $4,500, and negative $2,000 over four weeks.</desc>
+<rect x="0" y="0" width="900" height="390" rx="0" fill="#FAFCFF"/>
+<rect x="0" y="0" width="900" height="6" rx="0" fill="#164D93"/>
+<text x="30" y="39" fill="#164D93" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">FIG-20A</text>
+<text x="30" y="77" fill="#172D43" font-family="Liberation Sans, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="start">Size the reserve to the low point</text>
+<line x1="73" y1="132.0" x2="834" y2="132.0" stroke="#46617D" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="68" y="137.0" fill="#172D43" font-family="Liberation Sans, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="end">$0</text>
+<text x="110.0" y="323" fill="#172D43" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle">Week 0</text>
+<line x1="110.0" y1="132.0" x2="280.0" y2="230.8" stroke="#164D93" stroke-width="3"/>
+<text x="280.0" y="323" fill="#172D43" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle">Week 1</text>
+<line x1="280.0" y1="230.8" x2="450.0" y2="272.0" stroke="#164D93" stroke-width="3"/>
+<text x="450.0" y="323" fill="#172D43" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle">Week 2</text>
+<line x1="450.0" y1="272.0" x2="620.0" y2="206.1" stroke="#164D93" stroke-width="3"/>
+<text x="620.0" y="323" fill="#172D43" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle">Week 3</text>
+<line x1="620.0" y1="206.1" x2="790.0" y2="164.9" stroke="#164D93" stroke-width="3"/>
+<text x="790.0" y="323" fill="#172D43" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle">Week 4</text>
+<circle cx="110.0" cy="132.0" r="5" fill="#00645F"/>
+<text x="110.0" y="120.0" fill="#00645F" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">$0</text>
+<path d="M 280.0 224.8 L 286.0 230.8 L 280.0 236.8 L 274.0 230.8 Z" fill="#9C4035"/>
+<text x="280.0" y="254.8" fill="#9C4035" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">−$6,000</text>
+<path d="M 450.0 266.0 L 456.0 272.0 L 450.0 278.0 L 444.0 272.0 Z" fill="#9C4035"/>
+<text x="450.0" y="296.0" fill="#9C4035" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">−$8,500</text>
+<path d="M 620.0 200.1 L 626.0 206.1 L 620.0 212.1 L 614.0 206.1 Z" fill="#9C4035"/>
+<text x="620.0" y="230.1" fill="#9C4035" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">−$4,500</text>
+<path d="M 790.0 158.9 L 796.0 164.9 L 790.0 170.9 L 784.0 164.9 Z" fill="#9C4035"/>
+<text x="790.0" y="188.9" fill="#9C4035" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">−$2,000</text>
+<line x1="30" y1="338" x2="870" y2="338" stroke="#B8C9DA" stroke-width="2"/>
+<text x="30" y="367" fill="#46617D" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">$8,500 fills the deepest gap; a $3,000 operating buffer makes the starting target $11,500.</text>
+</svg>

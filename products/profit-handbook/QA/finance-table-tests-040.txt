@@ -1,0 +1,26 @@
+test_ch02_operating_statement (__main__.DisplayFinance040.test_ch02_operating_statement) ... ok
+test_ch06_equipment_cost_threshold (__main__.DisplayFinance040.test_ch06_equipment_cost_threshold) ... ok
+test_ch07_break_even_and_mix (__main__.DisplayFinance040.test_ch07_break_even_and_mix) ... ok
+test_ch08_price_discount_and_margin (__main__.DisplayFinance040.test_ch08_price_discount_and_margin) ... ok
+test_ch09_resource_sums_and_price (__main__.DisplayFinance040.test_ch09_resource_sums_and_price) ... ok
+test_ch10_probability_and_tail (__main__.DisplayFinance040.test_ch10_probability_and_tail) ... ok
+test_ch12_approved_unbilled_and_unapproved (__main__.DisplayFinance040.test_ch12_approved_unbilled_and_unapproved) ... ok
+test_ch13_ch14_cost_normalization (__main__.DisplayFinance040.test_ch13_ch14_cost_normalization) ... ok
+test_ch15_ch16_west_alder (__main__.DisplayFinance040.test_ch15_ch16_west_alder) ... ok
+test_ch17_single_and_parallel (__main__.DisplayFinance040.test_ch17_single_and_parallel) ... ok
+test_ch18_delayed_receipts_cost_same (__main__.DisplayFinance040.test_ch18_delayed_receipts_cost_same) ... ok
+test_ch19_unallocated_cash_not_counted_twice (__main__.DisplayFinance040.test_ch19_unallocated_cash_not_counted_twice) ... ok
+test_ch20_reserve_segregation (__main__.DisplayFinance040.test_ch20_reserve_segregation) ... ok
+test_ch21_attributable_cost_customer (__main__.DisplayFinance040.test_ch21_attributable_cost_customer) ... ok
+test_ch22_bottleneck_and_cash_floor (__main__.DisplayFinance040.test_ch22_bottleneck_and_cash_floor) ... ok
+test_ch23_volume_price_and_cohort (__main__.DisplayFinance040.test_ch23_volume_price_and_cohort) ... ok
+test_ch24_helper_and_staffing (__main__.DisplayFinance040.test_ch24_helper_and_staffing) ... ok
+test_ch25_four_independent_tables (__main__.DisplayFinance040.test_ch25_four_independent_tables) ... ok
+test_ch26_liquidity_and_ch27_cohort (__main__.DisplayFinance040.test_ch26_liquidity_and_ch27_cohort) ... ok
+test_narrative_and_fiction_markers (__main__.DisplayFinance040.test_narrative_and_fiction_markers) ... ok
+test_validity_zero_negative_and_extreme (__main__.DisplayFinance040.test_validity_zero_negative_and_extreme) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.005s
+
+OK

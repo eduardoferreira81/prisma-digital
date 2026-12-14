@@ -1,0 +1,7 @@
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+QUWLDS+Inter-Bold                    CID TrueType      Identity-H       yes yes yes    563  0
+FQRHED+Merriweather-Bold             CID TrueType      Identity-H       yes yes yes    567  0
+LNXIQZ+Inter                         CID TrueType      Identity-H       yes yes yes    571  0
+LGHIVJ+Merriweather                  CID TrueType      Identity-H       yes yes yes    575  0
+GRKGTY+Merriweather-Italic           CID TrueType      Identity-H       yes yes yes    579  0

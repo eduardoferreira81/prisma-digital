@@ -1,0 +1,47 @@
+{
+  "currency": "USD",
+  "units": "whole dollars; gross margin expected values rounded to one decimal place",
+  "cases": [
+    {
+      "id": 1, "short_name": "residential repair",
+      "components_estimated": [560, 260, 80],
+      "components_actual": [620, 280, 80],
+      "earned_breakdown": [1400],
+      "invoice_breakdown": [1400],
+      "assigned_overhead": 120,
+      "cash": [[400, 0, 400], [0, 640, -240], [1000, 340, 420]],
+      "expected": {"estimated_cost": 900, "actual_cost": 980, "variance": 80, "earned": 1400, "billed": 1400, "received": 1400, "receivable": 0, "unbilled": 0, "estimated_gross": 500, "actual_gross": 420, "estimated_margin_pct": 35.7, "actual_margin_pct": 30.0, "estimated_allocated_operating": 380, "actual_allocated_operating": 300, "cash_low": -240, "cash_end": 420}
+    },
+    {
+      "id": 2, "short_name": "laundry remodel",
+      "components_estimated": [11200, 8800, 6800, 1200],
+      "components_actual": [12600, 8400, 6800, 1750],
+      "earned_breakdown": [38000],
+      "invoice_breakdown": [38000],
+      "assigned_overhead": 3500,
+      "cash": [[8000, 0, 8000], [0, 13000, -5000], [14000, 0, 9000], [0, 16550, -7550], [12000, 0, 4450]],
+      "expected": {"estimated_cost": 28000, "actual_cost": 29550, "variance": 1550, "earned": 38000, "billed": 38000, "received": 34000, "receivable": 4000, "unbilled": 0, "estimated_gross": 10000, "actual_gross": 8450, "estimated_margin_pct": 26.3, "actual_margin_pct": 22.2, "estimated_allocated_operating": 6500, "actual_allocated_operating": 4950, "cash_low": -7550, "cash_end": 4450}
+    },
+    {
+      "id": 3, "short_name": "approved electrical extras",
+      "components_estimated": [17000, 1800, 800],
+      "components_actual": [17700, 2000, 900],
+      "earned_breakdown": [25000, 3200, 1800],
+      "invoice_breakdown": [25000, 3200, 0],
+      "assigned_overhead": 2400,
+      "cash": [[5000, 0, 5000], [0, 10000, -5000], [12000, 0, 7000], [0, 10600, -3600], [7000, 0, 3400]],
+      "expected": {"estimated_cost": 19600, "actual_cost": 20600, "variance": 1000, "earned": 30000, "billed": 28200, "received": 24000, "receivable": 4200, "unbilled": 1800, "estimated_gross": 10400, "actual_gross": 9400, "estimated_margin_pct": 34.7, "actual_margin_pct": 31.3, "estimated_allocated_operating": 8000, "actual_allocated_operating": 7000, "cash_low": -5000, "cash_end": 3400}
+    },
+    {
+      "id": 4, "short_name": "exterior repair intervention",
+      "components_estimated": [9000, 6500, 2500],
+      "components_actual": [13900, 8300, 3500],
+      "earned_breakdown": [24000],
+      "invoice_breakdown": [24000],
+      "assigned_overhead": 2200,
+      "cash": [[6000, 0, 6000], [0, 16000, -10000], [10000, 0, 0], [0, 9700, -9700], [8000, 0, -1700]],
+      "midjob": {"incurred": 16000, "original_to_complete": 10600, "actual_to_complete": 9700, "original_forecast_total": 26600, "original_forecast_gross_result": -2600, "reduction_in_projected_loss": 900},
+      "expected": {"estimated_cost": 18000, "actual_cost": 25700, "variance": 7700, "earned": 24000, "billed": 24000, "received": 24000, "receivable": 0, "unbilled": 0, "estimated_gross": 6000, "actual_gross": -1700, "estimated_margin_pct": 25.0, "actual_margin_pct": -7.1, "estimated_allocated_operating": 3800, "actual_allocated_operating": -3900, "cash_low": -10000, "cash_end": -1700}
+    }
+  ]
+}

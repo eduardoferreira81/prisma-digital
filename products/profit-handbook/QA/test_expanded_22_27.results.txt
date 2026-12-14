@@ -1,0 +1,14 @@
+test_ch22_fit_table (__main__.ExpandedDecisions.test_ch22_fit_table) ... ok
+test_ch23_repricing_cohorts (__main__.ExpandedDecisions.test_ch23_repricing_cohorts) ... ok
+test_ch24_helper_commitments (__main__.ExpandedDecisions.test_ch24_helper_commitments) ... ok
+test_ch25_case_1_fit_and_cash_counterfactuals (__main__.ExpandedDecisions.test_ch25_case_1_fit_and_cash_counterfactuals) ... ok
+test_ch25_case_2_staging_and_timing (__main__.ExpandedDecisions.test_ch25_case_2_staging_and_timing) ... ok
+test_ch25_case_3_contribution_and_ledger_stages (__main__.ExpandedDecisions.test_ch25_case_3_contribution_and_ledger_stages) ... ok
+test_ch25_case_4_sunk_vs_remaining (__main__.ExpandedDecisions.test_ch25_case_4_sunk_vs_remaining) ... ok
+test_ch26_floor_and_forecast (__main__.ExpandedDecisions.test_ch26_floor_and_forecast) ... ok
+test_ch27_callback_accounting (__main__.ExpandedDecisions.test_ch27_callback_accounting) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.002s
+
+OK

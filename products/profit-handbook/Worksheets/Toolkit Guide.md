@@ -1,0 +1,43 @@
+# Contractor Toolkit
+Companion to *The Small Contractor's Profit Handbook*, Release Candidate 0.4.1 (private review copy)
+Prisma Digital
+
+## Start here
+1. Open **Prisma-Contractor-Toolkit-Demo.xlsx** to see the workflows with clearly fictional U.S. dollar examples.
+2. Copy **Prisma-Contractor-Toolkit-Clean.xlsx** before entering business data. The amber cells accept inputs. Pale gray and blue cells show calculations or outputs.
+3. Enter zero when you know there is no cost, payment, or other amount. Leave it blank if you do not yet know the value. Keep one currency and matching reporting periods. The worksheets do not pull data from other tabs. Transfer figures only after confirming the amount and cost basis.
+4. Save a dated copy before adjustments. Keep supporting estimates, receipts, timecards, and approvals in your own private records. The toolkit does not replace a ledger, a contract, or accounting, tax, or legal advice.
+
+Formula cells carry passwordless sheet protection to help prevent accidental overwrites in applications that honor it. This is not encryption or access control. Unprotect a copy if you need to add rows or customize a structure. Verify any changed formulas and totals before using the copy. Converting the XLSX to native Google Sheets can drop the formula protections. The Pricing tab had no protected ranges after the tested conversion; use a private copy and set up native protected ranges if needed. There are no macros, external workbook connections, subscriptions, or required online services.
+
+## Which worksheet fits the question?
+
+| Tab | What it models | Assumptions and limits |
+|---|---|---|
+| Overhead | Monthly operating overhead. | Spread annual expenses across the months they cover. Do not count the same expense here and in a job cost. Break-even is valid only at the entered contribution margin ratio. |
+| Labor | Annual labor cost per productive job hour. | Paid hours and productive hours are distinct. Use the same person/crew and year for every input. For owner work, use an explicit compensation allowance, not owner draws or profit. |
+| Pricing | Two selling-price scenarios: markup on cost and target margin on price. | The target-margin price rounds up to the next cent; the markup price rounds to the nearest cent. Enter a target below 100%. The input displays up to four decimal places in the percentage. Verify that the cost basis includes what you intend to recover. A margin above direct cost is not net profit. |
+| Estimate | Line-item cost, cost basis, and a price at the chosen margin. | Put cost per unit and quantity in the same unit. Verify exclusions. Enter zero for overhead or contingency only when the amount is known to be zero. An incomplete cost line leaves the subtotal, cost basis, and proposed price blank. The estimate sample is a different pricing example from Actuals. |
+| Actuals | Estimated and forecast gross margins on the same approved scope. | Enter incurred costs once, including costs on unsigned work. Update cost to finish each review. At completion, enter 0 across cost to finish. Use the same approved-scope revenue basis for both margins; it is not revenue recognized to date, invoice totals, or cash received. Reconcile credits before entering each net cost category. |
+| Changes | Proposed changes, approvals, incurred costs, invoices, and collections. | Use one unique ID per change. Enter 0 for stages not reached and retain evidence separately. Reconcile flagged rows before relying on totals. Approved but unbilled value is not cash due. Cost already incurred remains at risk if a change is declined. |
+| Cash | Timing of expected receipts and payments. | Start with available cash and a nonnegative target cushion. Label and complete every modeled interval in order. Where payment precedes collection within a week, split into smaller intervals. The low point and known funding gap cover complete consecutive periods only. |
+| Weekly | A repeatable review checklist. | Complete means the action was taken or its evidence recorded. Assign someone and a date to unresolved items. |
+| Customers | Customer contribution before general overhead and taxes. | Use the same period and name every row with amounts. A combined figure waits for relevant numeric inputs for each named customer. Negative crew hours are invalid, and zero hours do not generate an individual rate. Contribution is before general overhead and taxes. Cash collected is shown separately and can include earlier invoices. |
+| 30 Days | One possible 30-day review schedule. | Dates appear only for a valid whole-day start that accommodates the entire schedule. Evidence and actual dates can be recorded as each review item is completed. |
+
+## Practice on a disposable copy
+
+These standalone exercises use the working demo as a starting point; they are separate from the book's narrative examples.
+
+- **Price discount:** On Pricing, keep the selected cost at $8,000 and the quoted markup price at $10,000. At a 5% discount, the customer pays $9,500. The amount above that cost falls to $1,500, or 15.79% of $9,500, rather than 20%. The worksheet does not apply discounts automatically; compute the net price before checking the achieved margin.
+- **Cost to finish:** On Actuals, keep the $20,000 revenue from approved scope. Enter $3,600 of labor and $1,000 of materials still to come. Against $17,000 incurred and $14,000 originally estimated, the forecast finishes at $21,600, with a $1,600 gross loss (8.0% of revenue) and a cost overrun of $7,600. A negative remaining cost entered by mistake should blank the affected forecast, not improve it.
+- **Competing projects:** On Cash, start with $5,000 and set the minimum cash cushion to $2,000. In weeks 1 through 4, input combined receipts of $5,000, $0, $13,000, and $8,000 and combined payments of $5,200, $8,200, $5,100, and $2,900. Projected balances are $4,800, −$3,400, $4,500, and $9,600. The known funding gap is $5,400 because the business needs $2,000 above the lowest balance. If cash timing within a week matters, record shorter intervals.
+- **Unsigned change:** On Changes, mark CO-02 Declined without deleting its $350 cost incurred. The action stays Cost at risk, and the row contributes nothing to approved unbilled value or invoice cash due. Preserve documented attempts to recover cost separately from proven approval, billing, and collection.
+
+## Worksheet audit notes
+- The editable source is **build-worksheets.mjs**. It uses the bundled Artifact Tool spreadsheet runtime. **protect-inputs.py** is the separate standard-library Open XML protection step. The included workbooks can be edited directly without those tools.
+- To rebuild and retest in a separate output directory, see **rebuild.sh**. Match the Demo results before interpreting results in an editor you have not tested.
+- Automated verification: 218 build/reopen assertions plus 153 post-protection reopen assertions using Artifact Tool. The added checks cover invalid pasted values, extreme valid assumptions, duplicate and invalid change rows, negative forecast margins, an unnamed cash interval, and multi-project funding. The thirty earlier edge assertions cover incomplete estimates, missing or invalid customer inputs, and calendar boundaries. Six candidate assertions address the target-margin rounding fix, guard the positive denominator, and recheck a fractional cent. These are repeated assertions at different stages, not independent financial models. A separate 130-assertion pass reopens both saved workbooks, exercises all ten tabs, and reconciles the cash timing in Chapter 17 and the four job ledgers in Chapter 25. Ten demo previews were regenerated.
+- Both XLSX packages were checked for ZIP integrity, native sheet protection, valid worksheet element order, formula error caches, no VBA, and no external-link parts. A separate LibreOffice Calc open, recalculation and temporary XLSX export of the 0.4.1 candidate matched all 644 saved formula results and retained ten protected sheets per file. Calc did not modify the candidate files.
+- Native Google Sheets conversion and calculation were tested in private copies. See the candidate validation report for exact coverage, the protection limitation, and Microsoft Excel status. Check print preview in the application you intend to use.
+- Demo calibration: Pricing produces $10,000 at 25% markup on $8,000 (20% margin), and $10,666.67 at 25% target margin; Overhead breaks even at $15,000 on $6,000 fixed cost and 40% contribution ratio; Actuals shows gross margin falling from 30% estimated to 15% at completion; Cash reaches –$3,500 before ending at $2,000. These input examples are fictional, not industry averages.

@@ -1,0 +1,13 @@
+test_discount_decisions (__main__.ExpandedExecutionExamples.test_discount_decisions) ... ok
+test_disruption_keeps_foregone_contribution_out_of_job_ledger (__main__.ExpandedExecutionExamples.test_disruption_keeps_foregone_contribution_out_of_job_ledger) ... ok
+test_rework_material_and_hours_with_separate_prevention_hypothesis (__main__.ExpandedExecutionExamples.test_rework_material_and_hours_with_separate_prevention_hypothesis) ... ok
+test_service_mix_uses_weighted_margin_and_owner_hours (__main__.ExpandedExecutionExamples.test_service_mix_uses_weighted_margin_and_owner_hours) ... ok
+test_subcontract_bids_normalized_before_payment_schedule (__main__.ExpandedExecutionExamples.test_subcontract_bids_normalized_before_payment_schedule) ... ok
+test_two_estimate_paths_reconcile (__main__.ExpandedExecutionExamples.test_two_estimate_paths_reconcile) ... ok
+test_unauthorized_change_cost_without_invented_receivable (__main__.ExpandedExecutionExamples.test_unauthorized_change_cost_without_invented_receivable) ... ok
+test_uncertainty_modeled_separately_from_price_and_inspection (__main__.ExpandedExecutionExamples.test_uncertainty_modeled_separately_from_price_and_inspection) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.005s
+
+OK

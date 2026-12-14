@@ -1,0 +1,15 @@
+test_ch11_courtesy_cost_and_margin (__main__.Cases.test_ch11_courtesy_cost_and_margin) ... ok
+test_ch12_cost_and_billing_stages (__main__.Cases.test_ch12_cost_and_billing_stages) ... ok
+test_ch13_rework_and_small_sample (__main__.Cases.test_ch13_rework_and_small_sample) ... ok
+test_ch14_scope_normalization_and_handoff (__main__.Cases.test_ch14_scope_normalization_and_handoff) ... ok
+test_ch15_actual_variance (__main__.Cases.test_ch15_actual_variance) ... ok
+test_ch16_forecast_and_sensitivity (__main__.Cases.test_ch16_forecast_and_sensitivity) ... ok
+test_ch17_direct_cash_trace (__main__.Cases.test_ch17_direct_cash_trace) ... ok
+test_ch18_milestone_timing (__main__.Cases.test_ch18_milestone_timing) ... ok
+test_ch19_credits_and_partials (__main__.Cases.test_ch19_credits_and_partials) ... ok
+test_ch20_reserve_low_point (__main__.Cases.test_ch20_reserve_low_point) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.001s
+
+OK

@@ -1,0 +1,13 @@
+test_case_fixtures_match_manuscript_tables (__main__.CaseLedgerTests.test_case_fixtures_match_manuscript_tables) ... ok
+test_generate_case_balances (__main__.CaseLedgerTests.test_generate_case_balances) ... ok
+test_midjob_intervention (__main__.CaseLedgerTests.test_midjob_intervention) ... ok
+test_choice_bottleneck (__main__.DecisionFiguresTests.test_choice_bottleneck) ... ok
+test_customer_comparison (__main__.DecisionFiguresTests.test_customer_comparison) ... ok
+test_growth_thresholds (__main__.DecisionFiguresTests.test_growth_thresholds) ... ok
+test_repricing_thresholds (__main__.DecisionFiguresTests.test_repricing_thresholds) ... ok
+test_weekly_and_monthly_examples (__main__.DecisionFiguresTests.test_weekly_and_monthly_examples) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK

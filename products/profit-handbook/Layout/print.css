@@ -1,0 +1,89 @@
+@page { size: 7in 10in; margin: 0.82in 0.8in 0.82in;
+  @top-left { content: "PRISMA DIGITAL"; font: 7.5pt Inter; color: #35546d; }
+  @top-right { content: "THE SMALL CONTRACTOR'S PROFIT HANDBOOK"; font: 7.5pt Inter; color: #35546d; }
+  @bottom-right { content: counter(page); font: 9pt Inter; color: #35546d; }
+}
+@page cover { margin: 0;
+  @top-left { content: none; } @top-right { content: none; } @bottom-right { content: none; }
+}
+@page imprint {
+  @top-left { content: none; } @top-right { content: none; } @bottom-right { content: none; }
+}
+html { color: #192a39; }
+body { margin: 0; font-family: Merriweather, serif; font-size: 11pt; line-height: 1.52; }
+.cover { page: cover; width: 7in; height: 10in; break-after: page; }
+.cover > img { display:block; width: 7in; height: 10in; }
+.imprint { page: imprint; padding-top: 0.45in; margin-bottom: 0.85in; }
+.eyebrow { color: #1b5b76; font: bold 10pt Inter; letter-spacing: 1.25pt; border-bottom: 0.5pt solid #8297a9; padding-bottom: 0.15in; }
+.book-title { font-size: 26pt; font-weight: bold; line-height: 1.18; margin: .35in 0 .19in; }
+.book-subtitle { font: 13pt Inter; line-height: 1.42; margin: 0; }
+.private { font: 9pt Inter; margin-top: .3in; }
+h1 { font-size: 23pt; line-height: 1.16; margin: 0 0 .23in; break-after: avoid; bookmark-level: 1; }
+main h1 { break-before: page; padding-top: .06in; }
+main h1[id^="part-"] { font-size: 12pt; text-transform: uppercase; color: #28617f; letter-spacing: 0.45pt; margin-bottom: .1in; font-family: Inter; }
+main h1[id^="part-"] + p { font-style: italic; font-size: 10pt; padding-bottom: 0.14in; border-bottom: 0.8pt solid #a1b4bf; }
+main h1[id^="part-"] + p + h1 { break-before: auto; padding-top: .12in; }
+h2 { font: bold 14pt Inter; color: #20536c; margin: .23in 0 .08in; break-after: avoid; bookmark-level: none; }
+h3 { font: bold 11pt Inter; color: #20536c; margin: .2in 0 .065in; break-after: avoid; bookmark-level: none; }
+p { margin: 0 0 .11in; orphans: 3; widows: 3; }
+li { orphans: 2; widows: 2; margin-bottom: .06in; }
+a { color: #20536c; text-decoration: underline; overflow-wrap: anywhere; }
+nav { break-before: page; }
+nav h1 { font-size: 25pt; }
+nav ul { list-style: none; padding: 0; margin: 0; }
+nav li { margin: 0 0 .052in; break-inside: avoid; font: 10pt/1.4 Inter; }
+nav a { display: block; color: #182f42; text-decoration: none; }
+nav a[href^="#part-"] { margin-top: .14in; color: #20536c; font-weight: bold; }
+nav a::after { content: leader(".") target-counter(attr(href), page); color: #405f76; }
+table { border-collapse: collapse; width: 100%; font: 8.4pt/1.32 Inter; margin: .12in 0 .17in; }
+th { background: #e7eff4; font-weight: bold; }
+td, th { border-bottom: 0.45pt solid #9bb0bf; padding: .062in .055in; vertical-align: top; overflow-wrap: anywhere; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+tbody tr:nth-child(even) { background: #f7f9fa; }
+figure { margin: .19in 0 .09in; break-inside: avoid; }
+figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+figcaption { font: 9pt/1.35 Inter; margin-top: .085in; }
+.figure-description { font: 8pt/1.35 Inter; color: #3d566b; }
+blockquote { border-left: 2pt solid #50859a; padding-left: .12in; margin: .12in 0; }
+nav > ul { columns: 2; column-gap: .25in; }
+nav li { font-size: 9.3pt; }
+nav a[href^="#part-"] { margin-top: .095in; }
+main h1[id="formula-reference"],main h1[id="tools"],main h1[id="reading-paths"],main h1[id="subject-index"] { break-before: auto; padding-top: .24in; }
+/* A short closing paragraph must not strand nearly a whole leaf. */
+main h1[id="ch07"], main h1[id="ch09"], main h1[id="part-iii"],
+main h1[id="ch15"], main h1[id="ch23"], main h1[id="part-vi"] {
+  break-before: auto; padding-top: .42in;
+}
+/* Preserve chapter hierarchy while using the remainder of a short preceding leaf. */
+main h1[id="ch08"],main h1[id="ch12"],main h1[id="ch18"],main h1[id="ch19"] {
+  break-before: auto; padding-top: .42in;
+}
+
+/* 0.3: clearer openings without adding standalone part leaves. */
+main h1[id^="part-"] {
+  background: #142841; color: #fff; padding: .13in .16in;
+  margin: 0 0 .08in; border-left: 3pt solid #55B4CA;
+}
+main h1[id^="part-"] + p {
+  background: #e9f2f5; color: #233D51; padding: .11in .16in .14in;
+  margin-top: -.08in; border: none; border-left: 3pt solid #55B4CA;
+  font-style: normal;
+}
+main h1[id^="ch"] {
+  color: #152e49; padding-bottom: .09in; border-bottom: .65pt solid #a3bdc9;
+}
+main h1[id^="ch"] + p::first-line { color: #142b42; }
+td, th { overflow-wrap: break-word; }
+td[style*="right"] { white-space: nowrap; }
+figure { border-top: .6pt solid #bfd1d8; padding-top: .08in; }
+figcaption { color: #203D55; }
+/* Flow into the next opening where the previous chapter leaves a short tail. */
+main h1[id="ch03"],main h1[id="part-ii"],main h1[id="ch16"],
+main h1[id="ch22"],main h1[id="ch24"] { break-before: auto; margin-top: .28in; }
+
+/* Editorial proof 0.4.0: keep the part opener with its first chapter,
+   and fit the introductory operating statement together. */
+main h1[id^="part-"] + p { break-after: avoid; }
+main table.opening-statement td,
+main table.opening-statement th { padding-top: .042in; padding-bottom: .042in; }

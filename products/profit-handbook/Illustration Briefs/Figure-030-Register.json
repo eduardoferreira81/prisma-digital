@@ -1,0 +1,20 @@
+[
+  {
+    "ch": 13,
+    "id": "F13-V3",
+    "title": "What a reopened wall adds",
+    "caption": "A reopened wall creates a second set of operations. Removal and making good belong in the cost record even when the original close-up passed inspection.",
+    "alt": "Three elevations of the same wall show open framing, a finished wall with a section removed, and a patched wall. The added stages are opening, removal, repair and verification, beyond the original installation.",
+    "kind": "qualitative",
+    "placement": "## The cost of opening the wall twice"
+  },
+  {
+    "ch": 16,
+    "id": "F16-V3",
+    "title": "Walk the remaining work by room",
+    "caption": "A room-by-room walk can surface labor, access and inspection tasks that an overall percent-complete estimate misses.",
+    "alt": "Three schematic floor plans identify a finished area, an area whose work remains and an area awaiting inspection. Annotations distinguish completed work from cost still to estimate.",
+    "kind": "qualitative",
+    "placement": "## Make the remaining work concrete"
+  }
+]

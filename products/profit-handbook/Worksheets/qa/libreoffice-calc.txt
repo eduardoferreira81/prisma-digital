@@ -1,0 +1,3 @@
+Candidata 0.4.1 | LibreOfficeDev 26.8.0.0.alpha0 (Linux; execução em cópias temporárias)
+PASS Prisma-Contractor-Toolkit-Clean.xlsx: 322 cached formula results agree after LibreOffice Calc reopen/recalculation and temporary XLSX export; 10 protected sheets retained.
+PASS Prisma-Contractor-Toolkit-Demo.xlsx: 322 cached formula results agree after LibreOffice Calc reopen/recalculation and temporary XLSX export; 10 protected sheets retained.

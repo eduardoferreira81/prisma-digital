@@ -1,0 +1,13 @@
+test_account_contribution_and_displacement (__main__.EditorialFinance.test_account_contribution_and_displacement) ... ok
+test_accrual_invoice_replaces_prior_forecast (__main__.EditorialFinance.test_accrual_invoice_replaces_prior_forecast) ... ok
+test_delayed_milestone_moves_cash_not_gross_profit (__main__.EditorialFinance.test_delayed_milestone_moves_cash_not_gross_profit) ... ok
+test_distinct_price_cost_and_scope_versions (__main__.EditorialFinance.test_distinct_price_cost_and_scope_versions) ... ok
+test_negative_margin_scenarios_and_tradeoffs (__main__.EditorialFinance.test_negative_margin_scenarios_and_tradeoffs) ... ok
+test_operating_floor_is_not_vehicle_reserve (__main__.EditorialFinance.test_operating_floor_is_not_vehicle_reserve) ... ok
+test_two_jobs_have_positive_economics_and_negative_timing (__main__.EditorialFinance.test_two_jobs_have_positive_economics_and_negative_timing) ... ok
+test_unapplied_receipt_reconciles_only_once (__main__.EditorialFinance.test_unapplied_receipt_reconciles_only_once) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK
