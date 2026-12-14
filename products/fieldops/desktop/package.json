@@ -8,7 +8,7 @@
   "main": "main.cjs",
   "scripts": {
     "build:win": "node build-windows.cjs",
-    "test": "node --test ../tests/storage.test.mjs"
+    "test": "node --test ../tests/storage.test.mjs test/*.test.cjs"
   },
   "devDependencies": {
     "electron": "45.7.0",

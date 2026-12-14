@@ -58,7 +58,9 @@ async function build() {
   const posix = process.platform !== 'win32';
   const option = posix ? '-' : '/';
   const rawArgs = [option + 'V3', option + 'NOCD', option + 'DAPP_VERSION=' + version,
-    option + 'DPAYLOAD=out/win-unpacked', option + 'DOUTPUT=' + pending, 'installer/setup.nsi'];
+    option + 'DPROJECT_DIR=' + root,
+    option + 'DPAYLOAD=' + path.resolve(root,'out/win-unpacked'),
+    option + 'DOUTPUT=' + path.resolve(root,pending), 'installer/setup.nsi'];
   const compilerEnv = { ...process.env, ...compiler.env };
   // The pinned bundle exposes a .cmd on Windows. Run its native binary
   // directly so spaces in the checkout/cache path never require shell quoting.
