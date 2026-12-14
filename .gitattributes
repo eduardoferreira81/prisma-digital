@@ -1,0 +1,5 @@
+# Preserve the exact bytes of editorial editions and workbook audit artifacts.
+*.pdf binary
+*.epub binary
+*.xlsx binary
+*.docx binary
