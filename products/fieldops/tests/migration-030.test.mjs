@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
+import {createHash} from 'node:crypto';
 import path from 'node:path';
 import {WorkspaceStore,unpack} from '../desktop/storage.cjs';
 import {seedDemo} from '../src/demo.mjs';
@@ -78,4 +79,21 @@ test('portable rollback restores the target safety copy after forward migration'
  assert.ok(actualRevision>revision);
  assert.deepEqual(actual,expected);
  assert.equal((await target.recoveryCopies('live')).length,2);
+}));
+
+test('authentic 0.4.0-generated backup restores and persists in a disposable candidate profile',()=>use(async dir=>{
+ const fixture=new URL('../qa/fixtures/fieldops-040-fictional.pfbak',import.meta.url);
+ const bytes=await fs.readFile(fixture);
+ assert.equal(createHash('sha256').update(bytes).digest('hex'),'b040ebc196fc23df3eb377884343697deb961160d89df8ddf4cc7184a809921c');
+ const legacy=(await unpack(bytes,'previous version')).state;
+ assert.match(legacy.settings.company,/Fictional demo/);
+ for(const kind of ['customers','jobs','estimates','catalog','movements','receipts'])assert.ok(legacy[kind].length,kind);
+ const profile=path.join(dir,'candidate');
+ const store=new WorkspaceStore(profile);
+ const p=await store.preview('live',bytes,'previous version');
+ assert.equal(p.summary.currency,'USD');
+ await store.restore('live',p.token,0,{protect:true});
+ const reopened=(await new WorkspaceStore(profile).load('live')).state;
+ assert.deepEqual(reopened,legacy);
+ assert.deepEqual(await fs.readFile(fixture),bytes);
 }));
