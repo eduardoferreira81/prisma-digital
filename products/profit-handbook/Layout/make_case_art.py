@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'Artwork/Figures'
 REG = ROOT / 'Illustration Briefs/Part-V-VI-Figure-Register.json'
-CASES = json.loads((ROOT / 'QA/case-fixtures.json').read_text())['cases']
+CASES = json.loads((ROOT / 'QA/case-fixtures.json').read_text(encoding="utf-8"))['cases']
 MS = ROOT / 'Manuscript'
 NAVY, MUTED, PALE = '#142a42', '#435c71', '#eef3f6'
 TEAL, BLUE, AQUA, ORANGE = '#246b80', '#375779', '#b5d4db', '#edbd87'
@@ -48,7 +48,7 @@ def register(im, ident, ch, title, caption, alt, kind, values, labels):
 
 
 def tables(ch):
-    raw = (MS / f'ch{ch}.md').read_text()
+    raw = (MS / f'ch{ch}.md').read_text(encoding="utf-8")
     table = re.search(r'(?m)(?:^\|.*\|\n){3,}', raw)[0]
     return [[c.strip() for c in ln.strip('|').split('|')] for ln in table.splitlines()[2:]]
 

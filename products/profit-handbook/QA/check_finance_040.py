@@ -6,7 +6,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 
 def chapter(n):
-    return (ROOT / f"Manuscript/ch{n:02}.md").read_text()
+    return (ROOT / f"Manuscript/ch{n:02}.md").read_text(encoding="utf-8")
 
 def tables(n):
     result = []
@@ -213,7 +213,7 @@ class DisplayFinance040(unittest.TestCase):
         for n in (15,16):
             self.assertIn("West Alder",chapter(n))
             self.assertIn("vanity",chapter(n))
-        self.assertIn("fictional",(ROOT/"Manuscript/front.md").read_text().lower())
+        self.assertIn("fictional",(ROOT/"Manuscript/front.md").read_text(encoding="utf-8").lower())
         for identity in ("Cedar Run Home Repair","Rivet Electric","Alder Line"):
             self.assertIn(identity,chapter(25))
 

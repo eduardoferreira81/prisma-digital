@@ -7,7 +7,7 @@ MANUSCRIPT = Path(__file__).resolve().parents[1] / "Manuscript"
 
 
 def chapter(n):
-    return (MANUSCRIPT / f"ch{n}.md").read_text()
+    return (MANUSCRIPT / f"ch{n}.md").read_text(encoding="utf-8")
 
 
 def table(n, label, count):

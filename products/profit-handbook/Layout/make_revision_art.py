@@ -66,8 +66,8 @@ for i in range(6):
 d.ellipse((845,97,865,117),fill=rust);d.text((876,94),'Same start',font=font('Inter',25),fill=ink)
 d.rectangle((1132,97,1152,117),fill=cyan);d.text((1164,94),'Staggered start',font=font('Inter',25),fill=ink)
 im.save(out/'F17-R2.png',dpi=(300,300))
-(r/'Illustration Briefs/Revision-Figure-Register.json').write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n')
+(r/'Illustration Briefs/Revision-Figure-Register.json').write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n', encoding="utf-8")
 (r/'Illustration Briefs/Revision-Quantitative-Briefs.md').write_text('\n'.join([
 '# New quantitative artwork · Editorial Review 0.2.0','',
 'Original assets. Use width up to 5.4 inches at 300 ppi; raster 1620 × 650 px. Keep in the applicable chapter near the source table or subsection. Text labels and distinct point shapes supplement color. Editable chart renderer: Layout/make_revision_art.py.','',
-*sum(([f"## {f['id']} · ch. {f['ch']} · {f['title']}",f"Place near: **{f['placement']}**. Use the displayed labels, values and stated assumptions; numbers are not industry benchmarks.",f"**Caption:** {f['caption']}",f"**Alt:** {f['alt']}",''] for f in data),[])]))
+*sum(([f"## {f['id']} · ch. {f['ch']} · {f['title']}",f"Place near: **{f['placement']}**. Use the displayed labels, values and stated assumptions; numbers are not industry benchmarks.",f"**Caption:** {f['caption']}",f"**Alt:** {f['alt']}",''] for f in data),[])]), encoding="utf-8")

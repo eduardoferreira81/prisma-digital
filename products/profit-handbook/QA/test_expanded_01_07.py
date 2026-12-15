@@ -2,7 +2,7 @@ from decimal import Decimal as D,ROUND_HALF_UP
 from pathlib import Path
 import unittest
 R=Path(__file__).resolve().parents[1]
-def ch(n):return (R/f'Manuscript/ch{n:02}.md').read_text()
+def ch(n):return (R/f'Manuscript/ch{n:02}.md').read_text(encoding="utf-8")
 def amount(n):return f'${n:,}'
 def close(n):return n.quantize(D('.01'),rounding=ROUND_HALF_UP)
 class OpeningCases(unittest.TestCase):

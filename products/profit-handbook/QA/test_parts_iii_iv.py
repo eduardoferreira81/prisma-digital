@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1] / "Manuscript"
 
 
 def chapter(n):
-    return (ROOT / f"ch{n:02}.md").read_text()
+    return (ROOT / f"ch{n:02}.md").read_text(encoding="utf-8")
 
 
 def money(value):

@@ -6,12 +6,12 @@ from PIL import Image
 
 BASE = Path(__file__).resolve().parents[1]
 REGISTER = BASE / 'Illustration Briefs/Part-V-VI-Figure-Register.json'
-CASES = json.loads((BASE / 'QA/case-fixtures.json').read_text())['cases']
+CASES = json.loads((BASE / 'QA/case-fixtures.json').read_text(encoding="utf-8"))['cases']
 
 
 class CaseArtTest(unittest.TestCase):
     def setUp(self):
-        rows = json.loads(REGISTER.read_text())
+        rows = json.loads(REGISTER.read_text(encoding="utf-8"))
         self.figures = {row['id']: row for row in rows}
         self.assertEqual(len(rows), len(self.figures))
 

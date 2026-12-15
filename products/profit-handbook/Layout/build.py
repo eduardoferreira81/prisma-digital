@@ -26,13 +26,13 @@ parts={1:('I','The Profit Problem','One finished job can reveal where the money 
 25:('VI',"The Contractor’s Profit System",'Four complete jobs bring the records together. The weekly and 30-day reviews show how the same questions can fit into a small business’s routine.')}
 figs={}
 for js in sorted(P('Illustration Briefs').glob('*Register*.json')):
-    for f in json.loads(js.read_text()):
+    for f in json.loads(js.read_text(encoding="utf-8")):
         if (P('Artwork/Figures') / (f['id']+'.png')).is_file():
             figs.setdefault(int(f['ch']),[]).append(f)
 required=[P(f'Manuscript/ch{i:02}.md') for i in range(1,28)]
-assert all(f.is_file() and len(f.read_text().split())>650 for f in required), 'Missing substantive chapters'
+assert all(f.is_file() and len(f.read_text(encoding="utf-8").split())>650 for f in required), 'Missing substantive chapters'
 def chapter(i,withfig=True):
-    text=required[i-1].read_text().strip()
+    text=required[i-1].read_text(encoding="utf-8").strip()
     title,body=text.split('\n',1)
     title=re.sub(r'\s*\{#.*?\}\s*$','',title)
     title=re.sub(r'^#\s*(?:Chapter\s+)?\d+\s*(?:[:.—–-])\s*','',title)
@@ -66,17 +66,17 @@ def chapter(i,withfig=True):
         result=f'# {i}. {title} {{#ch{i:02}}}\n\n'+'\n\n'.join(seq)+'\n'
     return result
 pb='\n\n\\clearpage\n\n'
-pieces=[P('Manuscript/front.md').read_text()]
+pieces=[P('Manuscript/front.md').read_text(encoding="utf-8")]
 for i in range(1,28):
     if i in parts:
         rn,t,d=parts[i]
         pieces.append(f'# Part {rn}. {t} {{#part-{rn.lower()}}}\n\n{d}\n')
     pieces.append(chapter(i))
-appendix=P('Manuscript/appendices.md').read_text()
+appendix=P('Manuscript/appendices.md').read_text(encoding="utf-8")
 pieces.extend(re.split(r'\n(?=# Appendix )',appendix))
-pieces.append(P('Manuscript/notes.md').read_text())
+pieces.append(P('Manuscript/notes.md').read_text(encoding="utf-8"))
 combined='\n\n'.join(pieces)
-P('Manuscript/Complete-Manuscript.md').write_text(meta+'\n'+combined)
+P('Manuscript/Complete-Manuscript.md').write_text(meta+'\n'+combined, encoding="utf-8")
 format='markdown-tex_math_dollars+implicit_figures+raw_tex'
 def run(*args):
     print('>',*args,flush=True)
@@ -116,10 +116,10 @@ function Table(tbl)
     return pandoc.Div({tbl},pandoc.Attr('',{'table-scroll'},{role='region',tabindex='0',['aria-label']='Scrollable data table'}))
   end
 end
-''')
+''', encoding="utf-8")
 run('pandoc','Manuscript/Complete-Manuscript.md','-f',format,'-t','epub3',f'--lua-filter={alt_filter}','--split-level=1','--toc-depth=1','--css=Layout/reflow.css','--epub-cover-image=Artwork/Prisma_Handbook_Capa_Blueprint.png','-o',f'EPUB/{name}.epub')
 render(P('Manuscript/Complete-Manuscript.md'),f'PDF/{name}.pdf',True)
 sample=work/'sample.md'
-sample.write_text('# A preview of Release Candidate 0.4.1\n\nTwo complete chapters on reading markup and margin and building a job estimate. This advance sample is for review only. It does not offer the book for sale. Original chapter numbering is retained.\n\n'+chapter(8)+'\n\n'+chapter(9))
-sample.write_text(re.sub(r'\[([^\]]+)\]\(#ch(?!08|09)\d{2}\)',r'\1',sample.read_text()))
+sample.write_text('# A preview of Release Candidate 0.4.1\n\nTwo complete chapters on reading markup and margin and building a job estimate. This advance sample is for review only. It does not offer the book for sale. Original chapter numbering is retained.\n\n'+chapter(8)+'\n\n'+chapter(9), encoding="utf-8")
+sample.write_text(re.sub(r'\[([^\]]+)\]\(#ch(?!08|09)\d{2}\)',r'\1',sample.read_text(encoding="utf-8")), encoding="utf-8")
 render(sample,'Commercial/Handbook-Reading-Sample-PRIVATE.pdf')

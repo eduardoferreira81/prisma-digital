@@ -78,7 +78,7 @@ class Figure:
                      color=c, size=16, weight="700", anchor="middle")
 
     def save(self):
-        (OUT / f"{self.ident}.svg").write_text("\n".join(self.parts+["</svg>"])+"\n")
+        (OUT / f"{self.ident}.svg").write_text("\n".join(self.parts+["</svg>"])+"\n", encoding="utf-8")
 
 
 f = Figure("FIG-14A", "Compare quotes on the same scope", "A $4,000 tile quote becomes $4,750 after $480 of labor and $270 of supplies, compared with $4,600 for the complete scope.")

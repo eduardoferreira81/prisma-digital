@@ -47,4 +47,4 @@ def archive(suffix,files):
 a=archive('Audit',audit)
 b=archive('Legal-Addendum',common)
 d=out/'SHA256-Release-Candidate-0.4.1.txt'
-d.write_text(''.join(f'{digest(p.read_bytes())}  {p.name}\n' for p in (*base,a,b)))
+d.write_text(''.join(f'{digest(p.read_bytes())}  {p.name}\n' for p in (*base,a,b)), encoding="utf-8")

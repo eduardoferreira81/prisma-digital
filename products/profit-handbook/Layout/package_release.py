@@ -33,7 +33,7 @@ for p in sorted(r.rglob('*')):
     if any(part in ('.tmp','scratch','render','__pycache__') or part.startswith('.git') for part in rel.parts): continue
     if p in (zpath,mf,external) or p.suffix=='.zip':continue
     rows.append((digest(p),rel.as_posix()))
-mf.write_text(''.join(f'{d}  {n}\n' for d,n in rows))
+mf.write_text(''.join(f'{d}  {n}\n' for d,n in rows), encoding="utf-8")
 with ZipFile(zpath,'w',compression=ZIP_DEFLATED,compresslevel=8) as z:
     for _,n in rows: z.write(r/n,n)
     z.write(mf,mf.relative_to(r).as_posix())
@@ -41,6 +41,6 @@ with ZipFile(zpath) as z:
     assert z.testzip() is None
     for d,n in rows: assert sha256(z.read(n)).hexdigest()==d,n
     for p in deliveries: assert z.read(p.relative_to(r).as_posix())==(verify/p.name).read_bytes()
-external.write_text(''.join(f'{digest(p)}  {p.name}\n' for p in [*deliveries,zpath]))
+external.write_text(''.join(f'{digest(p)}  {p.name}\n' for p in [*deliveries,zpath]), encoding="utf-8")
 print(f'{len(rows)} internal SHA-256 matches; 4 standalone files equal archive members by byte comparison.')
 print(digest(zpath),zpath.stat().st_size)

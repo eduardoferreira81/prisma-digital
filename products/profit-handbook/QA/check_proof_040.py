@@ -1,7 +1,7 @@
-"""Production proof checks. Usage: check_proof_040.py PDF EPUB [baseline-030-dir].
+"""Production proof checks. Usage: check_proof_040.py PDF EPUB [baseline-030-dir] [--edition LABEL].
 These complement, not replace, visual inspection and EPUBCheck.
 """
-import sys, re, json, collections, unicodedata
+import argparse, re, json, collections, unicodedata
 from pathlib import Path
 from zipfile import ZipFile
 from xml.etree import ElementTree as ET
@@ -9,7 +9,13 @@ import pymupdf
 from pypdf import PdfReader
 from PIL import Image
 P=Path
-pdf,ebook=map(P,sys.argv[1:3])
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('pdf', type=P)
+parser.add_argument('ebook', type=P)
+parser.add_argument('baseline', type=P, nargs='?')
+parser.add_argument('--edition', default='Editorial Review 0.4.0')
+args=parser.parse_args()
+pdf,ebook=args.pdf,args.ebook
 doc=pymupdf.open(pdf)
 root=PdfReader(pdf).trailer['/Root']
 assert all(k in root for k in ('/StructTreeRoot','/MarkInfo','/Lang'))
@@ -41,14 +47,14 @@ with ZipFile(ebook) as z:
     for k,(text,page) in marks.items():
         assert norm(text)==chapters[k],(k,text,chapters[k])
         assert norm(text) in norm(doc[page-1].get_text()),(k,page)
-    footer='Editorial Review 0.4.0'
+    footer=args.edition
     for tokens in ("Maya Ortiz", "Alder Line Remodeling", "Ben Carter", "Cedar Run Home Repair",
                    "Denise Shaw", "Rivet Electric", "−$7,550", "−$10,000", "$4,200",
                    "$10,666.67", "30-Day Profit Review Workbook", footer):
         assert norm(tokens) in all_pdf and norm(tokens) in all_e,tokens
 groups={}
 for path in P('Illustration Briefs').glob('*Register*.json'):
-    for f in json.loads(path.read_text()):
+    for f in json.loads(path.read_text(encoding="utf-8")):
         assert f['id'] not in groups, (path,f['id'])
         groups[f['id']]=f
 current=list(P('Artwork/Figures').glob('*.png'))
@@ -58,9 +64,9 @@ for fig in current:
         assert im.width>=780 and im.height>=235,(fig,im.size)
     assert groups[fig.stem]['alt'].strip() and groups[fig.stem]['caption'].strip()
     assert f'{fig.stem} ·' in all_pdf and f'{fig.stem} ·' in all_e,fig
-    if len(sys.argv)>3:
-        before=P(sys.argv[3])/'Artwork'/'Figures'/fig.name
+    if args.baseline:
+        before=args.baseline/'Artwork'/'Figures'/fig.name
         assert before.read_bytes()==fig.read_bytes(),fig
 print(f'{len(marks)} matched chapter headings; six part openers same leaf as first chapter; 12 fiction/financial/version sentinels in both outputs.')
-print(f'{len(groups)} distinct image IDs with printed captions and alternate text. Quantitative and qualitative figure pixels unchanged from 0.3.0.' if len(sys.argv)>3 else f'{len(groups)} figure IDs audited.')
+print(f'{len(groups)} distinct image IDs with printed captions and alternate text. Quantitative and qualitative figure pixels unchanged from 0.3.0.' if args.baseline else f'{len(groups)} figure IDs audited.')
 print('PDF tag tree, marked state and en-US language found; not PDF/UA certification.')

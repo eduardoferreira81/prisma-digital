@@ -3,7 +3,7 @@ from decimal import Decimal as D, ROUND_HALF_UP, ROUND_CEILING
 from pathlib import Path
 import json, re, unittest
 base=Path(__file__).resolve().parents[1]
-def chap(n): return (base/f'Manuscript/ch{n:02}.md').read_text()
+def chap(n): return (base/f'Manuscript/ch{n:02}.md').read_text(encoding="utf-8")
 def money(n): return D(n).quantize(D('.01'),rounding=ROUND_HALF_UP)
 class CoreFinance(unittest.TestCase):
     def test_ch01_direct_and_owner_labor(self):
@@ -58,7 +58,7 @@ class CoreFinance(unittest.TestCase):
         self.assertEqual((8000-model,8000-(model-400),8000-(model-400+600)),(1600,2000,1400))
         for v in ('$5,000','$6,400','$8,000','$1,400'): self.assertIn(v,chap(9))
     def test_figures_match_reference_totals(self):
-        f={x['id']:x['values'] for x in json.loads((base/'Illustration Briefs/Figure-Register.json').read_text())}
+        f={x['id']:x['values'] for x in json.loads((base/'Illustration Briefs/Figure-Register.json').read_text(encoding="utf-8"))}
         self.assertEqual(f['F02'],[54000,16200,4700])
         self.assertEqual(f['F05'],[40,48])
         self.assertEqual(f['F07'],[6000,6000])
@@ -70,6 +70,6 @@ class CoreFinance(unittest.TestCase):
         approx=[10,15,20,25,D(100)/3,40,50,D(200)/3,100]
         targets=['9.09','13.04','16.67','20.00','25.00','28.57','33.33','40.00','50.00']
         self.assertEqual([str(money(D(x)/(100+D(x))*100)) for x in approx], targets)
-        doc=(base/'Manuscript/appendices.md').read_text()
+        doc=(base/'Manuscript/appendices.md').read_text(encoding="utf-8")
         self.assertTrue(all(t+'%' in doc for t in targets))
 if __name__=='__main__': unittest.main(verbosity=2)

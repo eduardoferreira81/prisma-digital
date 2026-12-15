@@ -98,4 +98,4 @@ f13=dict(ch=13,id='F13-V3',title='What a reopened wall adds',caption='A reopened
 f16=dict(ch=16,id='F16-V3',title='Walk the remaining work by room',caption='A room-by-room walk can surface labor, access and inspection tasks that an overall percent-complete estimate misses.',alt='Three schematic floor plans identify a finished area, an area whose work remains and an area awaiting inspection. Annotations distinguish completed work from cost still to estimate.',kind='qualitative',placement='## Make the remaining work concrete')
 plate('F13-V3',f13['title'],[('Original work','Frame and close'),('Reopened area','Expose and remove'),('Restored area','Patch and verify')],'wall')
 plate('F16-V3',f16['title'],[('Room A','Installed'),('Room B','Access and labor remain'),('Room C','Inspection still due')],'plan')
-(R/'Illustration Briefs/Figure-030-Register.json').write_text(json.dumps([f13,f16],indent=2,ensure_ascii=False)+'\n')
+(R/'Illustration Briefs/Figure-030-Register.json').write_text(json.dumps([f13,f16],indent=2,ensure_ascii=False)+'\n', encoding="utf-8")
