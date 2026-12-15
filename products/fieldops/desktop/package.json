@@ -62,5 +62,10 @@
       "en-US"
     ],
     "compression": "maximum"
+  },
+  "overrides": {
+    "tar": "8.1.8",
+    "glob": "15.0.5",
+    "minimatch": "11.0.13"
   }
 }
