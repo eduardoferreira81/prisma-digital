@@ -1,6 +1,5 @@
 'use strict';
 const path=require('node:path');
-const fs=require('node:fs');
 const crypto=require('node:crypto');
 const {app,BrowserWindow,Menu,protocol,session,ipcMain,dialog,Notification,Tray}=require('electron');
 const {appURL,bundle,HOME,isAppDocument}=require('./protocol.cjs');
@@ -13,15 +12,16 @@ const WEB=app.isPackaged ? path.join(process.resourcesPath,'web') : path.resolve
 const modeAllowed=mode=>{if(!['live','demo'].includes(mode)) throw new Error('Choose a valid workspace.');};
 app.setName(NAME);
 app.setAppUserModelId(APP_ID);
-// Never place workspaces under the versioned installer directory.
-const profile=path.join(app.getPath('appData'),NAME);
-fs.mkdirSync(profile,{recursive:true,mode:0o700});
-app.setPath('userData',profile);
+// This QA candidate never opens the previous QA profile or installer stage.
+const {createQaProfile}=require('./qa-profile.cjs');
+const profile=createQaProfile(app.getPath('appData'));
+app.setPath('userData',profile.root);
+app.setPath('sessionData',profile.session);
 app.commandLine.appendSwitch('disable-background-networking');
 app.commandLine.appendSwitch('disable-component-update');
 app.commandLine.appendSwitch('no-pings');
 protocol.registerSchemesAsPrivileged([{scheme:'prisma-fieldops',privileges:{standard:true,secure:true,supportFetchAPI:true}}]);
-const store=new WorkspaceStore(path.join(profile,'workspaces'));
+const store=new WorkspaceStore(profile.workspaces);
 let win=null;
 let gated=false;
 let active=0;

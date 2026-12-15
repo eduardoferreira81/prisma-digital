@@ -5,6 +5,7 @@ The extraction step must be performed with a local, trusted NSIS reader (e.g. 7-
 """
 from hashlib import sha256
 from pathlib import Path
+import json
 import struct
 import sys
 
@@ -51,8 +52,18 @@ for item in sorted(source.rglob('*')):
 
 for required in ('LICENSE.electron.txt', 'LICENSES.chromium.html',
     'resources/LICENSE-NSIS.txt', 'resources/THIRD-PARTY-NOTICES.txt',
-    'resources/app.asar', 'resources/web/index.html', 'locales/en-US.pak'):
+    'resources/app.asar', 'locales/en-US.pak'):
     assert (app_root / required).is_file(), required
+
+assert not (app_root / 'resources/web').exists(), 'Unexpected loose web payload'
+with (app_root / 'resources/app.asar').open('rb') as stream:
+    _, header_size = struct.unpack('<II', stream.read(8))
+    assert 12 <= header_size <= 8 * 1024 * 1024, 'Unexpected ASAR header size'
+    header = stream.read(header_size)
+    string_size, = struct.unpack_from('<I', header, 4)
+    assert 0 < string_size <= len(header) - 8
+    page = json.loads(header[8:8 + string_size])['files']['web']['files']['index.html']
+    assert not page.get('unpacked') and page['integrity']['algorithm'] == 'SHA256'
 
 assert pe(installer) == (0x14c, 0, 0), 'Expected unsigned x86 NSIS setup stub'
 assert pe(executables[0]) == (0x8664, 0, 0), 'Expected unsigned x64 Electron shell'

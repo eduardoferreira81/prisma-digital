@@ -28,13 +28,10 @@
       "preload.cjs",
       "protocol.cjs",
       "package.json",
-      "!node_modules/**"
+      "!node_modules/**",
+      { "from": "../web", "to": "web" }
     ],
     "extraResources": [
-      {
-        "from": "../web",
-        "to": "web"
-      },
       {
         "from": "THIRD-PARTY-NOTICES.txt",
         "to": "THIRD-PARTY-NOTICES.txt"
@@ -53,6 +50,7 @@
       "enableNodeOptionsEnvironmentVariable": false,
       "enableNodeCliInspectArguments": false,
       "grantFileProtocolExtraPrivileges": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
       "onlyLoadAppFromAsar": true
     },
     "electronLanguages": [

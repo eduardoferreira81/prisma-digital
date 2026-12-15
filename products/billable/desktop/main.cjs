@@ -9,7 +9,7 @@ const { HOME, isAppUrl, isAppDocument, isDownloadUrl, makeBundleHandler } = requ
 const NAME = 'Prisma Billable';
 const APP_ID = 'digital.prisma.billable';
 const PARTITION = 'persist:prisma-billable';
-const WEB = app.isPackaged ? path.join(process.resourcesPath, 'web') : path.resolve(__dirname, '../web');
+const WEB = app.isPackaged ? path.join(app.getAppPath(), 'web') : path.resolve(__dirname, '../web');
 
 // The distribution version, executable directory and Start shortcut must never define the data path.
 app.setName(NAME);

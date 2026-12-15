@@ -3,7 +3,8 @@ const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const { getMakeNsisPath } = require('app-builder-lib/out/toolsets/windows');
-const { version } = require('./package.json');
+const { verifyAsarIntegrity } = require('./verify-asar-integrity.cjs');
+const { version, build: config } = require('./package.json');
 
 const root = __dirname;
 const builder = require.resolve('electron-builder/cli.js');
@@ -26,6 +27,7 @@ async function build() {
     buildArgs.push('--config.electronDist=' + zip);
   }
   execFileSync(process.execPath, buildArgs, opts);
+  console.log(JSON.stringify(await verifyAsarIntegrity(path.join(out, 'win-unpacked'), config.productName)));
   if (fs.existsSync(path.join(root, pending))) fs.unlinkSync(path.join(root, pending));
   const posix = process.platform !== 'win32';
   const option = posix ? '-' : '/';
