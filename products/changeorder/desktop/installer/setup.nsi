@@ -67,15 +67,15 @@ FunctionEnd
 Section "Install Prisma ChangeOrder"
   ; Do not recurse through unknown directories. Recover the prior usable app
   ; if a previous interrupted upgrade was parked before the final rename.
-  IfFileExists "$INSTDIR\.previous${MARKER}" 0 stage
-  IfFileExists "$INSTDIR\app${MARKER}" clean_previous 0
+  IfFileExists "$INSTDIR\.previous\${MARKER}" 0 stage
+  IfFileExists "$INSTDIR\app\${MARKER}" clean_previous 0
   Rename "$INSTDIR\.previous" "$INSTDIR\app"
   IfErrors install_failed
   Goto stage
 clean_previous:
   RMDir /r "$INSTDIR\.previous"
 stage:
-  IfFileExists "$INSTDIR\.staging${MARKER}" 0 +2
+  IfFileExists "$INSTDIR\.staging\${MARKER}" 0 +2
   RMDir /r "$INSTDIR\.staging"
   IfFileExists "$INSTDIR\.staging\*.*" install_failed
   IfFileExists "$INSTDIR\.previous\*.*" install_failed
@@ -89,7 +89,7 @@ stage:
   ${If} $0 != 0
     Goto cleanup_staging
   ${EndIf}
-  IfFileExists "$INSTDIR\app${MARKER}" park_current 0
+  IfFileExists "$INSTDIR\app\${MARKER}" park_current 0
   IfFileExists "$INSTDIR\app\*.*" cleanup_staging
   Goto swap
 park_current:
@@ -114,7 +114,7 @@ swap:
   WriteRegDWORD HKCU "${UNKEY}" "NoModify" 1
   WriteRegDWORD HKCU "${UNKEY}" "NoRepair" 1
   IfErrors finish_failed
-  IfFileExists "$INSTDIR\.previous${MARKER}" 0 +2
+  IfFileExists "$INSTDIR\.previous\${MARKER}" 0 +2
   RMDir /r "$INSTDIR\.previous"
   IfSilent done
   ExecShell "open" "$INSTDIR\app\Prisma ChangeOrder.exe"
@@ -122,11 +122,11 @@ swap:
   MessageBox MB_OK|MB_ICONEXCLAMATION "Installed. Open Prisma ChangeOrder from the Start menu or desktop shortcut."
   Goto done
 rollback:
-  IfFileExists "$INSTDIR\.previous${MARKER}" 0 cleanup_staging
+  IfFileExists "$INSTDIR\.previous\${MARKER}" 0 cleanup_staging
   Rename "$INSTDIR\.previous" "$INSTDIR\app"
 cleanup_staging:
   SetOutPath "$INSTDIR"
-  IfFileExists "$INSTDIR\.staging${MARKER}" 0 install_failed
+  IfFileExists "$INSTDIR\.staging\${MARKER}" 0 install_failed
   RMDir /r "$INSTDIR\.staging"
 install_failed:
   MessageBox MB_OK|MB_ICONEXCLAMATION "Setup could not replace the program files. Close Prisma ChangeOrder, check available disk space, and run setup again. Your workspace was not changed." /SD IDOK
@@ -145,15 +145,15 @@ Section "Uninstall"
     Goto uninstall_failed
   ${EndIf}
   SetOutPath "$LOCALAPPDATA"
-  IfFileExists "$INSTDIR\app${MARKER}" 0 uninstall_staging
+  IfFileExists "$INSTDIR\app\${MARKER}" 0 uninstall_staging
   ClearErrors
   RMDir /r "$INSTDIR\app"
   IfErrors uninstall_failed
 uninstall_staging:
-  IfFileExists "$INSTDIR\.staging${MARKER}" 0 uninstall_previous
+  IfFileExists "$INSTDIR\.staging\${MARKER}" 0 uninstall_previous
   RMDir /r "$INSTDIR\.staging"
 uninstall_previous:
-  IfFileExists "$INSTDIR\.previous${MARKER}" 0 +2
+  IfFileExists "$INSTDIR\.previous\${MARKER}" 0 +2
   RMDir /r "$INSTDIR\.previous"
   Delete "$SMPROGRAMS\Prisma ChangeOrder.lnk"
   Delete "$DESKTOP\Prisma ChangeOrder.lnk"

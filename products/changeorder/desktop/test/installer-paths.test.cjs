@@ -17,3 +17,10 @@ test('NSIS inputs and outputs are anchored to the desktop project root', () => {
   assert.match(nsis, /File "\/oname=\$\{MARKER\}" "\$\{PROJECT_DIR\}\\installer\\install-marker\.txt"/);
   assert.match(nsis, /File \/r "\$\{PAYLOAD\}\\\*\.\*"/);
 });
+
+test('all marker checks address a file inside the program directory', () => {
+  const marker = '$' + '{MARKER}';
+  const checks = nsis.split(/\r?\n/).filter(line => line.includes('IfFileExists') && line.includes(marker));
+  assert.equal(checks.length, 10);
+  for (const line of checks) assert.ok(line.includes(String.fromCharCode(92) + marker), line);
+});
