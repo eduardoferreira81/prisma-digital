@@ -2,9 +2,9 @@
 
 Data: 14/12/2026. Commit de referência: `cd4862141f2fd37cea56437894bfe4c7df807241`.
 
-Classificação: **APROVADO COM RESSALVAS nos testes executados**.
+Classificação: **REPROVADO para liberação integral**.
 
-57 testes passaram com UTF-8. PDF, EPUB e planilhas examinados por amostragem. Anexos declarados ausentes; revisão jurídica e editorial integral pendentes.
+57 testes passaram com UTF-8. PDF, EPUB e planilhas examinados por amostragem. Três anexos declarados estão ausentes. A execução padrão falha em CP1252. Revisão jurídica e editorial integral pendentes.
 
 Evidências: windows-validation.md, seções de leitura, referências e planilhas. Consulte [a matriz completa](windows-validation.md) para procedimentos, limitações e suplementos históricos.
 

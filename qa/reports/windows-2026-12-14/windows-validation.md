@@ -263,3 +263,38 @@ Playwright executou os testes existentes em contextos novos com dados fictícios
 | BILL-WEB-01 | Executar testes de navegador Billable | Horas, timer, faturamento, recibos, importação, relatórios e backup consistentes | 10 passaram, 0 falharam, 0 ignorados. Incluiu PDF de 140 linhas/5 páginas, 12 modelos PDF, seis escalas, backup protegido e 100.000 linhas sintéticas | billable-browser-retest.txt; evidence/billable-0.3.0/ | Aprovado no renderizador web | Informativo |
 | FOPS-WEB-EVID-01 | Abrir Demo do renderizador e navegar entre visão geral, compras, estoque, agenda e relatórios | Renderizar telas sem erro JavaScript | Cinco telas capturadas em 1426×818; sem erro de página | evidence/fieldops-renderer-0.4.1/ | Aprovado para amostra web | Informativo |
 
+## Electron nativo a partir dos candidatos extraídos
+
+Os executáveis empacotados foram iniciados diretamente e controlados por Playwright através de CDP em loopback. A configuração APPDATA do processo foi ignorada pelo Electron no Windows. Os perfis não existiam antes do ensaio e continham apenas dados fictícios criados pela QA. Após encerrar os processos, foram movidos para `C:\PrismaDigital\QA\Work\native-profiles\archived-appdata-*`. Esta rodada não executou os instaladores. As capturas abaixo são do renderizador das janelas Electron reais.
+
+| ID | Procedimento | Esperado | Observado | Evidência | Classe | Gravidade |
+|---|---|---|---|---|---|---|
+| CO-NATIVE-01 | Abrir executável extraído, navegar por ordens, relatórios e configurações, criar cliente, projeto e ordem fictícios, fechar e reabrir | Aplicativo abre e conserva a ordem | Dashboard abriu, navegação e cadastro concluídos, ordem encontrada após reinício; encerramento retornou 0 | evidence/changeorder-native-1.1.1/overview.png, saved-order.png, after-restart.png e demais capturas | Aprovado no executável extraído | Informativo |
+| BILL-NATIVE-01 | Abrir executável extraído, navegar calendário e relatórios, criar cliente, projeto e tempo fictícios, fechar e reabrir | Aplicativo abre e conserva o tempo | Overview abriu, navegação e cadastro concluídos, tempo encontrado após reinício. Primeiro ensaio falhou por seletor de projeto incorreto no roteiro QA; após ajuste passou. Primeiro encerramento retornou 0; após segundo reinício o processo precisou ser encerrado pelo roteiro | evidence/billable-native-0.3.0/overview.png, saved-time.png, after-restart.png e demais capturas | Aprovado para abertura e persistência; encerramento natural após reinício não comprovado | Informativo |
+
+Os registros históricos de interface pendente ficam atualizados por esta seção. A instalação/desinstalação nativa dos candidatos continua sem confirmação de sucesso.
+
+## FieldOps com escala e rede simuladas no Electron
+
+Foi preparado um ambiente de código fonte em `C:\PrismaDigital\QA\Work\fieldops-scale-harness`, com o renderizador do candidato e Electron 45.7.0 verificado por SHA-256. A cópia altera somente nome e caminho de perfil para isolar os dados. A escala foi aplicada por processo. As configurações globais do Windows permaneceram inalteradas. A rede foi simulada como offline pelo protocolo de depuração do Chromium, sem desligar a conexão do computador.
+
+| ID | Procedimento | Esperado | Observado | Evidência | Classe | Gravidade |
+|---|---|---|---|---|---|---|
+| FOPS-SCALE-01 | Abrir Demo a 125%, 150% e 200%, conferir escala e largura, navegar agenda, estoque, compras e relatórios com rede simulada offline | Sem rolagem horizontal indevida ou erro de página | DPR 1,25, 1,5 e 2 confirmado. Larguras úteis 1428, 1270 e 952 px. Navegação passou nas três escalas sem erro JS. Primeira tentativa a 125% não encontrou texto no prazo, repetição passou | evidence/fieldops-scale-harness/scale-1.25.png, scale-1.5.png, scale-2.png | Aprovado no ambiente simulado | Informativo |
+
+O ensaio não comprova troca de DPI do Windows nem operação com a máquina fisicamente desconectada. Esses dois cenários permanecem sem evidência direta.
+
+## Instalação e correção do ChangeOrder
+
+Os instaladores locais foram executados em modo silencioso por PowerShell. Antes da instalação não havia diretórios, atalhos, registros ou perfis desses dois produtos. Os executáveis instalados foram comparados por SHA-256 com os candidatos extraídos. Os perfis criados pelos testes foram arquivados na pasta de QA após fechar os processos.
+
+| ID | Procedimento | Esperado | Observado | Evidência | Classe | Gravidade |
+|---|---|---|---|---|---|---|
+| CO-SETUP-02 | Instalar candidato original, abrir aplicativo instalado e criar ordem fictícia | Instalação registrada e ordem persistida | Instalação retornou 0, marcador, registro e atalhos presentes. Ordem recuperada após reinício. Encerramento final foi forçado pelo roteiro | native-install-results.txt e evidence/changeorder-native-1.1.1/ | Aprovado para instalação e persistência | Informativo |
+| CO-UNINSTALL-02 | Desinstalar candidato original | Remover arquivos do programa, atalhos e registro | Retornou 0 e removeu registro e atalhos, mas deixou a pasta app com o marcador e executável. Dez verificações buscavam o marcador sem separador de diretório | native-install-results.txt e setup.nsi do commit anterior à correção | Reprovado | Alta |
+| CO-FIX-01 | Corrigir separadores, executar testes desktop e compilar candidato QA | Testes passam e novo instalador compila | 5/5 passaram. Build concluído. SHA-256 do instalador corrigido F85B30B238F382C7FD5FFAF228E1DE45DB70CB7F524C179B903214A1899816E9 | changeorder-marker-fix-build.txt, commit 8946a0c | Aprovado para regressão | Informativo |
+| CO-SETUP-03 | Reinstalar sobre a pasta residual QA, reinstalar novamente e desinstalar. Repetir instalação limpa e desinstalação | Marcador reconhecido, sem resíduos de programa, atalhos e registro | Duas reinstalações retornaram 0 sem pastas temporárias. Desinstalação e novo ciclo limpo passaram com marcador, registro e atalhos removidos | native-install-results.txt | Aprovado no candidato corrigido | Informativo |
+| BILL-SETUP-02 | Instalar, abrir aplicativo instalado, criar tempo, reiniciar e desinstalar | Instalação e remoção completas, tempo persistido | Instalação retornou 0, executável idêntico ao candidato, registro e atalhos presentes. Tempo recuperado após reinício, encerramento retornou 0. Desinstalação retornou 0 e removeu marcador, registro e atalhos | native-install-results.txt e evidence/billable-native-0.3.0/ | Aprovado para esses fluxos | Informativo |
+
+O instalador original do ChangeOrder foi preservado em `C:\PrismaDigital\QA\Packages\Prisma-ChangeOrder-1.1.1-before-marker-fix.exe` com SHA-256 `4F99AF807500A35B6F979604719BACD5758D1478A24623ABD66CB804598F957A`. O candidato corrigido mantém a versão de produto e não foi publicado comercialmente. Os testes de reinstalação usam a mesma versão. Atualização e reversão entre versões distintas continuam sem artefatos anteriores verificáveis.
+

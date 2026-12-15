@@ -2,11 +2,11 @@
 
 Data: 14/12/2026. Commit de referência: `cd4862141f2fd37cea56437894bfe4c7df807241`.
 
-Classificação: **APROVADO COM RESSALVAS nos fluxos executados**.
+Classificação: **BLOQUEADO para homologação integral**.
 
-Instalação e fluxos nativos exercitados. Build original falhou; edição visual incompleta. Offline real, DPI alternativo, atualização e reversão permanecem sem comprovação.
+Instalação e fluxos nativos exercitados. Build original falhou e a edição visual está incompleta. Escalas e rede offline foram simuladas no Electron. Offline físico, DPI do Windows, atualização e reversão entre versões permanecem sem comprovação.
 
-Evidências: evidence/fieldops-renderer-0.4.1/. Consulte [a matriz completa](windows-validation.md) para procedimentos, limitações e suplementos históricos.
+Evidências: evidence/fieldops-renderer-0.4.1/ e evidence/fieldops-scale-harness/. Consulte [a matriz completa](windows-validation.md) para procedimentos, limitações e suplementos históricos.
 
 ## Casos registrados
 
@@ -59,4 +59,5 @@ Evidências: evidence/fieldops-renderer-0.4.1/. Consulte [a matriz completa](win
 | FOPS-PO-02 | Receber 3 unidades a 13 e devolver 1 ao fornecedor | Saldo líquido 2 e restante 2; estoque 7 após saldo inicial 5 | Histórico mostrou receipt 3 e vendor-return -1, ambos a 13; pedido 4/2/2; estoque disponível 7, a caminho 2 | árvore CUA, transcrição desta linha | Aprovado | Informativo |
 | FOPS-PO-03 | Tentar receber 3 quando restam 2 | Bloquear sem alterar o pedido | Mensagem Receipt exceeds quantity still on order.; após cancelar, pedido permaneceu 4/2/2 | árvore CUA, transcrição desta linha | Aprovado | Informativo |
 | FOPS-WEB-EVID-01 | Abrir Demo do renderizador e navegar entre visão geral, compras, estoque, agenda e relatórios | Renderizar telas sem erro JavaScript | Cinco telas capturadas em 1426×818; sem erro de página | evidence/fieldops-renderer-0.4.1/ | Aprovado para amostra web | Informativo |
+| FOPS-SCALE-01 | Abrir Demo a 125%, 150% e 200%, conferir escala e largura, navegar agenda, estoque, compras e relatórios com rede simulada offline | Sem rolagem horizontal indevida ou erro de página | DPR 1,25, 1,5 e 2 confirmado. Larguras úteis 1428, 1270 e 952 px. Navegação passou nas três escalas sem erro JS. Primeira tentativa a 125% não encontrou texto no prazo, repetição passou | evidence/fieldops-scale-harness/scale-1.25.png, scale-1.5.png, scale-2.png | Aprovado no ambiente simulado | Informativo |
 

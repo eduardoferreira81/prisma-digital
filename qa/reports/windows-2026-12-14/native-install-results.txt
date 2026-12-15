@@ -1,0 +1,21 @@
+Prisma Digital Windows QA — 14/12/2026
+Local candidates, silent NSIS setup and uninstall, no Windows security settings changed.
+
+ChangeOrder 1.1.1 original SHA-256 4F99AF807500A35B6F979604719BACD5758D1478A24623ABD66CB804598F957A
+Install exit 0. Marker, registry and shortcuts present. Installed executable SHA-256 D319C6E8F5D5F21391F37605D836C4194DE4ED463D04778706EEF55E005A1790.
+Installed app created fictional customer, project and order. Order visible after restart. Final close required process termination by test script.
+Original uninstall exit 0 removed registry and shortcuts but left app directory and marker. Failed.
+
+ChangeOrder corrected SHA-256 F85B30B238F382C7FD5FFAF228E1DE45DB70CB7F524C179B903214A1899816E9
+Corrected setup ran twice over QA residual installation. Both rounds exit 0, marker and registry present, staging and previous directories absent.
+Corrected uninstall exit 0, marker, registry and shortcuts removed.
+Clean corrected install exit 0, marker, registry and shortcuts present, executable hash matches candidate.
+Clean corrected uninstall exit 0, marker, registry and shortcuts removed.
+
+Billable 0.3.0 SHA-256 5BCE7B3DA36F903ABE69C412C610CFC97D7F7B049C5A39D2FF2C03115716E225
+Install exit 0, marker, registry and shortcuts present. Installed executable SHA-256 9AEE25EC70CA88A962A4E2416D1267DF911E73F6543E22BCF37C24D5FD0DC56B.
+Installed app created fictional client, project and time entry. Entry visible after restart, final close exit 0.
+Uninstall exit 0, marker, registry and shortcuts removed.
+
+Test automation: PowerShell Start-Process /S and Playwright CDP against the installed Electron executable.
+Same-version reinstall was tested for ChangeOrder. Cross-version migration and rollback were not tested.
