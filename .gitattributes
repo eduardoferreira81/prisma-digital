@@ -1,3 +1,4 @@
 
 # Historical QA backup bytes must remain exact on Windows checkouts.
 products/billable/tests/fixtures/from-billable-020.pbak -text
+products/fieldops/qa/fixtures/fieldops-040-fictional.pfbak binary

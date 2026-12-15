@@ -30,7 +30,14 @@ def main():
             ["git", "diff", "--name-only", "--diff-filter=AM", "-z", ORIGINAL, "HEAD", "--", "products/"],
             cwd=ROOT,
         ).decode("utf-8").strip("\x00").split("\x00")
-        rows = [f"{digest(checked_path(name))}  {name}\n" for name in sorted(entries)]
+        rows = []
+        for name in sorted(entries):
+            path = checked_path(name)
+            blob = subprocess.check_output(["git", "show", f"HEAD:{name}"], cwd=ROOT)
+            sha256 = hashlib.sha256(blob).hexdigest()
+            if digest(path) != sha256:
+                raise ValueError(f"Working copy differs from committed source: {name}")
+            rows.append(f"{sha256}  {name}\n")
         DEFAULT_MANIFEST.write_text("".join(rows), encoding="utf-8", newline="\n")
 
     count = 0
