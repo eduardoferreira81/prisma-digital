@@ -1,5 +1,6 @@
 # Gate final de homologação Windows
 
+Para começar pelo estado atual, consulte o [índice permanente de homologação](../windows-final/README.md) e a lista de pendências do ramo QA.
 Ponto de partida: ramo `qa/first-release-closure`, commit
 `5349250d69d6481e93fae6c0823e6732ab69c39e`. Preservar originais e perfis reais.
 A comprovação sempre vale para o hash executado e o cenário registrado.
