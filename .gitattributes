@@ -1,4 +1,8 @@
+# Binary archive formats, even when Git detects a fixture as text.
+products/billable/tests/fixtures/*.pbak -text
+products/fieldops/qa/fixtures/*.pfbak -text
 
-# Historical QA backup bytes must remain exact on Windows checkouts.
-products/billable/tests/fixtures/from-billable-020.pbak -text
-products/fieldops/qa/fixtures/fieldops-040-fictional.pfbak binary
+# FieldOps verifies SHA-256 over the original bytes (not normalized text).
+products/fieldops/desktop/validators.cjs -text
+products/fieldops/desktop/validators.entry.mjs -text
+products/fieldops/src/domain/**/*.mjs -text
