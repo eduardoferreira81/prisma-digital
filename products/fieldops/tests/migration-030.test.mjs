@@ -61,3 +61,21 @@ test('frozen 0.3 protected archive migrates a real attachment with byte-exact re
  assert.equal((await dst.load('live')).state.attachments[0].bytes,snapshot.attachments[0].bytes);
  assert.deepEqual(await fs.readFile(new URL('../qa/fixtures/fieldops-030-fictional.pfbak',import.meta.url)),bytes);
 }));
+
+test('portable rollback restores the target safety copy after forward migration',()=>use(async dir=>{
+ const old=await fs.readFile(new URL('../qa/fixtures/fieldops-030-fictional.pfbak',import.meta.url));
+ const source=await fs.readFile(new URL('../qa/fixtures/fieldops-020-fictional.pfbak',import.meta.url));
+ const target=new WorkspaceStore(path.join(dir,'isolated-qa-profile'));
+ const first=await target.preview('live',old,'previous version');
+ const before=await target.restore('live',first.token,0,{protect:true});
+ const second=await target.preview('live',source,'previous version');
+ const moved=await target.restore('live',second.token,before.state.revision,{protect:true,checkpointPassword:'fictional rollback first'});
+ assert.equal(moved.state.attachments.length,0);
+ const archive=await target.recoveryCopy('live',moved.checkpointName);
+ const undo=await target.preview('live',archive,'fictional rollback first');
+ const restored=await target.restore('live',undo.token,moved.state.revision,{protect:true,checkpointPassword:'fictional rollback second'});
+ const {revision,...expected}=before.state,{revision:actualRevision,...actual}=restored.state;
+ assert.ok(actualRevision>revision);
+ assert.deepEqual(actual,expected);
+ assert.equal((await target.recoveryCopies('live')).length,2);
+}));
