@@ -22,6 +22,7 @@ test('real 1.1.0 browser workspace and .pcobak independently migrate to 1.1.1',{
   const {data}=await (await import('/lib/storage.mjs')).load(),o=data.orders[0];
   const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await o.attachments[0].data.arrayBuffer()))).map(x=>x.toString(16).padStart(2,'0')).join('');
   return {project:data.projects[0].name,order:o.title,bill:o.bills[0].cents,receipt:o.receipts[0].cents,digest,
+    history:o.events.map(({status,at,actor,notes,approvedCents})=>({status,at,actor,notes,approvedCents})),
     priorOptional:Object.hasOwn(o,'actualCostCents')||Object.hasOwn(o,'approvalDueDate'),contract:Object.hasOwn(data.projects[0],'contractRevenueCents')};
  });
  try{
@@ -36,6 +37,8 @@ test('real 1.1.0 browser workspace and .pcobak independently migrate to 1.1.1',{
    await save(data,0);
   });
   await p.reload();const before=await observe(p);
+  assert.ok(before.history.some(e=>e.status==='Approved'&&Number.isSafeInteger(e.approvedCents)));
+  assert.ok(before.history.some(e=>e.status==='Completed'));
   assert.equal(before.priorOptional,false);assert.equal(before.contract,false);
   await nav(p,'Settings & backup');
   const [file]=await Promise.all([p.waitForEvent('download'),control(p,'Download verified backup').click()]);
