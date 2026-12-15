@@ -8,10 +8,6 @@ Name "Prisma Billable"
 Caption "Prisma Billable Setup"
 InstallDir "$LOCALAPPDATA\Programs\Prisma Billable"
 OutFile "${OUTPUT}"
-Icon "${PROJECT_DIR}\build\icon.ico"
-UninstallIcon "${PROJECT_DIR}\build\icon.ico"
-ShowInstDetails show
-ShowUninstDetails show
 VIProductVersion "${APP_VERSION}.0"
 VIAddVersionKey /LANG=1033 "ProductName" "Prisma Billable"
 VIAddVersionKey /LANG=1033 "CompanyName" "Prisma Digital"
@@ -26,9 +22,8 @@ VIAddVersionKey /LANG=1033 "LegalCopyright" "Prisma Digital"
 !define UNKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\PrismaBillable"
 !define MARKER "PrismaBillable.install-marker"
 
-Page instfiles
-UninstPage uninstConfirm
-UninstPage instfiles
+!define PRISMA_PRODUCT "Prisma Billable"
+!include "${PROJECT_DIR}\..\..\..\shared\prisma-installer\modern-ui.nsh"
 
 !macro Preflight
   SetShellVarContext current
@@ -116,10 +111,6 @@ swap:
   IfErrors finish_failed
   IfFileExists "$INSTDIR\.previous\${MARKER}" 0 +2
   RMDir /r "$INSTDIR\.previous"
-  IfSilent done
-  ExecShell "open" "$INSTDIR\app\Prisma Billable.exe"
-  IfErrors 0 done
-  MessageBox MB_OK|MB_ICONEXCLAMATION "Installed. Open Prisma Billable from the Start menu or desktop shortcut."
   Goto done
 rollback:
   IfFileExists "$INSTDIR\.previous\${MARKER}" 0 cleanup_staging
