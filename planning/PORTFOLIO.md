@@ -30,6 +30,8 @@ States describe maturity recovered from project records, not release or legal ap
 
 **23 distinct tracked entries:** six business products/works, Core, one gaming research initiative, ten comics, three romance lines and two institutional workstreams. Door OS and other non-Prisma work are excluded. A project folder or rights memo is not evidence of a finished issue.
 
+See [historical software sources](HISTORICAL-SOURCES.md) for archived candidate commits and verification scope.
+
 ## Roadmap rules
 
 - Maintain independent products and frozen reference versions.
