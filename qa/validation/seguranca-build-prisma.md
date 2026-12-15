@@ -1,0 +1,16 @@
+# Auditoria das dependências de build
+Base: `f49c4778dc36800e5a2efd252226ac2c11492510`. Execução em 15/12/2026, Node 24.24.0, npm 11.21.3, Linux x64. Ver Anexo de homologação do Dell para execução nativa.
+
+| Aplicativo | npm audit antes | npm audit depois | npm audit --omit=dev depois | Testes desktop automatizados (inclui interface NSIS) |
+| --- | --- | --- | --- | --- |
+| FieldOps | 4 altas, 10 moderadas | 0 | 0 | 13/13 |
+| ChangeOrder | 4 altas, 10 moderadas | 0 | 0 | 6/6 |
+| Billable | 4 altas, 10 moderadas | 0 | 0 | 5/5 |
+
+Os totais do npm representam nós do grafo (inclusive propagação), não apenas avisos distintos. Antes, as três árvores de dependências eram idênticas; `npm audit --omit=dev` repetido na configuração representativa FieldOps retornou 0. Assinatura Authenticode, SmartScreen, antivírus e execução nativa não foram validados nesta auditoria de dependências.
+
+- **Cadeia de build:** tar 7.5.24 vinha de electron-builder → app-builder-lib 26.18.0 e de app-builder-lib → @electron/rebuild → node-gyp 12.4.0. A auditoria oficial retornou múltiplos avisos de contenção/extração e indisponibilidade, entre eles [GHSA-mhqm-9wj8-w7r4](https://github.com/advisories/GHSA-mhqm-9wj8-w7r4) e o piso de correção >=8.0.2 em [GHSA-7c32-79xj-j3jp](https://github.com/advisories/GHSA-7c32-79xj-j3jp). As outras origens diretas dos avisos eram [glob GHSA-c6wh-w8c3-cv3g](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g) e [minimatch GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249) / [GHSA-c859-jr93-m5j4](https://github.com/advisories/GHSA-c859-jr93-m5j4).
+- **Correção:** electron-builder 26.18.0 já era o latest no registry e sua dependência tar ficava na major 7. Fixados overrides verificáveis para [tar 8.1.8](https://registry.npmjs.org/tar/8.1.8), [glob 15.0.5](https://registry.npmjs.org/glob/15.0.5) e [minimatch 11.0.13](https://registry.npmjs.org/minimatch/11.0.13). Não aplicado npm audit fix --force. O tar declara Node >=22; usar Node 24 para o build testado. Reavaliar os overrides quando o upstream atualizar. npm ci aceitou os lockfiles com scripts de instalação desativados; o runtime Windows foi obtido separadamente pelo ZIP oficial já fixado.
+- **Exposição:** app-builder-lib usa tar para bundles de ferramentas (inclusive NSIS); node-gyp usa tar para cabeçalhos nos fluxos que recompilam addons. A compilação dos apps desativa npmRebuild, usa Electron ZIP verificado e NSIS pinado. Mesmo assim, uma cadeia ou cache não confiável na máquina de build não é equivalente a uso seguro. Manter hashes, usar fontes oficiais e separar máquinas/credenciais de publicação. Não foram usados artefatos de ataque.
+- **Runtime:** os nós reportados são devDependencies da compilação, não foram identificados como importados pelas três aplicações, e a configuração empacota só o aplicativo e Web/recursos explícitos. Nada mudou no Electron 45.7.0 nem nos mecanismos de isolamento ou fuses. Um npm audit de pacotes não é auditoria do binário do Electron, Chromium/Node embarcados, NSIS ou Windows.
+- **Reprodução:** por produto `cd products/<produto>/desktop`; `npm ci --ignore-scripts --no-audit`; `npm audit --json`; `npm audit --omit=dev --json`; `npm test`. O build usa `PRISMA_ELECTRON_ZIP` apontando para o ZIP oficial com o `SHASUMS256.txt` publicado ao lado. Rerodar toda a matriz em Windows antes de homologar.
