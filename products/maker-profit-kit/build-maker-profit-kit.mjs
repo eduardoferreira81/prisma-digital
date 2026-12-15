@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import { Workbook, SpreadsheetFile, FileBlob } from "@oai/artifact-tool";
+import { isoDateFormula } from "./date-formula.mjs";
 const out="/workspace/scratch/60614e76c6c6/outputs/prisma/v1";
 const tmp="/tmp/prisma-v1-workbook";
 const P=107,A=507,E=507;
@@ -165,7 +166,7 @@ function make(demo){
   val(db,"B6","Event");ff(db,"C6",`=IF('Start Here'!D9="","All events",'Start Here'!D9)`);
   val(db,"B7","Report dates");
   const sd="'Start Here'!";
-  const show=(r,otherwise)=>'IF('+sd+r+'="","'+otherwise+'",TEXT('+sd+r+',"yyyy-mm-dd"))';
+  const show=(r,otherwise)=>'IF('+sd+r+'="","'+otherwise+'",'+isoDateFormula(sd+r)+')';
   ff(db,"C7",'=IF('+sd+'D10<>"OK","Check Start Here",'+show("D7","Earliest")+'&" to "&'+show("D8","Latest")+')');
   head(db,"B8:E8",["Result","Market","Online","Total"]);mark(db,8);
   db.getRange("B9:B17").values=[["Net sales"],["Product cost"],["Fees"],["Shipping"],["Contribution"],["Other expenses"],["Estimated profit"],["Profit margin"],["Net units sold"]];
