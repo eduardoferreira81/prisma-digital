@@ -2,7 +2,7 @@ import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {extname} from 'node:path';
 const host='127.0.0.1',port=48732;
-const files=new Set(['index.html','style.css','app.mjs','assets/prisma-digital.png','lib/workspace.mjs','lib/finance.mjs','lib/storage.mjs','lib/time.mjs','lib/imports.mjs']);
+const files=new Set(['index.html','style.css','excellence.css','calendar.css','print.css','lib/periods.mjs','lib/analytics.mjs','lib/calendar.mjs','lib/demo.mjs','app.mjs','assets/prisma-digital.png','lib/workspace.mjs','lib/finance.mjs','lib/storage.mjs','lib/time.mjs','lib/imports.mjs']);
 const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.png':'image/png'};
 const server=createServer(async(req,res)=>{
  if(!['HEAD','GET'].includes(req.method)||req.headers.host!==host+':'+port){res.writeHead(405);res.end();return;}

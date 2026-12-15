@@ -6,6 +6,13 @@ const HOME = 'prisma-billable://app/';
 const ASSETS = Object.freeze({
   'index.html': 'text/html; charset=UTF-8',
   'style.css': 'text/css; charset=UTF-8',
+  'excellence.css': 'text/css; charset=UTF-8',
+  'calendar.css': 'text/css; charset=UTF-8',
+  'print.css': 'text/css; charset=UTF-8',
+  'lib/demo.mjs': 'text/javascript; charset=UTF-8',
+  'lib/calendar.mjs': 'text/javascript; charset=UTF-8',
+  'lib/periods.mjs': 'text/javascript; charset=UTF-8',
+  'lib/analytics.mjs': 'text/javascript; charset=UTF-8',
   'report.css': 'text/css; charset=UTF-8',
   'app.mjs': 'text/javascript; charset=UTF-8',
   'manifest.webmanifest': 'application/manifest+json',

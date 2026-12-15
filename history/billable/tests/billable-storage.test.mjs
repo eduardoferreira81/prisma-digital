@@ -148,9 +148,34 @@ test('Chromium IndexedDB preserves optimistic revisions, receipt blobs and clean
       return [initial.revision,after.revision,after.data.projects[0].name, await after.data.expenses[0].attachment.data.text()];
     },exported.bytes);
     assert.deepEqual(verify,[0,1,exported.project,'Receipt']);
-    t.diagnostic('Chromium '+browser.version()+' / Node '+process.version);
+    const quota=await restored.evaluate(async b=>{
+      const {load,save,parseArchive}=await import('/lib/storage.mjs');
+      const before=await load(),d=await parseArchive(new Blob([new Uint8Array(b)]));
+      d.projects[0].name='Replacement cannot fit';
+      const put=IDBObjectStore.prototype.put;
+      IDBObjectStore.prototype.put=function(){throw new DOMException('Injected quota failure','QuotaExceededError');};
+      let failure;
+      try{await save(d,before.revision);}catch(error){failure=error.name;}
+      finally{IDBObjectStore.prototype.put=put;}
+      const after=await load();
+      return [failure,after.revision,after.data.projects[0].name,await after.data.expenses[0].attachment.data.text()];
+    },exported.bytes);
+    assert.deepEqual(quota,['StorageQuotaError',1,exported.project,'Receipt']);
+    t.diagnostic('Chromium '+browser.version()+' / Node '+process.version+'; injected IndexedDB quota failure preserves prior revision and bytes.');
+
   } finally {
     await browser?.close();
     await new Promise(resolve=>server.close(resolve));
   }
+});
+
+test('Restores a real .pbak produced by the frozen 0.1.0 authoring code',async()=>{
+ const original=await readFile(new URL('./fixtures/from-billable-010.pbak',import.meta.url));
+ const data=await parseArchive(new Blob([original]));
+ assert.equal(data.settings.timeZone,undefined);
+ assert.equal(data.entries[0].startMs,1797031800000);
+ assert.equal(data.entries[0].rateCents,10000);
+ assert.equal(await data.expenses[0].attachment.data.text(),'synthetic baseline receipt v0.1.0');
+ const again=await parseArchive(await createArchive(data));
+ assert.deepEqual(again.entries,data.entries);
 });

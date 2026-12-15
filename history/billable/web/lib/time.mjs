@@ -15,7 +15,7 @@ const epoch=(v,name)=>{
 };
 const validSample=s=>{
  if(!s||typeof s.sessionId!=='string'||!s.sessionId)throw new TypeError('A timer session is required.');
- epoch(s.wallMs,'Wall time');integer(s.monoMs,'Monotonic time');return s;
+ epoch(s.wallMs,'Wall time');integer(s.monoMs,'Monotonic time');if(s.powerEpoch!==undefined)integer(s.powerEpoch,'Power transition epoch');return s;
 };
 export function clockSample(sessionId,wallMs=Date.now(),monoMs=Math.floor(performance.now())){
  return validSample({sessionId,wallMs,monoMs});
@@ -47,6 +47,7 @@ export function checkpointTimer(timer,sample,rules=DEFAULT_TIMER_RULES){
  if(!timer||timer.status!=='running')return timer;
  const a=timer.active,last=a.last;
  if(s.sessionId!==last.sessionId)return pending(timer,'interrupted-session',s);
+ if(s.powerEpoch!==last.powerEpoch)return pending(timer,'native-power-transition',s);
  const mono=s.monoMs-last.monoMs,wall=s.wallMs-last.wallMs;
  const tolerance=integer(rules.clockToleranceMs,'Clock tolerance');
  const gap=integer(rules.maxObservationGapMs,'Observation gap',1);

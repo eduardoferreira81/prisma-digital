@@ -1,3 +1,4 @@
+import {localDay,periodInstants,workspaceTimeZone} from './periods.mjs';
 // Prisma Billable. Monetary amounts are integer cents; durations are integer ms.
 const H=3_600_000, LIMIT=BigInt(Number.MAX_SAFE_INTEGER);
 function integer(x,label='value',min=0){if(!Number.isSafeInteger(x)||x<min)throw new RangeError('Invalid '+label);return x}
@@ -9,7 +10,6 @@ function plus(a,b){return num(BigInt(a)+BigInt(b))}
 function id(x){if(typeof x!=='string'||!x.trim())throw new TypeError('Missing source identifier');return x}
 function entriesById(rows,name){const m=new Map();for(const x of rows??[]){const k=id(x.id);if(m.has(k))throw Error('Duplicate '+name+' identifier');m.set(k,x)}return m}
 function date(x){if(typeof x!=='string'||!/^\d{4}-\d\d-\d\d$/.test(x))throw Error('Invalid date');const d=new Date(x+'T00:00:00.000Z');if(!Number.isFinite(d.valueOf())||d.toISOString().slice(0,10)!==x)throw Error('Invalid date');return x}
-const dateMs=x=>Date.parse(date(x)+'T00:00:00.000Z');
 const group=p=>p?.pricing??'hourly';
 const contracts=p=>p?.contractCents??p?.fixedCents??null;
 const duration=e=>integer(e.durationMs??(e.endMs-e.startMs),'duration');
@@ -70,17 +70,20 @@ function overlaps(rows,byId){
  for(const x of intervals){if(high&&x.s<high.t){bad.add(x.e.id);bad.add(high.e.id)}if(!high||x.t>high.t)high=x}
  return bad;
 }
-function scopePart(e,segments,lo,hi){
+function scopeParts(e,segments,spans,from,to){
  const d=duration(e);
+ if(!from&&!to)return [[0,d]];
  if(!segments.length){
-   const when=e.date??e.localDate;if(when==null)return lo===-Infinity&&hi===Infinity?[0,d]:[0,0];
-   const at=dateMs(when);return at>=lo&&at<hi?[0,d]:[0,0];
+   const when=e.date??e.localDate;
+   return when!=null&&inDate(when,from,to)?[[0,d]]:[];
  }
  const until=t=>segments.reduce((sum,x)=>{
-   const n=Math.max(0,Math.min(x.endMs,t)-x.startMs);
-   return plus(sum,num(half(BigInt(x.duration)*BigInt(n),BigInt(x.endMs-x.startMs))));
+   const span=x.endMs-x.startMs,n=Math.max(0,Math.min(x.endMs,t)-x.startMs);
+   const part=!n?0:n===span?x.duration:x.duration===span?n:num(half(BigInt(x.duration)*BigInt(n),BigInt(span)));
+   return plus(sum,part);
  },0);
- return [until(lo),until(hi)];
+ const first=segments[0].startMs,last=segments.at(-1).endMs;
+ return spans.filter(([lo,hi])=>first<hi&&last>lo).map(([lo,hi])=>[lo<=first?0:until(lo),hi>=last?d:until(hi)]).filter(([a,b])=>b>a);
 }
 export function validateFinance(workspace){
  const projects=entriesById(workspace.projects,'project');
@@ -188,23 +191,36 @@ export function validateFinance(workspace){
      if(running<0n||running>BigInt(max))throw Error('Duplicate or excessive charge in posting history');
    }
  }
- return {projects,entries,expenses,invoices,allocated,netReceipts,blocked,byId};
+ return {projects,entries,expenses,invoices,allocated,netReceipts,blocked,byId,timeZone:workspaceTimeZone(workspace)};
 }
-function inDate(s,lo,hi){const d=dateMs(s);return d>=lo&&d<hi}
+function inDate(s,from,to){return (!from||s>=from)&&(!to||s<=to)}
 function projectScope(project,scope){return (!scope.projectId||project?.id===scope.projectId)&&(!scope.clientId||project?.clientId===scope.clientId)}
-// Period selection clips work to UTC boundaries; historical hourly value uses
+// Period selection clips positioned work to workspace-local boundaries; historical hourly value uses
 // the fraction of the stored rounded billable duration falling in that period.
 // Fixed revenue is attributed to the full project/lifetime, OR to a period
 // containing explicit revenueDate. Unassigned overlapping time is reviewed,
 // not assigned arbitrarily to one client or used twice.
 export function financials(workspace,scope={}){return calculate(validateFinance(workspace),scope)}
 export function financeView(workspace){const checked=validateFinance(workspace);return (scope={})=>calculate(checked,scope)}
+// Use identical clipping and integer rounding for reports/financials. Positions
+// are preserved and are never fabricated for duration-only entries.
+export function entryPeriodSlice(entry,scope={},zone='UTC'){
+ const {from,to}=scope,spans=periodInstants(from,to,zone);
+ const pieces=segments(entry),offsets=scopeParts(entry,pieces,spans,from,to);
+ let firstInstant=null;
+ for(const [lo,hi] of spans){
+  const first=pieces.find(x=>x.startMs<hi&&x.endMs>lo);
+  if(first){firstInstant=Math.max(first.startMs,lo);break;}
+ }
+ return {durationMs:offsets.reduce((n,[a,b])=>n+b-a,0),
+    day:firstInstant!=null?localDay(firstInstant,zone):pieces.length?null:entry.date??entry.localDate??null,
+    offsetStartMs:offsets[0]?.[0]??0,offsetEndMs:offsets.at(-1)?.[1]??0,offsets
+ };
+}
 function calculate(v,scope){
- const lo=scope.from==null||scope.from===''?-Infinity:dateMs(scope.from);
- const hi=scope.to==null||scope.to===''?Infinity:dateMs(scope.to)+86400000;
- if(hi<=lo)throw Error('Invalid period');
+ const {from,to}=scope,z=v.timeZone,spans=periodInstants(from,to,z);
  const selected=p=>projectScope(p,scope);
- const asOf=scope.asOf??new Date().toISOString().slice(0,10);
+ const asOf=scope.asOf??localDay(Date.now(),z);
  date(asOf);
  const billedAsOf=new Map();
  for(const inv of v.invoices.values()){
@@ -222,15 +238,15 @@ function calculate(v,scope){
    if(!selected(p)||group(p)!=='fixed')continue;
    const total=contracts(p);if(total==null){r.unknownContractCount++;continue;}
    r.contractCents=plus(r.contractCents,total);
-   if(lo===-Infinity&&hi===Infinity||p.revenueDate&&inDate(p.revenueDate,lo,hi))r.attributedCents=plus(r.attributedCents,total);
+   if(!from&&!to||p.revenueDate&&inDate(p.revenueDate,from,to))r.attributedCents=plus(r.attributedCents,total);
    else if(!p.revenueDate)undatedFixed.add(p.id);
-   if(lo===-Infinity&&hi===Infinity||p.revenueDate&&inDate(p.revenueDate,lo,hi))
+   if(!from&&!to||p.revenueDate&&inDate(p.revenueDate,from,to))
      r.unbilledCents=plus(r.unbilledCents,total-(billedAsOf.get('fixed:'+p.id)??0));
  }
  for(const e of v.entries.values()){
    const p=v.projects.get(e.projectId);
    if(!selected(p))continue;
-   const [start,end]=scopePart(e,v.byId.get(e.id),lo,hi),ms=end-start;if(!ms){if(!usable(e)&&scope.from==null&&scope.to==null)r.reviewCount++;continue;}
+   const parts=scopeParts(e,v.byId.get(e.id),spans,from,to),ms=parts.reduce((n,[a,b])=>n+b-a,0);if(!ms){if(!usable(e)&&scope.from==null&&scope.to==null)r.reviewCount++;continue;}
    if(group(p)==='fixed')activeFixed.add(e.projectId);
    if(v.blocked.has(e.id)){r.overlapCount++;r.reviewCount++;continue}
    if(!usable(e)){r.reviewCount++;continue}
@@ -239,11 +255,11 @@ function calculate(v,scope){
    else if(e.billable&&group(p)!=='nonbillable')r.billableMs=plus(r.billableMs,ms);
    else r.nonbillableMs=plus(r.nonbillableMs,ms);
    if(e.costRateCents==null){costKnown=false;r.unknownCostCount++}
-   else r.laborCostCents=plus(r.laborCostCents,workAmount(end,e.costRateCents)-workAmount(start,e.costRateCents));
+   else for(const [start,end] of parts)r.laborCostCents=plus(r.laborCostCents,workAmount(end,e.costRateCents)-workAmount(start,e.costRateCents));
    if(rank(e,p)){
      if(e.rateCents==null){rateKnown=false;r.unknownRateCount++;continue}
      const earned=workAmount(e.roundedMs??duration(e),e.rateCents);
-     const prorate=amount=>num(half(BigInt(amount)*BigInt(end),BigInt(duration(e)))-half(BigInt(amount)*BigInt(start),BigInt(duration(e))));
+     const prorate=amount=>num(parts.reduce((n,[start,end])=>n+half(BigInt(amount)*BigInt(end),BigInt(duration(e)))-half(BigInt(amount)*BigInt(start),BigInt(duration(e))),0n));
      r.producedCents=plus(r.producedCents,prorate(earned));
      r.unbilledCents=plus(r.unbilledCents,prorate(earned-(billedAsOf.get('time:'+e.id)??0)));
    }
@@ -255,15 +271,15 @@ function calculate(v,scope){
    const gross=inv.lines.reduce((n,l)=>plus(n,l.cents),0),net=gross-(inv.discountCents??0);
    const received=(inv.receipts??[]).filter(x=>x.date<=asOf).reduce((n,x)=>plus(n,x.cents),0);
    const live=!inv.voided||inv.voidDate>asOf;
-   if(inDate(inv.date,lo,hi))r.billedCents=plus(r.billedCents,net);
-   if(!live&&inDate(inv.voidDate,lo,hi))r.billedCents=plus(r.billedCents,-net);
-   if(live&&inDate(inv.date,lo,hi)){
+   if(inDate(inv.date,from,to))r.billedCents=plus(r.billedCents,net);
+   if(!live&&inDate(inv.voidDate,from,to))r.billedCents=plus(r.billedCents,-net);
+   if(live&&inDate(inv.date,from,to)){
      const diff=net-received;
      r.outstandingCents=plus(r.outstandingCents,Math.max(0,diff));
      r.creditCents=plus(r.creditCents,Math.max(0,-diff));
      if(inv.dueDate&&inv.dueDate<asOf&&diff>0)r.overdueCount++;
    }
-   for(const x of inv.receipts??[])if(x.date<=asOf&&inDate(x.date,lo,hi))r.receivedCents=plus(r.receivedCents,x.cents);
+   for(const x of inv.receipts??[])if(x.date<=asOf&&inDate(x.date,from,to))r.receivedCents=plus(r.receivedCents,x.cents);
    // Distribute available receipts in invoice line order, proportionally to
    // original line values. Cumulative-floor differences sum exactly; no
    // line gets more cash than its original value, even with credits.
@@ -277,7 +293,7 @@ function calculate(v,scope){
    }
  }
  for(const e of v.expenses.values()){
-   if(!selected(v.projects.get(e.projectId))||!inDate(e.date,lo,hi))continue;
+   if(!selected(v.projects.get(e.projectId))||!inDate(e.date,from,to))continue;
    if(group(v.projects.get(e.projectId))==='fixed')activeFixed.add(e.projectId);
    r.expenseCents=plus(r.expenseCents,e.cents);
    if(e.reimbursable){
@@ -296,7 +312,41 @@ function calculate(v,scope){
    r.resultCents=num(BigInt(r.attributedCents)-BigInt(r.laborCostCents)-BigInt(r.unrecoveredExpenseCents));
    if(r.attributedCents>0)r.marginBasisPoints=num(half(BigInt(r.resultCents)*10000n,BigInt(r.attributedCents)));
  }
+ if(scope.projectId&&v.projects.has(scope.projectId)){
+   const p=v.projects.get(scope.projectId);
+   if(selected(p))r.budget=budgetSummary(v,p,r.workedMs);
+ }
  return r;
+}
+function budgetSummary(v,p,periodWorkedMs){
+ // Cache one lifetime pass for all projects, rather than a second scan per card.
+ if(!v.budgetTotals){
+   v.budgetTotals=new Map();
+   const totals=id=>{
+     if(!v.budgetTotals.has(id))v.budgetTotals.set(id,{workedMs:0,labor:0,expenses:0,costUnknown:false,incomplete:false});
+     return v.budgetTotals.get(id);
+   };
+   for(const e of v.entries.values()){
+     if(!e.projectId)continue;
+     const a=totals(e.projectId);
+     if(!usable(e)||v.blocked.has(e.id)){a.incomplete=true;continue;}
+     const ms=duration(e);
+     a.workedMs=plus(a.workedMs,ms);
+     if(e.costRateCents==null)a.costUnknown=true;
+     else a.labor=plus(a.labor,workAmount(ms,e.costRateCents));
+   }
+   for(const e of v.expenses.values()){const a=totals(e.projectId);a.expenses=plus(a.expenses,e.cents);}
+ }
+ const a=v.budgetTotals.get(p.id)??{workedMs:0,labor:0,expenses:0};
+ const remainingMs=p.remainingMs??null,hourBudgetMs=p.budgetMs??p.hourBudgetMs??null;
+ const costKnown=!a.costUnknown&&!a.incomplete, accumulatedCostCents=costKnown?plus(a.labor,a.expenses):null;
+ return { accumulatedWorkedMs:a.workedMs,periodWorkedMs,hourBudgetMs,costBudgetCents:p.budgetCents??p.costBudgetCents??null,
+   accumulatedLaborCostCents:costKnown?a.labor:null,accumulatedExpenseCents:a.expenses,accumulatedCostCents,
+   remainingMs,
+   estimatedFinalCostCents:costKnown&&remainingMs!=null&&p.costRateCents!=null?plus(accumulatedCostCents,workAmount(remainingMs,p.costRateCents)):null,
+   percentUsedBasisPoints:hourBudgetMs>0?num(half(BigInt(a.workedMs)*10000n,BigInt(hourBudgetMs))):null,
+   timeIncomplete:Boolean(a.incomplete)
+ };
 }
 // Any posting link, even a voided one, represents a historical source.
 // A caller may support an explicit audited correction at a later stage.

@@ -89,3 +89,12 @@ test('100,000 synthetic nonoverlapping records: exact union and no false collisi
  assert.deepEqual(overlapPairs(rows),[]);
  t.diagnostic('100k union + overlap: '+Math.round(performance.now()-since)+' ms; Node '+process.version+', '+process.platform+'/'+process.arch);
 });
+
+test('Electron power epoch freezes running time even when both clocks move equally',()=>{
+ const started=startTimer({id:'native',activity:'Observed'}, {...clockSample('same',1700000000000,0),powerEpoch:5});
+ const first=checkpointTimer(started,{...clockSample('same',1700000005000,5000),powerEpoch:5});
+ const interrupted=checkpointTimer(first,{...clockSample('same',1700000013000,13000),powerEpoch:7});
+ assert.equal(interrupted.status,'review');assert.equal(interrupted.reason,'native-power-transition');
+ assert.equal(interrupted.intervals.reduce((n,i)=>n+i.endMs-i.startMs,0),5000);
+ assert.deepEqual(checkpointTimer(interrupted,{...clockSample('same',1700000014000,14000),powerEpoch:8}),interrupted);
+});

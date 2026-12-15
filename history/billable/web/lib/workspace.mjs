@@ -1,7 +1,8 @@
+import {isTimeZone,localDay,workspaceTimeZone} from './periods.mjs';
 const arrays=['clients','projects','entries','expenses','invoices','activities','favorites','rates','scenarios','audit'];
 const currencies=['USD','CAD','GBP','EUR','AUD','NZD','BRL'];
 export const newId=()=>crypto.randomUUID();
-export function emptyWorkspace(){return {schema:1,settings:{currency:'USD',defaultRateCents:null,defaultCostRateCents:null},timer:null,...Object.fromEntries(arrays.map(k=>[k,[]]))};}
+export function emptyWorkspace(){return {schema:1,settings:{currency:'USD',timeZone:'UTC',defaultRateCents:null,defaultCostRateCents:null},timer:null,...Object.fromEntries(arrays.map(k=>[k,[]]))};}
 const obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
 const qty=x=>Number.isSafeInteger(x)&&x>=0;
 const money=x=>x==null||qty(x);
@@ -9,7 +10,8 @@ const text=(v,n=4000)=>typeof v==='string'&&v.length<=n;
 function need(ok,why){if(!ok)throw new Error(why);}
 export function validateWorkspace(data){
  need(obj(data)&&data.schema===1&&obj(data.settings)&&currencies.includes(data.settings.currency),'Unsupported Billable workspace.');
- need(money(data.settings.defaultRateCents)&&money(data.settings.defaultCostRateCents),'Invalid workspace rates.');
+ if(data.settings.timeZone!=null)need(isTimeZone(data.settings.timeZone),'Invalid workspace time zone.');
+ need(money(data.settings.defaultRateCents)&&money(data.settings.defaultCostRateCents)&&money(data.settings.targetRateCents),'Invalid workspace rates.');
  if(data.settings.companyLogo!=null)need(text(data.settings.companyLogo,700000)&&/^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(data.settings.companyLogo),'Invalid company logo.');
  if(data.settings.rounding!=null)need(obj(data.settings.rounding)&&['none','nearest','up','down'].includes(data.settings.rounding.mode)&&qty(data.settings.rounding.incrementMs)&&data.settings.rounding.incrementMs>0,'Invalid rounding setting.');
  for(const key of arrays)need(Array.isArray(data[key])&&data[key].length<=(key==='entries'?250000:100000),'Invalid '+key+' list.');
@@ -30,14 +32,14 @@ export function validateWorkspace(data){
  for(const x of data.invoices)need(ids.projects.has(x.projectId)&&validDay(x.date)&&validDay(x.dueDate)&&Array.isArray(x.lines)&&x.lines.length&&money(x.discountCents)&&Array.isArray(x.receipts),'Invalid billing record.');
  if(data.timer!=null){const t=data.timer;
   need(obj(t)&&['running','paused','review'].includes(t.status)&&obj(t.meta)&&(!t.meta.projectId||ids.projects.has(t.meta.projectId))&&qty(t.createdAtMs)&&Array.isArray(t.intervals)&&t.intervals.length<=10000,'Invalid timer.');
-  if(t.status==='running')need(obj(t.active)&&qty(t.active.startMs)&&qty(t.active.durationMs)&&obj(t.active.last)&&qty(t.active.last.wallMs)&&qty(t.active.last.monoMs)&&text(t.active.last.sessionId,200),'Invalid running timer checkpoint.');
+  if(t.status==='running')need(obj(t.active)&&qty(t.active.startMs)&&qty(t.active.durationMs)&&obj(t.active.last)&&qty(t.active.last.wallMs)&&qty(t.active.last.monoMs)&&text(t.active.last.sessionId,200)&&(t.active.last.powerEpoch==null||qty(t.active.last.powerEpoch)),'Invalid running timer checkpoint.');
   if(t.status!=='running')need(t.active==null,'Invalid stopped timer checkpoint.');
   let prior=-1;for(const i of t.intervals){need(obj(i)&&qty(i.startMs)&&qty(i.endMs)&&i.startMs>=prior&&i.endMs>i.startMs,'Invalid timer interval.');prior=i.endMs;}
  }
  return data;
 }
 function validDay(x){return typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x+'T00:00:00Z'))&&new Date(x+'T00:00:00Z').toISOString().slice(0,10)===x;}
-export function snapshotRates(data,projectId,activity='',day=new Date().toISOString().slice(0,10)){
+export function snapshotRates(data,projectId,activity='',day=localDay(Date.now(),workspaceTimeZone(data))){
  const p=data.projects.find(x=>x.id===projectId),c=data.clients.find(x=>x.id===p?.clientId),a=data.activities.find(x=>x.projectId===projectId&&x.name===activity);
  const find=(k)=>[a,p,c].find(x=>x?.[k]!=null)?.[k]??data.settings[k==='rateCents'?'defaultRateCents':'defaultCostRateCents']??null;
  const valid=data.rates.filter(x=>x.effectiveFrom<=day).sort((a,b)=>b.effectiveFrom.localeCompare(a.effectiveFrom));

@@ -4,3 +4,4 @@
 /desktop/node_modules/
 /desktop/.cache/
 *.pbak
+!/tests/fixtures/from-billable-010.pbak

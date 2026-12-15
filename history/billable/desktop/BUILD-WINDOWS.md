@@ -22,7 +22,7 @@ The pinned dependencies, Electron runtime and NSIS compiler are public tools.
 If using an official cached runtime, set PRISMA_ELECTRON_ZIP to the exact
 electron-v45.7.0-win32-x64.zip and place the official SHASUMS256.txt alongside it.
 The helper validates its digest against that file and its pinned known hash.
-The output for version 0.1.0 is out/Prisma-Billable-0.1.0-Setup-x64.exe.
+The output for version 0.2.0 is out/Prisma-Billable-0.2.0-Setup-x64.exe.
 Inspect before sharing: run node test/verify-bundle.cjs, verify the Setup
 archive with 7-Zip, extract it to a fresh scratch directory, and run
 python test/verify-windows-package.py SETUP_EXE out/win-unpacked EXTRACTED_DIR.

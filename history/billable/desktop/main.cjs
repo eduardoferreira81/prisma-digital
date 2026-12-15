@@ -3,7 +3,7 @@
 const path = require('node:path');
 const { mkdirSync } = require('node:fs');
 const { writeFile } = require('node:fs/promises');
-const { app, BrowserWindow, dialog, ipcMain, Menu, protocol, session } = require('electron');
+const { app, BrowserWindow, dialog, ipcMain, Menu, protocol, session, powerMonitor } = require('electron');
 const { HOME, isAppUrl, isAppDocument, isDownloadUrl, makeBundleHandler } = require('./protocol.cjs');
 
 const NAME = 'Prisma Billable';
@@ -83,6 +83,16 @@ function createWindow() {
   });
 }
 
+let powerEpoch=0;
+function markPowerTransition(){
+  powerEpoch++;
+  if(win&&!win.isDestroyed())win.webContents.send('prisma-billable:power-transition',powerEpoch);
+}
+ipcMain.handle('prisma-billable:read-power-epoch',event=>{
+  const contents=win?.webContents, frame=event.senderFrame;
+  if(!contents||event.sender!==contents||!frame||frame!==contents.mainFrame||!isAppDocument(frame.url))throw new Error('Power status is not available to this page.');
+  return powerEpoch;
+});
 ipcMain.handle('prisma-billable:save-report-pdf', async (event, landscape) => {
   const current = win;
   const contents = current?.webContents;
@@ -119,6 +129,8 @@ if (!app.requestSingleInstanceLock()) {
       { label: 'Edit', submenu: [{ role: 'undo' }, { role: 'redo' }, { type: 'separator' }, { role: 'cut' }, { role: 'copy' }, { role: 'paste' }, { role: 'selectAll' }] },
       { label: 'View', submenu: [{ role: 'resetZoom' }, { role: 'zoomIn' }, { role: 'zoomOut' }, { role: 'togglefullscreen' }] }
     ]));
+    powerMonitor.on('suspend',markPowerTransition);
+    powerMonitor.on('resume',markPowerTransition);
     installSession(session.fromPartition(PARTITION));
     createWindow();
   }).catch(() => {

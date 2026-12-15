@@ -1,11 +1,28 @@
+import {renderCalendar,rescheduleCalendarEntry} from './lib/calendar.mjs';
+import {localDay,workspaceTimeZone,periodPreset} from './lib/periods.mjs';
+import {trendRanges,previousPeriod,splitKnown} from './lib/analytics.mjs';
+import {richDemo} from './lib/demo.mjs';
 import {emptyWorkspace,validateWorkspace,newId,demoWorkspace,snapshotRates} from './lib/workspace.mjs';
 import {load,save,createArchive,parseArchive,readAttachment,ATTACHMENT_ACCEPT} from './lib/storage.mjs';
 import {startTimer,pauseTimer,resumeTimer,stopTimer,inspectTimer,checkpointTimer,resolveTimerReview,clockSample,createManualEntry,resolveLocalDateTime,overlapPairs,findGaps,splitEntry,billableDurationMs} from './lib/time.mjs';
 import {financials,financeView,validateFinance,workAmount,rateQuote,fixedQuote} from './lib/finance.mjs';
 import {previewImport,applyImport,exportImportCsv,parseCsv,toCsv,IMPORT_FIELDS} from './lib/imports.mjs';
+import {entryPeriodSlice} from './lib/finance.mjs';
+import {localDay as workspaceDay} from './lib/periods.mjs';
 const $=s=>document.querySelector(s), m=$('#content'), toolbar=$('#timer'),nav=$('#nav'),note=$('#notice');
 const sections=['Overview','Time','Calendar','Clients','Projects','Billing','Expenses','Profitability','Reports','Settings & Backup'];
-const session=newId(), zone=Intl.DateTimeFormat().resolvedOptions().timeZone, now=()=>clockSample(session);
+const session=newId(), zone=()=>state()?workspaceTimeZone(state()):'UTC';
+let epoch=0;
+const now=()=>({...clockSample(session),...(globalThis.prismaDesktop?.readPowerEpoch?{powerEpoch:epoch}:{})});
+async function timerNow(){
+ const captured=clockSample(session),bridge=globalThis.prismaDesktop;
+ if(!bridge?.readPowerEpoch)return captured;
+ try{
+  const latest=await bridge.readPowerEpoch();
+  if(!Number.isSafeInteger(latest)||latest<0)throw Error('Invalid power observation.');
+  epoch=Math.max(epoch,latest);return {...captured,powerEpoch:epoch};
+ }catch{throw Error('Power status could not be verified. Time was not changed; close and reopen the app to review this timer.');}
+}
 let saved=null, demo=null, revision=0, busy=false, view='Overview', timerProject='', recent=null, timeFilter='', report='Detailed Timesheet', sortProfit='result',lastUndo=null,reportStatus='',reportInvoiceId=null;
 const scope={from:'',to:'',clientId:'',projectId:''};
 const state=()=>demo??saved;
@@ -16,23 +33,27 @@ function I(name,type='text',value='',a={}){const c=E('input',{name,type,...a});i
 function S(name,options,value=''){const s=E('select',{name},options.map(([id,t])=>E('option',{value:id},t)));s.value=value??'';return s;}
 const P=(title,...xs)=>E('section',{class:'panel'},E('h2',{},title),xs);
 const empty=s=>E('p',{class:'empty'},s);
-const T=(headers,rows,label='')=>E('div',{class:'overflow',tabindex:0,'aria-label':label||'Results'},E('table',{'aria-label':label},E('thead',{},E('tr',{},headers.map(x=>E('th',{scope:'col'},x)))),E('tbody',{},rows.map(row=>E('tr',{},row.map(x=>E('td',{},x)))))));
+const numeric=x=>typeof x==='string'&&/^(?:[-−]?[$€£\d]|Not known$|Not available$)/.test(x)&&!/^\d{4}-\d{2}-\d{2}$/.test(x);
+const T=(headers,rows,label='',options={})=>{
+ const cls=(i,x)=>options.classes?.[i]??(numeric(x)?'num':'');
+ return E('div',{class:'overflow '+(options.kind??''),tabindex:0,role:'region','aria-label':label||'Results'},E('table',{'aria-label':label},E('thead',{},E('tr',{},headers.map((x,i)=>E('th',{scope:'col',class:options.classes?.[i]??''},x)))),E('tbody',{},rows.map(row=>E('tr',{},row.map((x,i)=>E('td',{class:cls(i,x)},x)))))));
+};
 const cur=()=>state().settings.currency;
 function money(x){if(x==null)return 'Not known';const n=BigInt(x),f=(n<0n?-n:n)%100n,w=n/100n;return new Intl.NumberFormat('en-US',{style:'currency',currency:cur(),minimumFractionDigits:2,maximumFractionDigits:2}).formatToParts(w===0n&&n<0n?-0:w).map(p=>p.type==='fraction'?String(f).padStart(2,'0'):p.value).join('');}
 const percent=x=>x==null?'Not available':(x/100).toFixed(1)+'%';
 const duration=x=>x==null?'—':(x/3600000).toFixed(2)+' h';
-const day=(ms=Date.now())=>new Date(ms).toISOString().slice(0,10);
-const clock=x=>new Date(x).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'});
+const day=(ms=Date.now())=>localDay(ms,zone());
+const clock=x=>new Date(x).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short',timeZone:zone()});
 const name=(collection,id)=>state()[collection].find(x=>x.id===id)?.name??'Unclassified';
 const project=id=>state().projects.find(p=>p.id===id);
 const client=id=>state().clients.find(c=>c.id===id);
 const fieldAmount=x=>x==null?'':(x/100).toFixed(2);
 const projectOptions=(includeNone=true,selected='')=>[...(includeNone?[['','Unclassified']]:[['','Select a project']]),...state().projects.filter(p=>!p.archived||p.id===selected).map(p=>[p.id,p.name+' · '+name('clients',p.clientId)])];
-const dateOf=x=>x.date??x.localDate??(x.startMs!=null?day(x.startMs):'');
+const dateOf=x=>x.startMs!=null?day(x.startMs):x.localDate??x.date??'';
 const shortDate=ms=>ms==null?'Unpositioned':clock(ms);
 function cents(input){const s=String(input??'').trim();if(!s)return null;const v=s.replace(',','.');if(!/^\d{1,12}(?:\.\d{1,2})?$/.test(v))throw Error('Enter a nonnegative monetary amount with up to two decimals.');const [i,d='']=v.split('.');const n=Number(i)*100+Number(d.padEnd(2,'0'));if(!Number.isSafeInteger(n))throw Error('Amount is too large.');return n;}
 function hours(x){const n=Number(x),v=Math.round(n*3600000);if(!Number.isFinite(n)||n<0||!Number.isSafeInteger(v))throw Error('Enter valid nonnegative hours.');return v;}
-function timestamp(date){return Intl.DateTimeFormat('sv-SE',{timeZone:zone,dateStyle:'short',timeStyle:'short'}).format(new Date(date)).replace(' ','T');}
+function timestamp(date){return Intl.DateTimeFormat('sv-SE',{timeZone:zone(),dateStyle:'short',timeStyle:'medium'}).format(new Date(date)).replace(' ','T');}
 function notify(s,err=false){note.textContent=s;note.hidden=!s;if(err)note.dataset.error='';else delete note.dataset.error;}
 function go(next){if(view!==next&&next==='Reports')reportInvoiceId=null;view=next;notify('');render();m.focus();window.scrollTo(0,0);}
 function heading(title,detail,...tools){m.append(E('header',{class:'head'},E('div',{},E('p',{class:'eyebrow'},'PRISMA BILLABLE  /  OPERATIONS'),E('h1',{},title),E('p',{class:'muted'},detail)),E('div',{class:'row'},tools)));}
@@ -59,13 +80,20 @@ function download(content,filename,type='text/csv;charset=utf-8'){
  const url=URL.createObjectURL(content instanceof Blob?content:new Blob([content],{type}));
  const a=E('a',{href:url,download:filename});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
 }
-function filterBar(){
+function filterBar(quick=false){
  const c=S('client',[['','All clients'],...state().clients.map(x=>[x.id,x.name])],scope.clientId);
  const p=S('project',[['','All projects'],...state().projects.filter(x=>!scope.clientId||x.clientId===scope.clientId).map(x=>[x.id,x.name])],scope.projectId);
  const from=I('from','date',scope.from),to=I('to','date',scope.to);
- m.append(E('form',{class:'panel filter no-print',onsubmit:e=>{e.preventDefault();Object.assign(scope,{from:from.value,to:to.value,clientId:c.value,projectId:p.value});if(scope.from&&scope.to&&scope.from>scope.to){notify('The start date must be on or before the end date.',true);return;}notify('');render();}},
-   E('div',{class:'grid'},F('Client',c),F('Project',p),F('From (UTC dates)',from),F('Through (UTC dates)',to)),
-   E('div',{class:'row'},E('button',{type:'submit'},'Apply filters'),B('Clear',()=>{Object.assign(scope,{from:'',to:'',clientId:'',projectId:''});render();}))));
+ const presets=[['today','Today'],['yesterday','Yesterday'],['this-week','This week'],['last-week','Last week'],['this-month','This month'],['last-month','Last month']];
+ const row=E('div',{class:'row presets'},presets.map(([key,label])=>{
+  const selected=periodPreset(key,day()),b=B(label,()=>{Object.assign(scope,selected);notify('');render();});
+  b.setAttribute('aria-pressed',String(selected.from===scope.from&&selected.to===scope.to));
+  return b;
+ }),B('Custom range',()=>{from.focus();}));
+ m.append(E('form',{class:'panel filter no-print',onsubmit:e=>{e.preventDefault();if(from.value&&to.value&&from.value>to.value){notify('The start date must be on or before the end date.',true);return;}Object.assign(scope,{from:from.value,to:to.value,clientId:c.value,projectId:p.value});notify('');render();}},
+   E('div',{class:'grid'},F('Client',c),F('Project',p),F('From',from),F('Through',to)),
+   quick?row:null,
+   E('div',{class:'row'},E('button',{type:'submit'},'Apply filters'),B('Clear',()=>{Object.assign(scope,{from:'',to:'',clientId:'',projectId:''});render();}),E('small',{},'Work calendar: '+zone()))));
  c.addEventListener('change',()=>{p.replaceChildren(E('option',{value:''},'All projects'),...state().projects.filter(x=>!c.value||x.clientId===c.value).map(x=>E('option',{value:x.id},x.name)));});
 }
 function inScope(x){const d=dateOf(x);return (!scope.projectId||x.projectId===scope.projectId)&&(!scope.clientId||project(x.projectId)?.clientId===scope.clientId)&&(!scope.from||d>=scope.from)&&(!scope.to||d<=scope.to);}
@@ -73,7 +101,7 @@ function billableMeta(projectId,activity,label,dt=day()){
  const id=projectId||null,p=project(id);
  return {id:newId(),projectId:id,activity:activity.trim(),billable:id?label&&p?.pricing!=='nonbillable':null,...snapshotRates(state(),id,activity.trim(),dt)};
 }
-function start(meta){return change(d=>{if(d.timer)throw Error('Stop or review the current timer first.');d.timer=startTimer(billableMeta(meta.projectId,meta.activity??'',meta.billable??true),now());});}
+function start(meta){return change(async d=>{if(d.timer)throw Error('Stop or review the current timer first.');d.timer=startTimer(billableMeta(meta.projectId,meta.activity??'',meta.billable??true),await timerNow());});}
 function displayTimer(){
  toolbar.replaceChildren();const t=state().timer;
  if(!t){
@@ -87,15 +115,15 @@ function displayTimer(){
   toolbar.append(E('strong',{id:'elapsed'},clockString(info.elapsedMs)),E('span',{class:'timer-text'},t.meta.activity||name('projects',t.meta.projectId)));
   if(t.status==='review'||info.reviewRequired){
    toolbar.append(B('Review interrupted timer',async()=>{
-    if(state().timer.status!=='review')await change(d=>{d.timer=checkpointTimer(d.timer,now());});
+    if(state().timer.status!=='review')await change(async d=>{d.timer=checkpointTimer(d.timer,await timerNow());});
     const choice=S('action',[['keep','Keep only confirmed time'],['manual','Enter a reviewed duration'],['discard','Discard timer']],'keep');
     const h=I('hours','number','',{min:0,step:0.001});
     dialog('Review interrupted timer',[E('p',{class:'muted'},'The clock changed or the session was interrupted. Uncertain time was not added.'),F('Resolution',choice),F('Reviewed hours (manual only)',h)],async f=>{
-     await change(d=>{d.timer=resolveTimerReview(d.timer,{action:f.get('action'),durationMs:f.get('action')==='manual'?hours(f.get('hours')):undefined},now());});notify('Review saved. Resume or stop the timer.');});
+     await change(async d=>{d.timer=resolveTimerReview(d.timer,{action:f.get('action'),durationMs:f.get('action')==='manual'?hours(f.get('hours')):undefined},await timerNow());});notify('Review saved. Resume or stop the timer.');});
    },'primary'));
   }else{
-   toolbar.append(B('Timer details',()=>editTimerDetails(t)),B(t.status==='running'?'Pause':'Resume',()=>change(d=>{d.timer=t.status==='running'?pauseTimer(d.timer,now()):resumeTimer(d.timer,now());})),
-    B('Stop & save',async()=>{let result;await change(d=>{result=stopTimer(d.timer,now());d.timer=result.timer;if(result.entry){result.entry.date=day(result.entry.startMs);result.entry.roundedMs=billableDurationMs(result.entry.durationMs,d.settings.rounding);d.entries.push(result.entry);audit(d,'timer saved',result.entry.id);recent=result.entry;}});if(result.entry)notify(result.entry.projectId?'Time saved.':'Time saved to the unclassified inbox.');},'primary'));
+   toolbar.append(B('Timer details',()=>editTimerDetails(t)),B(t.status==='running'?'Pause':'Resume',()=>change(async d=>{const sample=await timerNow();d.timer=t.status==='running'?pauseTimer(d.timer,sample):resumeTimer(d.timer,sample);})),
+    B('Stop & save',async()=>{let result;await change(async d=>{result=stopTimer(d.timer,await timerNow());d.timer=result.timer;if(result.entry){result.entry.date=day(result.entry.startMs);result.entry.roundedMs=billableDurationMs(result.entry.durationMs,d.settings.rounding);d.entries.push(result.entry);audit(d,'timer saved',result.entry.id);recent=result.entry;}});if(result.entry)notify(result.entry.projectId?'Time saved.':'Time saved to the unclassified inbox.');},'primary'));
   }
  }
 }
@@ -121,26 +149,102 @@ function render(){
  try{({Overview:overview,Time:timeView,Calendar:calendar,Clients:clients,Projects:projects,Billing:billing,Expenses:expenses,Profitability:profitability,Reports:reportView,'Settings & Backup':settings})[view]();}
  catch(err){m.append(E('h1',{},view),E('p',{class:'warning',role:'alert'},err.message));}
 }
-function metric(label,value,hint,action){const children=[E('span',{},label),E('strong',{},value),E('small',{},hint)];return action?E('button',{type:'button',class:'metric actionable',onclick:action},children):E('div',{class:'metric'},children);}
-function overview(){
- heading('Overview','Track your time. Recover lost revenue. Know your real profit.',!demo&&B('Explore sample data',()=>{if(saved.timer)throw Error('Finish or review your active timer before opening the demo.');demo=demoWorkspace();recent=null;render();}),B('Add time',()=>editTime(), 'primary'));
- filterBar();const summary=financeView(state());const f=summary(scope);
- m.append(E('div',{class:'cards'},
- metric('Hours worked',duration(f.workedMs),'Excludes unresolved overlaps'),metric('Billable time',duration(f.billableMs),percent(f.utilizationBasisPoints)+' utilization'),
- metric('Non-billable time',duration(f.nonbillableMs),'Eligible classified work'),metric('Unclassified time',duration(f.unclassifiedMs),'Review the inbox',()=>{timeFilter='inbox';go('Time');}),
- metric('Unbilled work',money(f.unbilledCents),'Open the source list',()=>{report='Unbilled Work Report';go('Reports');}),
- metric('Net billed',money(f.billedCents),'Less voids and discounts',()=>go('Billing')),metric('Net received',money(f.receivedCents),'Less reversals',()=>go('Billing')),
- metric('Receivables',money(f.outstandingCents),f.overdueCount+' overdue',()=>go('Billing')),metric('Revenue per worked hour',money(f.effectiveRateCents),'Includes non-billable hours'),metric('Economic result',money(f.resultCents),'Not an accounting profit',()=>go('Profitability'))));
- if(f.reviewCount||f.unknownRateCount||f.unknownCostCount||f.fixedPeriodNotAttributed)m.append(P('Review before relying on these figures',E('p',{class:'warning'},f.reviewCount+' time entries to review · '+f.unknownRateCount+' missing rates · '+f.unknownCostCount+' missing costs · '+f.fixedPeriodNotAttributed+' undated fixed contracts excluded from period revenue.')));
- const risk=state().projects.filter(x=>!x.archived&&x.budgetMs>0&&(!scope.clientId||x.clientId===scope.clientId)&&(!scope.projectId||x.id===scope.projectId)).map(x=>[x,summary({...scope,projectId:x.id}).workedMs]).filter(([x,h])=>h>=x.budgetMs*(state().settings.budgetAlert??.8));
- if(risk.length)m.append(P('Budget watch',E('p',{class:'muted'},'Hours in the selected scope versus each project’s total budget.'),risk.slice(0,8).map(([p,h])=>E('p',{},B(p.name,()=>{scope.projectId=p.id;go('Profitability');}),' '+Math.round(100*h/p.budgetMs)+'% of hours used.'))));
- if(!state().clients.length)m.append(P('Set up your first engagement',E('p',{class:'muted'},'Create a client and project to classify time and compare its costs with revenue. The timer also works before setup.'),B('Add a client',()=>editClient(),'primary')));
- const months=Array.from({length:6},(_,i)=>{const d=new Date();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()-5+i);const from=day(+d);d.setUTCMonth(d.getUTCMonth()+1);const to=day(+d-864e5);return [from.slice(0,7),summary({...scope,from,to})];});
- if(state().entries.length||state().invoices.length){
-  const scale=Math.max(1,...months.flatMap(([_,x])=>[x.billableMs,x.nonbillableMs]));
-  m.append(P('Six-month activity and billing',E('p',{class:'muted'},'Posting months in UTC for the selected client and project; this trend is independent of the dashboard date range.'),
-   T(['Month','Billable','Non-billable','Net billed','Net received'],months.map(([d,x])=>[d,E('div',{class:'chart'},duration(x.billableMs),E('meter',{value:x.billableMs,max:scale,'aria-hidden':true})),E('div',{class:'chart'},duration(x.nonbillableMs),E('meter',{value:x.nonbillableMs,max:scale,'aria-hidden':true})),money(x.billedCents),money(x.receivedCents)]),'Monthly activity')));
+function metric(label,value,hint,action){
+ const children=[E('span',{},label),E('div',{class:'metric-value-scroll'},E('strong',{},value)),E('small',{},hint)];
+ return action?E('button',{type:'button',class:'metric actionable',onclick:action},children):E('div',{class:'metric'},children);
+}
+function openReport(key,status=''){report=key;reportStatus=status;go('Reports');}
+const hasUnknownRevenue=f=>!!(f.unknownContractCount||f.unknownRateCount||f.fixedPeriodNotAttributed);
+const target=()=>state().settings.targetRateCents??null;
+const attributed=f=>hasUnknownRevenue(f)?null:f.attributedCents;
+function svg(tag,attrs={},value=''){
+ const n=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(value)n.textContent=value;return n;
+}
+function chartPanel(title,detail,labels,series,format,{bars=false,onOpen=null}={}){
+ const values=series.flatMap(s=>s.values).filter(v=>v!=null);
+ const display=series.map(s=>s.label);
+ const plot=svg('svg',{class:'plot',viewBox:'0 0 520 184','aria-hidden':'true'});
+ const width=355, left=145, top=10, bottom=148, right=left+width;
+ const low=Math.min(0,...values),high=Math.max(0,...values);
+ const scale=high===low?1:high-low,x=i=>left+(labels.length<2?width/2:width*i/(labels.length-1)),y=v=>bottom-(v-low)*(bottom-top)/scale;
+ const append=(tag,attrs,str)=>plot.append(svg(tag,attrs,str));
+ const bounds=[...new Set([low,0,high])].sort((a,b)=>b-a);
+ if(bars&&labels.length<=7&&values.length){
+  const length=width,zero=left+length*(0-low)/scale,rowHeight=(bottom-top)/labels.length;
+  append('line',{x1:zero,x2:zero,y1:top,y2:bottom,class:'plot-zero'});
+  labels.forEach((label,i)=>{
+   append('text',{x:left-9,y:top+(i+.56)*rowHeight,'text-anchor':'end',class:'plot-txt'},label.length>20?label.slice(0,19)+'…':label);
+   series.forEach((s,j)=>{const v=s.values[i];if(v==null)return;const end=left+length*(v-low)/scale;
+    const point=svg('rect',{x:Math.min(zero,end),y:top+i*rowHeight+2+j*(rowHeight-5)/series.length,width:Math.max(1,Math.abs(end-zero)),height:Math.max(1,(rowHeight-5)/series.length-2),rx:2,class:'dot-'+j});
+    point.append(svg('title',{},label+' · '+s.label+': '+format(v)));plot.append(point);
+   });
+  });
+  const axisLabels=low===high?[0]:bounds.filter(v=>v!==0||v===low||v===high||(zero-left>=94&&right-zero>=94));
+  axisLabels.forEach(v=>append('text',{x:left+length*(v-low)/scale,y:170,'text-anchor':v===low?'start':v===high?'end':'middle',class:'plot-txt'},format(v)));
+ }else if(values.length){
+  bounds.forEach(v=>{append('line',{x1:left,x2:right,y1:y(v),y2:y(v),class:v===0?'plot-zero':'plot-grid'});append('text',{x:left-8,y:y(v)+4,'text-anchor':'end',class:'plot-txt'},format(v));});
+  series.forEach((s,j)=>splitKnown(s.values).forEach(run=>{
+   if(run.length>1)append('polyline',{points:run.map(([i,v])=>x(i)+','+y(v)).join(' '),class:'plot-line plot-'+j,'stroke-dasharray':['','8 3','4 4','2 4'][j]||''});
+   run.forEach(([i,v])=>{const p=svg('circle',{cx:x(i),cy:y(v),r:3.5,class:'plot-dot dot-'+j});p.append(svg('title',{},labels[i]+' · '+s.label+': '+format(v)));plot.append(p);});
+  }));
+  labels.forEach((l,i)=>{if(i===0||i===labels.length-1||labels.length<=4)
+   append('text',{x:x(i),y:170,'text-anchor':i===0?'start':i===labels.length-1?'end':'middle',class:'plot-txt'},l);});
  }
+ const legend=E('ul',{class:'legend','aria-label':'Series'},display.map((s,i)=>{
+  const k=svg('svg',{width:13,height:10,viewBox:'0 0 13 10','aria-hidden':'true'});
+  k.append(svg('line',{x1:0,x2:13,y1:5,y2:5,class:'plot-line plot-'+i,'stroke-dasharray':['','8 3','4 4','2 4'][i]||''}));return E('li',{},k,s);
+ }));
+ const data=E('details',{class:'chart-table'},E('summary',{},'View exact values'),T(['Period or scope',...display],labels.map((l,i)=>[l,...series.map(s=>s.values[i]==null?'Not known':format(s.values[i]))]),title+' data'));
+ return P(title,E('p',{class:'muted'},detail),legend,values.length?plot:empty('Not enough recorded data for this chart.'),data,
+  onOpen?E('p',{class:'section-gap'},B('Open source report',onOpen,'table-link')):null);
+}
+function scopedProjects(){return state().projects.filter(p=>(!scope.clientId||p.clientId===scope.clientId)&&(!scope.projectId||p.id===scope.projectId));}
+function scopedClients(){return state().clients.filter(c=>(!scope.clientId||c.id===scope.clientId)&&(!scope.projectId||project(scope.projectId)?.clientId===c.id));}
+function recordDetails(type,id){if(type==='client'){scope.clientId=id;scope.projectId='';}else{scope.projectId=id;scope.clientId=project(id)?.clientId??'';}go('Profitability');}
+function budgetWatch(get){
+ const records=scopedProjects().filter(p=>!p.archived).map(p=>[p,get({...scope,projectId:p.id}).budget]).filter(([,b])=>b?.hourBudgetMs>0).sort((a,b)=>b[1].percentUsedBasisPoints-a[1].percentUsedBasisPoints);
+ return P('Budget watch',E('p',{class:'muted'},'Lifetime consumption does not change with the selected dates. Date filters affect only the period-hours figure.'),
+  records.length?records.slice(0,7).map(([p,b])=>{
+   const warn=b.percentUsedBasisPoints>=Math.round((state().settings.budgetAlert??.8)*10000);
+   return E('div',{class:'budget-row'},B(p.name,()=>recordDetails('project',p.id),'table-link'),
+    E('strong',{class:warn?'warning':''},percent(b.percentUsedBasisPoints)+(warn?(b.percentUsedBasisPoints>=10000?' · Over budget':' · Near limit'):' · On track')),
+    E('meter',{min:0,max:Math.max(10000,b.percentUsedBasisPoints),value:b.percentUsedBasisPoints,'aria-label':p.name+' budget consumption'}),
+    E('small',{},duration(b.accumulatedWorkedMs)+' accumulated / '+duration(b.hourBudgetMs)+' budget · '+duration(b.periodWorkedMs)+' this period · '+duration(b.remainingMs)+' estimated remaining'),
+    E('small',{},'Estimated final cost: '+money(b.estimatedFinalCostCents)+(b.timeIncomplete?' · entries require review':'')));
+  }):empty('Add a project hours budget to track consumption.'),B('Budget vs Actual',()=>openReport('Budget vs Actual'),'table-link'));
+}
+function overview(){
+ heading('Overview','Track your time. Recover lost revenue. Know your real profit.',!demo&&B('Explore sample data',()=>{if(saved.timer)throw Error('Finish or review your active timer before opening the demo.');demo=richDemo(zone());recent=null;render();}),B('Add time',()=>editTime(),'primary'));
+ filterBar(true);const get=financeView(state()),f=get(scope),has=state().entries.length||state().projects.length||state().invoices.length;
+ const result=has?money(f.resultCents):'Not available';
+ m.append(E('div',{class:'cards featured'},
+  metric('Unbilled work',hasUnknownRevenue(f)?'Not known':money(f.unbilledCents),'Eligible sources not yet charged',()=>openReport('Unbilled Work Report')),
+  metric('Economic result',result,'Attributed revenue less economic cost',()=>go('Profitability')),
+  metric('Effective revenue / h',money(f.effectiveRateCents),'Across billable and non-billable work',()=>go('Profitability')),
+  metric('Economic margin',percent(f.marginBasisPoints),'On positive attributable revenue',()=>go('Profitability')),
+  metric('Receivables',money(f.outstandingCents),f.overdueCount+' overdue · based on issue cohort',()=>openReport('Receivables Report','open')),
+  metric('Billable hours',duration(f.billableMs),percent(f.utilizationBasisPoints)+' utilization',()=>{timeFilter='billable';go('Time');})),
+ E('div',{class:'cards secondary'},
+  metric('Hours worked',duration(f.workedMs),'Excludes unresolved overlaps',()=>{timeFilter='';go('Time');}),
+  metric('Non-billable time',duration(f.nonbillableMs),'Classified work',()=>{timeFilter='non';go('Time');}),
+  metric('Unclassified time',duration(f.unclassifiedMs),'Open the review inbox',()=>{timeFilter='inbox';go('Time');}),
+  metric('Net billed',money(f.billedCents),'Issue and void posting dates',()=>openReport('Billing Statement')),
+  metric('Net received',money(f.receivedCents),'Cash by receipt/reversal date',()=>openReport('Monthly Financial Summary'))));
+ if(f.reviewCount||f.unknownRateCount||f.unknownCostCount||f.fixedPeriodNotAttributed||f.unknownContractCount)m.append(P('Review incomplete inputs',E('p',{class:'warning'},f.reviewCount+' time entries to review · '+f.unknownRateCount+' missing rates · '+f.unknownCostCount+' missing costs · '+f.fixedPeriodNotAttributed+' undated fixed contracts · '+f.unknownContractCount+' missing contract amounts.')));
+ if(!has){m.append(P('Set up your first engagement',E('p',{class:'muted'},'Create a client and project to classify time and compare its costs with revenue. The timer also works before setup.'),B('Add a client',()=>editClient(),'primary')));return;}
+ const ranges=trendRanges(day(),scope), fs=ranges.map(x=>get({...scope,from:x.from,to:x.to})), labs=ranges.map(x=>x.label);
+ const series=(label,fn)=>({label,values:fs.map(fn)});
+ const p=scopedProjects().slice(0,7),c=scopedClients().slice(0,7);
+ const pRows=p.map(x=>get({...scope,projectId:x.id})),cRows=c.map(x=>get({...scope,clientId:x.id}));
+ const chartH=()=>{timeFilter='';go('Time');};
+ m.append(E('div',{class:'chart-grid'},
+  chartPanel('Revenue and cash flow','Hourly production, attributed revenue, net billing and cash are separate. Fixed revenue is included only in attribution on its recorded date.',labs,[series('Hourly production',x=>x.unknownRateCount?null:x.producedCents),series('Attributed revenue',attributed),series('Net billed',x=>x.billedCents),series('Net received',x=>x.receivedCents)],money,{onOpen:()=>openReport('Monthly Financial Summary')}),
+  chartPanel('Economic result','Complete financial inputs only. A missing value breaks the line; the horizontal rule is zero.',labs,[series('Economic result',x=>x.workedMs||x.attributedCents||x.expenseCents?x.resultCents:null)],money,{onOpen:()=>go('Profitability')}),
+  chartPanel('Billable time mix','Classified, eligible time in each period; overlaps aren’t counted twice.',labs,[series('Billable',x=>x.billableMs),series('Non-billable',x=>x.nonbillableMs)],duration,{onOpen:chartH}),
+  chartPanel('Effective rate vs. target','The workspace goal is compared with revenue earned per total relevant hour.',labs,[series('Effective rate',x=>x.effectiveRateCents),series('Workspace target',()=>target())],money,{onOpen:()=>go('Profitability')}),
+  chartPanel('Client profitability','Economic result for the first seven matching clients. See the center for all clients.',c.map(x=>x.name),[{label:'Economic result',values:cRows.map(x=>x.resultCents)}],money,{bars:true,onOpen:()=>openReport('Client Profitability')}),
+  chartPanel('Project profitability','Economic result for the first seven matching projects. See the center for all projects.',p.map(x=>x.name),[{label:'Economic result',values:pRows.map(x=>x.resultCents)}],money,{bars:true,onOpen:()=>openReport('Project Profitability')})),budgetWatch(get));
 }
 function linkedEntry(id){return state().invoices.some(x=>x.lines.some(l=>l.kind==='time'&&l.sourceId===id));}
 function saveTimeRow(d,old,row){
@@ -148,7 +252,7 @@ function saveTimeRow(d,old,row){
  else d.entries.push(row);
  audit(d,old?'time edited':'time created',row.id);
 }
-function editTime(old=null,{duplicate=false,initialDay='' }={}){
+function editTime(old=null,{duplicate=false,initialDay='',initialStartMs=null,initialEndMs=null }={}){
  if(old&&!duplicate&&linkedEntry(old.id))throw Error('This record is linked to a charge and is read-only.');
  const previous=old&&!duplicate?old:null;
  const proj=S('project',projectOptions(true,old?.projectId),old?.projectId??scope.projectId??'');
@@ -157,11 +261,13 @@ function editTime(old=null,{duplicate=false,initialDay='' }={}){
  const choices=E('datalist',{id:'activity-options'},acts.map(a=>E('option',{value:a.name})));
  proj.addEventListener('change',()=>choices.replaceChildren(...state().activities.filter(a=>!a.projectId||a.projectId===proj.value).map(a=>E('option',{value:a.name}))));
  const bill=I('billable','checkbox',old?.billable??true);
- const method=S('method',[['duration','Duration and date'],['clock','Start and end in local time']],old?.startMs!=null?'clock':'duration');
+ const presetStart=old?.startMs??initialStartMs,presetEnd=old?.endMs??initialEndMs;
+ const method=S('method',[['duration','Duration and date'],['clock','Start and end in local time']],presetStart!=null?'clock':'duration');
  const date=I('date','date',initialDay||dateOf(old??{})||day(),{required:true}), h=I('hours','number',old?(old.durationMs/3600000).toFixed(6):'',{min:.000001,step:'any'});
- const start=I('start','datetime-local',old?.startMs!=null?timestamp(old.startMs):''),end=I('end','datetime-local',old?.endMs!=null?timestamp(old.endMs):'');
+ const start=I('start','datetime-local',presetStart!=null?timestamp(presetStart):'',{step:1}),end=I('end','datetime-local',presetEnd!=null?timestamp(presetEnd):'',{step:1});
+ const originalStart=start.value,originalEnd=end.value,originalHours=h.value;
  const fold=S('fold',[['reject','Ask when ambiguous'],['earlier','Use the earlier offset'],['later','Use the later offset']],'reject');
- const modeInfo=E('div',{class:'grid'},F('Start ('+zone+')',start),F('End ('+zone+')',end),F('DST ambiguity',fold));
+ const modeInfo=E('div',{class:'grid'},F('Start ('+zone()+')',start),F('End ('+zone()+')',end),F('DST ambiguity',fold));
  const durInfo=E('div',{class:'grid'},F('Work date',date),F('Hours',h,'For example 1.5 = 1 h 30 min.'));
  const refresh=()=>{modeInfo.hidden=method.value!=='clock';durInfo.hidden=!modeInfo.hidden;date.required=modeInfo.hidden;h.required=modeInfo.hidden;start.required=end.required=!modeInfo.hidden;};method.addEventListener('change',refresh);refresh();
  const notes=E('textarea',{name:'notes',maxlength:4000},old?.notes??'');
@@ -176,9 +282,9 @@ function editTime(old=null,{duplicate=false,initialDay='' }={}){
   const r=cents(f.get('rate')),c=cents(f.get('cost'));
   if(r!==null)meta.rateCents=r;if(c!==null)meta.costRateCents=c;
   let row;
-  if(previous?.intervals?.length>1&&method.value==='clock'&&start.value===timestamp(previous.startMs)&&end.value===timestamp(previous.endMs))row={...previous,...meta};
-  else if(method.value==='clock')row=createManualEntry(meta,{startMs:resolveLocalDateTime(start.value,zone,fold.value),endMs:resolveLocalDateTime(end.value,zone,fold.value)});
-  else row=createManualEntry(meta,{durationMs:hours(h.value),localDate:date.value});
+  if(previous?.startMs!=null&&method.value==='clock'&&start.value===originalStart&&end.value===originalEnd)row={...previous,...meta};
+  else if(method.value==='clock')row=createManualEntry(meta,{startMs:presetStart!=null&&start.value===originalStart?presetStart:resolveLocalDateTime(start.value,zone(),fold.value),endMs:presetEnd!=null&&end.value===originalEnd?presetEnd:resolveLocalDateTime(end.value,zone(),fold.value)});
+  else row=createManualEntry(meta,{durationMs:old?.startMs==null&&old?.durationMs!=null&&h.value===originalHours?old.durationMs:hours(h.value),localDate:date.value});
   row.date=row.startMs==null?date.value:day(row.startMs);
   row.roundedMs=previous&&previous.durationMs===row.durationMs&&previous.roundedMs!=null?previous.roundedMs:billableDurationMs(row.durationMs,state().settings.rounding);
   await change(d=>saveTimeRow(d,previous,row),{undo:{id:row.id,old:previous}});recent=row;notify('Time saved.');
@@ -192,7 +298,7 @@ function timeView(){
  const search=I('search','search','',{placeholder:'Project, activity or notes','aria-label':'Search time'});
  const kind=S('kind',[['','All entries'],['inbox','Unclassified inbox'],['review','Overlaps / review'],['billable','Billable'],['non','Non-billable']],timeFilter);
  kind.setAttribute('aria-label','Time classification');
- const list=E('section',{class:'panel'});const picked=new Set();
+ const list=E('section',{class:'panel'});const picked=new Set(),pickedCount=E('output',{role:'status'},'0 selected');const updateSelection=()=>{pickedCount.textContent=picked.size+' selected';};
  function print(){
   timeFilter=kind.value;
   const q=search.value.trim().toLowerCase();
@@ -200,9 +306,10 @@ function timeView(){
     (!kind.value||kind.value==='inbox'&&(!x.projectId||x.billable==null)||kind.value==='review'&&(x.reviewRequired||warning.has(x.id))||kind.value==='billable'&&x.billable===true||kind.value==='non'&&x.billable===false))
     .sort((a,b)=>(b.startMs??Date.parse(dateOf(b)))-(a.startMs??Date.parse(dateOf(a))));
   const pages=Math.max(1,Math.ceil(selected.length/100));pageIndex=Math.max(0,Math.min(pageIndex,pages-1));
-  const rows=selected.slice(pageIndex*100,(pageIndex+1)*100).map(x=>{
+  const segment=selected.slice(pageIndex*100,(pageIndex+1)*100);
+  const rows=segment.map(x=>{
    const pick=I('select','checkbox',picked.has(x.id),{'aria-label':'Select '+(x.activity||x.id)});
-   pick.addEventListener('change',()=>pick.checked?picked.add(x.id):picked.delete(x.id));
+   pick.disabled=linkedEntry(x.id);pick.addEventListener('change',()=>{pick.checked?picked.add(x.id):picked.delete(x.id);updateSelection();});
    return [pick,dateOf(x),E('strong',{},x.activity||'(No activity)'),name('projects',x.projectId),duration(x.durationMs),
     x.reviewRequired||warning.has(x.id)?E('span',{class:'warning'},'Review'):x.billable==null?'Unclassified':x.billable?'Billable':'Non-billable',
     E('div',{class:'row'},B(linkedEntry(x.id)?'Billed · locked':'Edit',()=>editTime(x)),B('Duplicate',()=>editTime(x,{duplicate:true})),
@@ -210,11 +317,12 @@ function timeView(){
     x.projectId?B('Favorite',async()=>{await change(d=>{if(!d.favorites.some(f=>f.projectId===x.projectId&&f.activity===x.activity))d.favorites.push({projectId:x.projectId,activity:x.activity,billable:x.billable===true});});notify('Favorite saved.');}):null)];
   });
   list.replaceChildren(E('p',{class:'muted'},selected.length+' entries · page '+(pageIndex+1)+' of '+pages),
+   E('div',{class:'row'},B('Select editable rows on this page',()=>{for(const x of segment)if(!linkedEntry(x.id))picked.add(x.id);updateSelection();print();}),B('Clear selection',()=>{picked.clear();updateSelection();print();})),
    selected.length?T(['Select','Date','Activity','Project','Elapsed','Class','Actions'],rows,'Time entries'):empty('No entries match these filters.'),
-   pages>1?E('div',{class:'row'},B('Previous',()=>{pageIndex--;print();}),B('Next',()=>{pageIndex++;print();})):null);
+   ...(pages>1?[E('div',{class:'row'},B('Previous',()=>{pageIndex--;print();}),B('Next',()=>{pageIndex++;print();}))]:[]));
  }
  search.addEventListener('input',()=>{pageIndex=0;print();});kind.addEventListener('change',()=>{pageIndex=0;print();});
- m.append(E('div',{class:'panel row'},search,kind,B('Classify selected',()=>{if(!picked.size)throw Error('Select the entries to classify.');classify([...picked]);}),
+ m.append(E('div',{class:'panel row'},search,kind,pickedCount,B('Classify selected',()=>{if(!picked.size)throw Error('Select the entries to classify.');classify([...picked]);}),
   lastUndo?B('Undo last time edit',async()=>{const undo=lastUndo;if(linkedEntry(undo.id))throw Error('Entry is already charged.');await change(d=>{const i=d.entries.findIndex(x=>x.id===undo.id);if(i<0)throw Error('Entry not found.');if(undo.old)d.entries[i]=undo.old;else d.entries.splice(i,1);audit(d,'time edit undone',undo.id);});notify('Time edit undone.');}):null),list);print();
 }
 function classify(ids){
@@ -225,28 +333,23 @@ function classify(ids){
  });
 }
 function splitTime(x){
- dialog('Split time',[F('Split at ('+zone+')',I('at','datetime-local','',{required:true}))],async f=>{
-  const at=resolveLocalDateTime(f.get('at'),zone);
+ dialog('Split time',[F('Split at ('+zone()+')',I('at','datetime-local','',{required:true}))],async f=>{
+  const at=resolveLocalDateTime(f.get('at'),zone());
   const [a,b]=splitEntry(x,at,{leftId:newId(),rightId:newId()});
   await change(d=>{if(linkedEntry(x.id))throw Error('Billed entry cannot be split.');const i=d.entries.findIndex(y=>y.id===x.id);if(i<0)throw Error('Entry missing.');for(const row of [a,b]){row.date=day(row.startMs);row.roundedMs=billableDurationMs(row.durationMs,d.settings.rounding);}d.entries.splice(i,1,a,b);audit(d,'time split',x.id);});notify('Split saved as two records.');
  });
 }
-let calendarDay=day(), calendarSpan=7;
+let calendarDay=null, calendarSpan=7;
 function calendar(){
- heading('Calendar','Review recorded time and potential gaps. Empty calendar space does not prove unrecorded work.',B('Add time',()=>editTime(null,{initialDay:calendarDay}),'primary'));
- const select=I('date','date',calendarDay);const span=S('span',[['1','Day'],['7','Week']],String(calendarSpan));span.setAttribute('aria-label','Calendar period');
- select.setAttribute('aria-label','Calendar start');
- select.addEventListener('change',()=>{if(select.value){calendarDay=select.value;render();}});span.addEventListener('change',()=>{calendarSpan=Number(span.value);render();});
- const first=Date.parse(calendarDay+'T00:00:00Z');
- m.append(E('div',{class:'panel row'},B('Previous period',()=>{calendarDay=day(first-calendarSpan*864e5);render();}),select,span,B('Next period',()=>{calendarDay=day(first+calendarSpan*864e5);render();})));
- const active=state().entries.filter(x=>dateOf(x)>=calendarDay&&dateOf(x)<day(first+calendarSpan*864e5));
- const windows=Array.from({length:calendarSpan},(_,i)=>{
-  const d=day(first+i*864e5);const entries=active.filter(x=>dateOf(x)===d).sort((a,b)=>(a.startMs??Infinity)-(b.startMs??Infinity));
-  const gaps=findGaps(entries,first+i*864e5+9*36e5,first+i*864e5+17*36e5,{minimumMs:60*60000});
-  return P(d,entries.length?T(['Activity','Start (local)','Elapsed'],entries.map(x=>[B(x.activity||'Unclassified',()=>editTime(x)),shortDate(x.startMs),duration(x.durationMs)]),'Calendar day'):empty('No time recorded on this date.'),
-    E('p',{class:'muted'},gaps.length+' unrepresented window(s) of at least one hour in the illustrative 09:00–17:00 UTC span.'));
- });
- m.append(E('div',{class:'grid'},windows));
+ calendarDay??=day();
+ heading('Calendar','One workspace calendar for positioned time, potential gaps and records that still need review.',B('Add time',()=>editTime(null,{initialDay:calendarDay}),'primary'));
+ m.append(renderCalendar({entries:state().entries,projects:state().projects,zone:zone(),selectedDay:calendarDay,span:calendarSpan,notify,
+  onNavigate:(d,span)=>{calendarDay=d;calendarSpan=span;render();},
+  isLocked:linkedEntry,onCreate:({date,startMs,endMs})=>editTime(null,{initialDay:date,initialStartMs:startMs,initialEndMs:endMs}),onEdit:row=>editTime(row),
+  onChange:async ({id,originalStartMs,originalEndMs,startMs,endMs})=>{
+   const old=state().entries.find(x=>x.id===id);if(!old||old.startMs!==originalStartMs||old.endMs!==originalEndMs)throw Error('The entry has changed. Reopen it before editing.');
+   await change(d=>{const row=rescheduleCalendarEntry(old,{startMs,endMs,zone:zone(),rounding:d.settings.rounding,locked:linkedEntry(id)});saveTimeRow(d,old,row);},{undo:{id,old}});notify('Calendar edit saved.');
+  }}));
 }
 function editClient(old=null){
  dialog(old?'Edit client':'New client',[F('Client name',I('name','text',old?.name,{required:true,maxlength:200})),F('Contact email',I('email','email',old?.email,{maxlength:200})),F('Default billing rate',I('rate','text',fieldAmount(old?.rateCents))),F('Default internal cost',I('cost','text',fieldAmount(old?.costRateCents)))],async f=>{
@@ -331,15 +434,19 @@ function billSources(p,prepared=validateFinance(state())){
  return lines.filter(l=>l.cents>0);
 }
 function editInvoice(){
- const p=S('project',projectOptions(false),scope.projectId);p.required=true;const lines=E('div',{class:'stack'});let picks=[];
+ const p=S('project',projectOptions(false),scope.projectId);p.required=true;const lines=E('div',{class:'stack charge-lines'}),find=I('sources','search','',{placeholder:'Find eligible sources'}), subtotal=E('output',{role:'status'});let picks=[];
  const mount=()=>{picks=billSources(project(p.value)).map((x,i)=>{
   const include=I('pick'+i,'checkbox'),value=I('val'+i,'text',fieldAmount(x.cents),{inputmode:'decimal'});
-  return {x,include,value,view:E('div',{class:'grid'},F('Include '+x.label,include),F('Charge amount · max '+money(x.cents),value))};
- });lines.replaceChildren(...(picks.length?picks.map(x=>x.view):[empty('No eligible unbilled sources in this project.')]));};
+  const card=E('div',{class:'grid'},F('Include '+x.label,include),F('Charge amount · max '+money(x.cents),value));
+  include.addEventListener('change',sum);value.addEventListener('input',sum);return {x,include,value,view:card};
+ });lines.replaceChildren(...(picks.length?picks.map(x=>x.view):[empty('No eligible unbilled sources in this project.')]));filter();sum();};
+ function sum(){try{subtotal.textContent='Selected subtotal: '+money(picks.filter(q=>q.include.checked).reduce((n,q)=>n+(cents(q.value.value)??0),0));}catch{subtotal.textContent='Review the invalid charge amount.';}}
+ function filter(){const q=find.value.trim().toLowerCase();for(const a of picks)a.view.hidden=!a.x.label.toLowerCase().includes(q);}
+ find.addEventListener('input',filter);
  p.addEventListener('change',mount);mount();
  dialog('Record a charge',[F('Project',p),F('Commercial reference',I('reference','text','',{required:true,maxlength:100})),
   E('div',{class:'grid'},F('Issue date',I('date','date',day(),{required:true})),F('Due date',I('due','date',day(),{required:true})),F('Discount',I('discount','text','',{inputmode:'decimal'}))),
-  E('p',{class:'muted'},'Select eligible sources. You can enter a partial amount. This does not send a document or move money.'),lines],async f=>{
+  E('p',{class:'muted'},'Select eligible sources. You can enter a partial amount. This does not send a document or move money.'),F('Find sources',find),E('div',{class:'row'},B('Select visible',()=>{for(const q of picks)if(!q.view.hidden)q.include.checked=true;sum();}),B('Clear selection',()=>{for(const q of picks)q.include.checked=false;sum();}),subtotal),lines],async f=>{
   const selected=picks.filter(x=>x.include.checked).map(({x,value})=>{const n=cents(value.value);if(!n||n>x.cents)throw Error('Charge each source by no more than its available amount.');return {kind:x.kind,sourceId:x.sourceId,cents:n};});
   if(!selected.length)throw Error('Select one or more sources.');const x={id:newId(),projectId:p.value,reference:String(f.get('reference')).trim(),date:f.get('date'),dueDate:f.get('due'),discountCents:cents(f.get('discount'))??0,lines:selected,receipts:[]};
   await change(d=>{if(d.invoices.some(i=>i.reference===x.reference))throw Error('This commercial reference already exists.');d.invoices.push(x);audit(d,'charge posted',x.id);});notify('Charge recorded.');
@@ -372,56 +479,86 @@ function invoiceDetail(i){
  d.addEventListener('close',()=>d.remove(),{once:true});document.body.append(d);d.showModal();
 }
 function billing(){
- heading('Billing','Allocate valid time, fixed contracts or expenses. Record receipts and corrections without changing the original history.',B('New charge',()=>editInvoice(),'primary'));filterBar();
+ heading('Billing','Allocate valid time, fixed contracts or expenses. Record receipts and corrections without changing the original history.',B('Unbilled work',()=>openReport('Unbilled Work Report')),B('New charge',()=>editInvoice(),'primary'));filterBar();
  const rows=state().invoices.filter(inScope).map(i=>{const n=i.voided?0:i.lines.reduce((x,r)=>x+r.cents,0)-(i.discountCents??0),paid=i.receipts.reduce((x,r)=>x+r.cents,0);return [B(i.reference||'View charge',()=>invoiceDetail(i)),name('projects',i.projectId),i.date,i.dueDate,money(n),money(paid),money(Math.max(n-paid,0)),money(Math.max(paid-n,0)),i.voided?'Void':n>paid&&i.dueDate<day()?E('span',{class:'warning'},'Overdue'):'Current'];});
  m.append(rows.length?P('Billing ledger',T(['Reference','Project','Issued','Due','Net billed','Net received','Outstanding','Credit','State'],rows,'Billing ledger')):empty('There are no charges in this view.'));
 }
+let showFinancialColumns=false;
 function profitability(){
- heading('Profitability','See what work produced, what it cost and why a result is missing. Economic results are not cash.',B('Pricing calculator',()=>$('#pricing-tools')?.scrollIntoView(),'primary'));filterBar();
- const get=financeView(state()), g=get(scope);
- const order=S('sort',[['result','Lowest result first'],['hours','Most hours first'],['revenue','Most revenue first']],sortProfit);order.setAttribute('aria-label','Sort profitability');
- order.addEventListener('change',()=>{sortProfit=order.value;render();});
- const rows=(xs,type)=>{
-  const dataset=xs.map(a=>[a,get({...scope,[type+'Id']:a.id})]);
-  dataset.sort((a,b)=>sortProfit==='hours'?b[1].workedMs-a[1].workedMs:sortProfit==='revenue'?b[1].attributedCents-a[1].attributedCents:(a[1].resultCents??Infinity)-(b[1].resultCents??Infinity));
-  return dataset.map(([a,f])=>{const total=f.workedMs, budget=a.budgetMs;const reasons=[];
-   if(f.resultCents!=null&&f.resultCents<0)reasons.push('Costs exceed attributed revenue');
-   if(f.effectiveRateCents!=null&&total&&!f.unknownCostCount&&f.effectiveRateCents<Math.round(f.laborCostCents*3600000/total))reasons.push('Realized rate below direct labor per hour');
-   if(budget>0&&total>=budget*(state().settings.budgetAlert??.8))reasons.push('Used '+(100*total/budget).toFixed(0)+'% of hours');
-   if(f.unbilledCents>0)reasons.push(money(f.unbilledCents)+' unbilled');
-   if(f.unrecoveredExpenseCents>0)reasons.push(money(f.unrecoveredExpenseCents)+' reimbursable not recovered');
-   if(f.unknownCostCount||f.unknownRateCount||f.reviewCount)reasons.push('Incomplete financial inputs');
-   return [B(a.name,()=>{scope[type+'Id']=a.id;render();}),duration(total),duration(f.nonbillableMs),money(f.attributedCents),money(f.expenseCents),
-     money(f.effectiveRateCents),total&&!f.unknownCostCount?money(Math.round(f.laborCostCents*3600000/total)):'Not known',money(f.resultCents),percent(f.marginBasisPoints),
-     reasons.length?E('span',{class:'warning'},reasons.join(' · ')):'—'];
-  });
+ heading('Profitability','Find low-margin work and review why. Economic results are not cash.',B('Pricing calculator',()=>$('#pricing-tools')?.scrollIntoView(),'primary'));filterBar(true);
+ const get=financeView(state()),g=get(scope), goal=target(), periods=previousPeriod(scope,day());
+ const order=S('sort',[['result','Lowest result first'],['margin','Lowest margin first'],['rate','Lowest effective rate first'],['hours','Most hours first'],['revenue','Most revenue first']],sortProfit);order.setAttribute('aria-label','Sort profitability');
+ order.addEventListener('change',()=>{sortProfit=order.value;render();order.focus();});
+ const model=(xs,type)=>xs.map(a=>({a,f:get({...scope,[type+'Id']:a.id}),prev:periods?get({...scope,...periods[1],[type+'Id']:a.id}):null,type}));
+ const projectsModel=model(scopedProjects(),'project'),clientsModel=model(scopedClients(),'client');
+ const classify=(a,f,type)=>{
+  const out=[];
+  const add=(key,text)=>out.push({key,text});
+  if(f.resultCents!=null&&f.resultCents<0)add('deficit','Deficit: '+money(f.resultCents));
+  if(goal!=null&&f.effectiveRateCents!=null&&f.effectiveRateCents<goal)add('target','Below target: '+money(f.effectiveRateCents)+' vs '+money(goal));
+  if(a.pricing==='fixed'&&a.contractCents>0&&f.budget?.estimatedFinalCostCents!=null&&f.budget.estimatedFinalCostCents>a.contractCents)add('fixed','Projected cost '+money(f.budget.estimatedFinalCostCents)+' exceeds '+money(a.contractCents)+' contract');
+  if(f.unbilledCents>0)add('unbilled',money(f.unbilledCents)+' unbilled'+(hasUnknownRevenue(f)?' (known only)':''));
+  if(f.reimbursableCents>f.recoveredExpenseCents)add('expense',money(f.reimbursableCents-f.recoveredExpenseCents)+' reimbursement outstanding');
+  if(f.budget?.percentUsedBasisPoints!=null&&f.budget.percentUsedBasisPoints>=Math.round((state().settings.budgetAlert??.8)*10000))add('budget',percent(f.budget.percentUsedBasisPoints)+' of lifetime hours budget');
+  if(f.unknownCostCount||hasUnknownRevenue(f)||f.reviewCount||f.unclassifiedMs)add('missing','Incomplete inputs');
+  if(!out.length&&type==='project'&&a.archived)add('archived','Archived');
+  return out;
  };
- const headers=['Name','Worked','Non-billable','Revenue','Expenses','Revenue / h','Labor / h','Result','Margin','Why flagged'];
- const list=state().projects.filter(p=>(!scope.clientId||p.clientId===scope.clientId)&&(!scope.projectId||p.id===scope.projectId));
- m.append(E('div',{class:'cards'},metric('Economic result',money(g.resultCents),'Based on attributable revenue'),metric('Revenue per hour',money(g.effectiveRateCents),'Total relevant work'),metric('Margin',percent(g.marginBasisPoints),'Available with complete data')),
- E('div',{class:'panel row'},E('span',{},'Sort analyses'),order),
- P('Projects',list.length?T(headers,rows(list,'project'),'Project profitability'):empty('No projects in scope.')),
- P('Clients',state().clients.length?T(headers,rows(state().clients.filter(c=>!scope.clientId||c.id===scope.clientId),'client'),'Client profitability'):empty('No clients in scope.')),
- pricingTools(g));
+ function drill(a,f,type,alerts){
+  const b=f.budget;
+  const row=(l,v)=>E('tr',{},E('th',{scope:'row'},l),E('td',{class:'num'},v));
+  const dlg=E('dialog',{'aria-labelledby':'profit-detail'},E('h2',{id:'profit-detail'},a.name),E('p',{class:'muted'},'Composition for your selected work period. Financial estimates are not tax or accounting profit.'),
+   E('table',{'aria-label':'Result components'},E('tbody',{},[
+   ['Hourly work produced',f.unknownRateCount?'Not known':money(f.producedCents)],['Total contract committed (not cash)',f.unknownContractCount?'Not known':money(f.contractCents)],['Revenue attributed',money(attributed(f))],
+   ['Worked',duration(f.workedMs)],['Unclassified',duration(f.unclassifiedMs)],['Historical labor cost',f.unknownCostCount?'Not known':money(f.laborCostCents)],
+   ['Recorded expenses',money(f.expenseCents)],['Reimbursement recovered',money(f.recoveredExpenseCents)],['Economic result',money(f.resultCents)],
+   ['Economic margin',percent(f.marginBasisPoints)],['Effective revenue / h',money(f.effectiveRateCents)],['Net billed',money(f.billedCents)],['Net received',money(f.receivedCents)],
+   ...(b?[['Lifetime hours',duration(b.accumulatedWorkedMs)],['Period hours',duration(b.periodWorkedMs)],['Hours budget',duration(b.hourBudgetMs)],['Estimated remaining',duration(b.remainingMs)],['Estimated final cost',money(b.estimatedFinalCostCents)]]:[])
+   ].map(([l,v])=>row(l,v)))),
+   E('ul',{class:'section-gap'},alerts.map(x=>E('li',{},x.text))),
+   E('div',{class:'row'},B('Close',()=>dlg.close()),B('Time sources',()=>{dlg.close();scope[type+'Id']=a.id;timeFilter='';go('Time');}),B('Unbilled sources',()=>{dlg.close();scope[type+'Id']=a.id;openReport('Unbilled Work Report');}),B('Expense sources',()=>{dlg.close();scope[type+'Id']=a.id;go('Expenses');})));
+  dlg.addEventListener('close',()=>dlg.remove(),{once:true});document.body.append(dlg);dlg.showModal();
+ }
+ const rankField={result:'resultCents',margin:'marginBasisPoints',rate:'effectiveRateCents',hours:'workedMs',revenue:'attributedCents'};
+ const rank=(a,b)=>{const v=x=>x.f[rankField[sortProfit]];return v(a)==null?(v(b)==null?0:1):v(b)==null?-1:sortProfit==='hours'||sortProfit==='revenue'?v(b)-v(a):v(a)-v(b);};
+ const extras=['Non-billable','Attributed','Expenses','Labor / h'];
+ const headers=['Name','Worked','Effective / h','Result','Margin',...(showFinancialColumns?extras:[]),'Status and cause'];
+ const classes=['name-cell','num','num','num','num',...(showFinancialColumns?extras.map(()=> 'num'):[]),'alert-cell'];
+ const rows=xs=>xs.sort(rank).map(({a,f,type})=>{
+  const alerts=classify(a,f,type);
+  return [B(a.name,()=>drill(a,f,type,alerts),'table-link'),duration(f.workedMs),money(f.effectiveRateCents),money(f.resultCents),percent(f.marginBasisPoints),
+   ...(showFinancialColumns?[duration(f.nonbillableMs),money(attributed(f)),money(f.expenseCents),f.workedMs&&!f.unknownCostCount?money(Math.round(f.laborCostCents*3600000/f.workedMs)):'Not known']:[]),
+   alerts.length?E('div',{},alerts.map(z=>E('span',{class:'tag '+(z.key==='archived'?'':'attention')},z.text))):E('span',{class:'tag'},'No alerts')];
+ });
+ const compare=periods?.map(p=>get({...scope,...p}));
+ const diff=(field,fmt)=>compare[0][field]==null||compare[1][field]==null?'Not known':(compare[0][field]>compare[1][field]?'+':'')+fmt(compare[0][field]-compare[1][field]);
+ const risk=[...projectsModel,...clientsModel].map(({a,f,type})=>[a,f,type,classify(a,f,type)]).filter(([, , ,alerts])=>alerts.some(x=>['deficit','fixed','target','budget','expense'].includes(x.key))).slice(0,8);
+ m.append(E('div',{class:'cards featured'},metric('Economic result',money(g.resultCents),'Attributed revenue minus costs'),metric('Effective revenue / h',money(g.effectiveRateCents),'Goal '+money(goal)),metric('Economic margin',percent(g.marginBasisPoints),'Requires complete data'),metric('Known unbilled',money(g.unbilledCents),'Review eligible sources',()=>openReport('Unbilled Work Report'))),
+  P('Period comparison',compare?E('div',{},E('p',{class:'muted'},periods[0].from+' to '+periods[0].to+' vs '+periods[1].from+' to '+periods[1].to),T(['Measure','Selected comparison','Previous','Change'],[['Economic result','resultCents',money],['Effective revenue / h','effectiveRateCents',money],['Margin','marginBasisPoints',percent],['Worked hours','workedMs',duration]].map(([label,key,fmt])=>[label,fmt(compare[0][key]),fmt(compare[1][key]),diff(key,fmt)]),'Period comparison')):empty('Select both a start and an end date to compare equal-length periods.')),
+  P('Needs attention',risk.length?risk.map(([a,f,t,alerts])=>E('div',{class:'budget-row'},B(a.name,()=>drill(a,f,t,alerts),'table-link'),E('span',{class:'tag attention'},t==='project'?'Project':'Client'),E('small',{},alerts.map(x=>x.text).join(' · ')))):empty('No project or client has a financial alert in this view.')),
+  E('div',{class:'panel row'},E('span',{},'Sort analyses'),order,B(showFinancialColumns?'Show fewer columns':'Show financial columns',()=>{showFinancialColumns=!showFinancialColumns;render();})),
+  P('Projects',projectsModel.length?T(headers,rows(projectsModel),'Project profitability',{kind:'profit-table',classes}):empty('No projects in scope.')),
+  P('Clients',clientsModel.length?T(headers,rows(clientsModel),'Client profitability',{kind:'profit-table',classes}):empty('No clients in scope.')),
+  budgetWatch(get),pricingTools(g));
 }
 function pricingTools(f){
  const box=P('Pricing calculator');box.id='pricing-tools';
  function form(title,inputs,calculate){
-  const output=E('p',{role:'status',class:'muted'});let last=null;
+  const output=E('output',{role:'status'},'Enter assumptions and calculate.');let last=null;
   const controls=inputs.map(([k,label,val])=>F(label,I(k,'number',val,{min:0,step:'any',required:true})));
-  const node=E('form',{class:'stack',onsubmit:ev=>{ev.preventDefault();try{const form=Object.fromEntries(new FormData(node));last=calculate(form);output.className='good';output.textContent=last.text;}catch(err){last=null;output.className='warning';output.textContent=err.message;}}}, controls,E('button',{type:'submit',class:'primary'},'Calculate'),output,
+  const node=E('form',{class:'stack',onsubmit:ev=>{ev.preventDefault();try{const form=Object.fromEntries(new FormData(node));last=calculate(form);output.className='good';output.textContent=last.text;}catch(err){last=null;output.className='warning';output.textContent=err.message;}}}, controls,E('button',{type:'submit',class:'primary'},'Calculate'),E('div',{class:'quote-result'},E('small',{},'Scenario estimate'),output),
    B('Save scenario',async()=>{if(!last)throw Error('Calculate a scenario before saving.');await change(d=>{d.scenarios.push({...last,id:newId(),label:title,date:day()});});notify('Scenario saved locally.');}));
   return P(title,node);
  }
  const basis=n=>Math.round(Number(n)*100);
  const h=form('Hourly target',[['hours','Available hours',160],['billable','Billable utilization %',f.utilizationBasisPoints==null?65:f.utilizationBasisPoints/100],['pay','Desired compensation',4000],['fixed','Fixed overhead',500],['operating','Other operating expenses',200],['margin','Target margin %',20]],v=>{
   const rate=rateQuote({availableMs:hours(v.hours),billableBasisPoints:basis(v.billable),desiredPayCents:cents(v.pay),fixedCostCents:cents(v.fixed),operatingCents:cents(v.operating),marginBasisPoints:basis(v.margin)});
-  return {kind:'hourly',text:'Required rate: '+money(rate)+' per billable hour.',rateCents:rate};
+  return {kind:'hourly',text:'Required rate: '+money(rate)+' per billable hour. '+(f.effectiveRateCents==null?'No complete observed rate in scope.':'Observed: '+money(f.effectiveRateCents)+' per total hour. The two rates have different denominators.'),rateCents:rate};
  });
  const fixed=form('Fixed project',[['hours','Estimated hours',40],['cost','Internal cost / hour',30],['direct','Direct expenses',100],['risk','Risk reserve %',10],['margin','Target margin %',25]],v=>{
   const a={estimatedMs:hours(v.hours),costRateCents:cents(v.cost),directCents:cents(v.direct),riskBasisPoints:basis(v.risk),marginBasisPoints:basis(v.margin)};
   const s=fixedQuote(a),u=fixedQuote({...a,estimatedMs:Math.round(a.estimatedMs*1.25)}),q=fixedQuote({...a,estimatedMs:Math.round(a.estimatedMs*1.5)});
-  return {kind:'fixed',text:'Price '+money(s.priceCents)+' · risk-adjusted break-even '+money(s.breakEvenCents)+' · quote at +25% hours '+money(u.priceCents)+' · at +50% '+money(q.priceCents),contractCents:s.priceCents,budgetMs:a.estimatedMs};
+  return {kind:'fixed',text:'Price '+money(s.priceCents)+' · risk-adjusted break-even '+money(s.breakEvenCents)+' · quote at +25% hours '+money(u.priceCents)+' · at +50% '+money(q.priceCents)+' · target margin '+v.margin+'%',contractCents:s.priceCents,budgetMs:a.estimatedMs};
  });
  box.append(E('p',{class:'muted'},'Margin is a share of selling price, not markup. Estimates exclude automatic taxes.'),E('div',{class:'grid'},h,fixed),
   ...state().scenarios.slice(-8).map(s=>E('p',{},s.label+' · '+s.text+' ',B('Copy into project draft',()=>transferScenario(s)))));
@@ -438,39 +575,107 @@ function transferScenario(s){
  });
 }
 const reportNames=['Detailed Timesheet','Weekly Timesheet','Client Activity Report','Project Activity Report','Unbilled Work Report','Project Profitability','Client Profitability','Budget vs Actual','Expenses Report','Billing Statement','Receivables Report','Monthly Financial Summary'];
+function reportWeek(day){const d=new Date(day+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);return d.toISOString().slice(0,10);}
+function reportShift(day,n){const d=new Date(day+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
 function reportData(type,external=false){
- const d=state(), get=financeView(d), blocked=validateFinance(d).blocked;
- const selected=d.entries.filter(x=>inScope(x)&&(!reportStatus||reportStatus==='billable'&&x.billable===true||reportStatus==='nonbillable'&&x.billable===false||reportStatus==='review'&&(x.reviewRequired||blocked.has(x.id))));
+ const d=state(), get=financeView(d), blocked=validateFinance(d).blocked, tz=d.settings.timeZone||'UTC';
+ const projectInView=id=>(!scope.projectId||scope.projectId===id)&&(!scope.clientId||project(id)?.clientId===scope.clientId);
+ const entryView=()=>d.entries.flatMap(x=>{
+  if(!projectInView(x.projectId))return [];
+  const review=x.reviewRequired||blocked.has(x.id), billable=project(x.projectId)?.pricing==='nonbillable'?false:x.billable;
+  if(reportStatus&&(!['billable','nonbillable','review'].includes(reportStatus)||reportStatus==='billable'&&billable!==true||reportStatus==='nonbillable'&&billable!==false||reportStatus==='review'&&!review))return [];
+  const slice=entryPeriodSlice(x,scope,tz);
+  if(!slice.durationMs){
+   if(!review||(scope.from||scope.to)&&!inScope(x))return [];
+   return [{x,review,billable,slice:{day:dateOf(x)||null,durationMs:0}}];
+  }
+  return [{x,review,billable,slice}];
+ });
  const invoiceInView=i=>{
   if(reportInvoiceId&&i.id!==reportInvoiceId)return false;
   if(!inScope(i)||!reportStatus)return inScope(i);
   const net=i.voided?0:i.lines.reduce((n,l)=>n+l.cents,0)-(i.discountCents??0),paid=i.receipts.reduce((n,r)=>n+r.cents,0);
   return reportStatus==='overdue'?!i.voided&&net>paid&&i.dueDate<day():reportStatus==='open'?!i.voided&&net>paid:reportStatus==='paid'?!i.voided&&net>0&&net<=paid:reportStatus==='void'&&i.voided;
  };
- if(type==='Detailed Timesheet'||type==='Client Activity Report'||type==='Project Activity Report')return [['UTC / work date','Client','Project','Activity','Hours','Classification'],selected.map(x=>[dateOf(x),name('clients',project(x.projectId)?.clientId),name('projects',x.projectId),x.activity||'—',duration(x.durationMs),x.reviewRequired||blocked.has(x.id)?'Review · excluded from totals':x.billable==null?'Unclassified':x.billable?'Billable':'Non-billable'])];
+ if(type==='Detailed Timesheet'||type==='Client Activity Report'||type==='Project Activity Report')return [['Work date','Client','Project','Activity','Hours','Classification'],entryView().map(({x,review,billable,slice})=>[slice.day??'No work date',name('clients',project(x.projectId)?.clientId),name('projects',x.projectId),x.activity||'—',slice.durationMs?duration(slice.durationMs):'Not verified',review?'Review · excluded from totals':billable==null?'Unclassified':billable?'Billable':'Non-billable'])];
  if(type==='Weekly Timesheet'){
-  const rows={};
-  for(const x of selected){if(x.reviewRequired||blocked.has(x.id))continue;const n=Date.parse(dateOf(x)+'T00:00:00Z');if(!Number.isFinite(n))continue;const weekday=(new Date(n).getUTCDay()+6)%7;const w=day(n-weekday*864e5);(rows[w]??=[]).push(x);}
-  return [['Week beginning (Monday)','Billable hours','Non-billable hours','Unclassified'],Object.entries(rows).sort().map(([x,ys])=>[x,...[true,false,null].map(b=>duration(ys.filter(e=>(e.billable??null)===b).reduce((sum,e)=>sum+e.durationMs,0)))])];
+  const rows=new Map();
+  for(const {x,review,billable,slice} of entryView()){
+   if(review||!slice.day)continue;
+   const initial=reportWeek(slice.day);
+   const bucket=!x.projectId||billable==null?2:billable?0:1;
+   if(x.endMs==null||reportWeek(workspaceDay(x.endMs-1,tz))===initial){
+    if(!rows.has(initial))rows.set(initial,[0,0,0]);
+    rows.get(initial)[bucket]+=slice.durationMs;
+    continue;
+   }
+   // Iterate only while there are remaining worked milliseconds, skipping empty
+   // weeks precisely without moving work onto an invented day.
+   let remaining=slice.durationMs, at=initial;
+   while(remaining>0){
+    const end=reportShift(at,6), range={from:scope.from&&scope.from>at?scope.from:at,to:scope.to&&scope.to<end?scope.to:end};
+    if(range.from>range.to)break;
+    const n=entryPeriodSlice(x,range,tz).durationMs;
+    if(n){if(!rows.has(at))rows.set(at,[0,0,0]);rows.get(at)[bucket]+=n;remaining-=n;}
+    if(!remaining||at==='9999-12-27')break;
+    at=reportShift(at,7);
+   }
+  }
+  return [['Week beginning (Monday)','Billable hours','Non-billable hours','Unclassified'],[...rows].sort(([a],[b])=>a.localeCompare(b)).map(([date,times])=>[date,...times.map(duration)])];
  }
- if(type==='Unbilled Work Report')return [['Project','Source','Description','Available'],d.projects.filter(p=>(!scope.projectId||p.id===scope.projectId)&&(!scope.clientId||p.clientId===scope.clientId)).flatMap(p=>billSources(p).filter(x=>{const src=x.kind==='time'?d.entries.find(e=>e.id===x.sourceId):x.kind==='expense'?d.expenses.find(e=>e.id===x.sourceId):null;return !src||inScope(src);}).map(l=>[p.name,l.kind,l.label,money(l.cents)]))];
+ if(type==='Unbilled Work Report'){
+  const asOf=workspaceDay(Date.now(),tz), allocated=new Map();
+  for(const i of d.invoices){
+   if(i.date>asOf||(i.voided&&(!i.voidDate||i.voidDate<=asOf)))continue;
+   for(const l of i.lines){const key=l.kind+':'+l.sourceId;allocated.set(key,(allocated.get(key)||0)+l.cents);}
+  }
+  const rows=[], periods=Boolean(scope.from||scope.to);
+  const dayIncluded=x=>Boolean(x)&&(!scope.from||x>=scope.from)&&(!scope.to||x<=scope.to);
+  const remaining=(kind,id,total)=>total-(allocated.get(kind+':'+id)||0);
+  for(const p of d.projects)if(projectInView(p.id)&&p.pricing==='fixed'&&p.contractCents!=null&&(!periods||dayIncluded(p.revenueDate))){
+   const value=remaining('fixed',p.id,p.contractCents);
+   if(value>0)rows.push([p.name,'Fixed contract',p.revenueDate??'No attribution date',money(value)]);
+  }
+  for(const {x,review,billable,slice} of entryView())if(!review&&billable===true&&x.rateCents!=null&&project(x.projectId)?.pricing==='hourly'){
+   const available=remaining('time',x.id,workAmount(x.roundedMs??x.durationMs,x.rateCents));
+   if(available<=0)continue;
+   const den=BigInt(x.durationMs)*2n, scaled=BigInt(available)*2n;
+   const cumulative=ms=>(scaled*BigInt(ms)+BigInt(x.durationMs))/den;
+   const cents=Number(slice.offsets.reduce((n,[a,b])=>n+cumulative(b)-cumulative(a),0n));
+   if(cents>0)rows.push([name('projects',x.projectId),'Billable time',(x.activity||'Time')+(slice.day?' · '+slice.day:''),money(cents)]);
+  }
+  for(const x of d.expenses)if(projectInView(x.projectId)&&x.reimbursable&&(!periods||dayIncluded(x.date))){
+   const value=remaining('expense',x.id,x.cents);
+   if(value>0)rows.push([name('projects',x.projectId),'Reimbursement',x.description,money(value)]);
+  }
+  return [['Project','Source','Description',periods?'Available in period':'Available'],rows];
+ }
  if(type.endsWith('Profitability')){
   const key=type.startsWith('Project')?'projectId':'clientId', list=type.startsWith('Project')?d.projects:d.clients;
-  const values=list.filter(x=>(!scope[key]||scope[key]===x.id)&&(!x.clientId||!scope.clientId||x.clientId===scope.clientId)).map(x=>[x,get({...scope,[key]:x.id})]);
+  const scopedProject=project(scope.projectId);
+  const values=list.filter(x=>(!scope[key]||scope[key]===x.id)&&(!x.clientId||!scope.clientId||x.clientId===scope.clientId)&&
+    (key!=='clientId'||!scope.projectId||scopedProject?.clientId===x.id)).map(x=>[x,get({...scope,[key]:x.id})]);
   return [['Name','Worked hours','Attributed revenue',...(external?[]:['Known labor cost','Expenses','Economic result','Margin'])],values.map(([x,f])=>[x.name,duration(f.workedMs),money(f.attributedCents),...(external?[]:[f.unknownCostCount?'Not known':money(f.laborCostCents),money(f.expenseCents),money(f.resultCents),percent(f.marginBasisPoints)])])];
  }
  if(type==='Budget vs Actual')return [['Project','Worked','Hours budget',...(external?[]:['Cost budget','Recorded direct labor'])],d.projects.filter(p=>(!scope.projectId||scope.projectId===p.id)&&(!scope.clientId||scope.clientId===p.clientId)).map(p=>{const f=get({...scope,projectId:p.id});return [p.name,duration(f.workedMs),duration(p.budgetMs),...(external?[]:[money(p.budgetCents),f.unknownCostCount?'Not known':money(f.laborCostCents)])];})];
  if(type==='Expenses Report')return [['Date','Project','Description','Reimbursable','Amount'],d.expenses.filter(x=>inScope(x)&&(!external||x.reimbursable)).map(x=>[x.date,name('projects',x.projectId),x.description,x.reimbursable?'Yes':'No',money(x.cents)])];
  if(type==='Billing Statement'||type==='Receivables Report')return [['Reference','Project','Issued','Due','Amount due','Received','Outstanding','Credit','State'],d.invoices.filter(i=>invoiceInView(i)&&(type!=='Receivables Report'||!i.voided&&i.lines.reduce((n,l)=>n+l.cents,0)-(i.discountCents??0)>i.receipts.reduce((n,r)=>n+r.cents,0))).map(i=>{const total=i.voided?0:i.lines.reduce((s,x)=>s+x.cents,0)-(i.discountCents??0), paid=i.receipts.reduce((s,x)=>s+x.cents,0);return [i.reference,name('projects',i.projectId),i.date,i.dueDate,money(total),money(paid),money(Math.max(total-paid,0)),money(Math.max(paid-total,0)),i.voided?'Void':'Open'];})];
- return [['Month','Net billed','Net received',...(external?[]:['Economic result'])],Array.from({length:12},(_,i)=>{const x=new Date();x.setUTCDate(1);x.setUTCMonth(x.getUTCMonth()-11+i);const from=day(+x);x.setUTCMonth(x.getUTCMonth()+1);const to=day(+x-864e5);if(scope.from&&to<scope.from||scope.to&&from>scope.to)return null;const f=get({...scope,from:scope.from>from?scope.from:from,to:scope.to&&scope.to<to?scope.to:to});return [from.slice(0,7),money(f.billedCents),money(f.receivedCents),...(external?[]:[money(f.resultCents)])];}).filter(Boolean)];
+ return [['Month','Net billed','Net received',...(external?[]:['Economic result'])],Array.from({length:12},(_,i)=>{const x=new Date((scope.to||workspaceDay(Date.now(),tz)).slice(0,7)+'-01T00:00:00Z');x.setUTCMonth(x.getUTCMonth()-11+i);const from=x.toISOString().slice(0,10);x.setUTCMonth(x.getUTCMonth()+1);const to=reportShift(x.toISOString().slice(0,10),-1);if(scope.from&&to<scope.from||scope.to&&from>scope.to)return null;const f=get({...scope,from:scope.from>from?scope.from:from,to:scope.to&&scope.to<to?scope.to:to});return [from.slice(0,7),money(f.billedCents),money(f.receivedCents),...(external?[]:[money(f.resultCents)])];}).filter(Boolean)];
 }
+function reportTable(heads,rows,label){
+ const kinds=heads.map(h=>/^(?:.* hours|hours|worked|hours budget|known labor cost|expenses|economic result|margin|.* revenue|.* billed|.* received|received|cost budget|recorded direct labor|available(?: in period)?|amount(?: due)?|outstanding|credit)$/i.test(h)?'num':/^(?:work date|workspace date|.* \/ work date|date|issued|due|month|week beginning.*|source|state|reimbursable)$/i.test(h)?'report-date':'report-text');
+ const row=(values,header)=>E('tr',{},values.map((value,i)=>E(header?'th':'td',{class:kinds[i],scope:header?'col':null},value??'—')));
+ return E('div',{class:'overflow report-table',tabindex:0,role:'region','aria-label':label+' preview'},
+   E('table',{'aria-label':label},E('thead',{},row(heads,true)),E('tbody',{},rows.map(values=>row(values,false)))));
+}
+let clientCopy=false;
 function reportView(){
  heading('Reports','Choose an operational report and preview the rows before sharing.');filterBar();
- const choose=S('report',reportNames.map(x=>[x,x]),report), outside=I('external','checkbox',Boolean(reportInvoiceId)), paper=E('article',{class:'panel print-sheet'});
+ const choose=S('report',reportNames.map(x=>[x,x]),report), outside=I('external','checkbox',Boolean(reportInvoiceId)||clientCopy), paper=E('article',{class:'panel print-sheet'});
  const status=S('reportStatus',[]);const targeted=()=>Boolean(scope.clientId||scope.projectId);
  const guard=()=>{if(outside.checked&&!targeted())throw Error('Select a client or project before exporting a client copy.');};
  const csv=B('Export report CSV',()=>{guard();const [heads,rows]=reportData(report,outside.checked);download(toCsv(heads,rows),'prisma-billable-report-'+day()+'.csv');});
- const pdf=B('Print / Save PDF',async()=>{guard();if(window.prismaDesktop?.saveReportPdf){if(await window.prismaDesktop.saveReportPdf({landscape:reportData(report,outside.checked)[0].length>7}))notify('PDF saved.');}
+ const pdf=B('Print / Save PDF',async()=>{guard();if(window.prismaDesktop?.saveReportPdf){if(await window.prismaDesktop.saveReportPdf({landscape:paper.classList.contains('print-wide')}))notify('PDF saved.');}
   else window.print();},'primary');
  function options(){
   const timing=report==='Weekly Timesheet'||report==='Detailed Timesheet'||report.endsWith('Activity Report');
@@ -481,14 +686,20 @@ function reportView(){
  }
  function print(){
   options();csv.disabled=pdf.disabled=outside.checked&&!targeted();
-  if(outside.checked&&!targeted()){paper.replaceChildren(empty('Select a client or project above to preview a client copy. Internal costs and records for other clients are not included in a scoped client copy.'));return;}
+  if(outside.checked&&!targeted()){paper.classList.remove('print-wide');paper.replaceChildren(empty('Select a client or project above to preview a client copy. Internal costs and records for other clients are not included in a scoped client copy.'));return;}
   const [heads,rows]=reportData(report,outside.checked), b=state().settings;
-  paper.replaceChildren(b.companyLogo?E('img',{src:b.companyLogo,alt:'Company logo',width:55}):null,E('h2',{},report),b.companyName?E('p',{},b.companyName):null,b.companyContact?E('p',{class:'muted'},b.companyContact):null,
-    E('p',{class:'muted'},(outside.checked?'Client copy · costs omitted':'Internal workspace copy')+' · '+cur()+(scope.from||scope.to?' · '+(scope.from||'start')+' to '+(scope.to||'present'):'')),
-    rows.length?T(heads,rows.slice(0,5000),report):empty('No matching records.'),
-    rows.length>5000?E('p',{class:'warning'},'Preview / PDF limited to 5,000 rows. CSV includes all filtered rows.'):null);}
+  paper.classList.toggle('print-wide',heads.length>7);
+  const reportProject=project(scope.projectId), reportClient=client(scope.clientId||reportProject?.clientId);
+  paper.replaceChildren(E('div',{class:'report-head'},
+    (b.companyLogo||b.companyName||b.companyContact)?E('div',{class:'report-brand'},b.companyLogo?E('img',{src:b.companyLogo,alt:'Company logo',width:55}):null,
+    E('div',{},b.companyName?E('p',{class:'report-company'},b.companyName):null,b.companyContact?E('p',{class:'muted'},b.companyContact):null)):null,
+    E('h2',{},report),E('p',{class:'report-meta'},outside.checked?'Client copy · costs omitted':'Internal workspace copy',' · ',cur(),' · ',b.timeZone||'UTC',
+    scope.from||scope.to?' · '+(scope.from||'start')+' to '+(scope.to||'present'):null),
+    reportClient||reportProject?E('p',{class:'report-scope'},[reportClient?.name,reportProject?.name].filter(Boolean).join(' · ')):null),
+    ...(rows.length?[reportTable(heads,rows.slice(0,5000),report)]:[empty('No matching records.')]),
+    ...(rows.length>5000?[E('p',{class:'warning'},'Preview / PDF limited to 5,000 rows. CSV includes all filtered rows.')]:[]));}
  choose.addEventListener('change',()=>{if(report!==choose.value){reportStatus='';reportInvoiceId=null;}report=choose.value;print();});
- status.addEventListener('change',()=>{reportStatus=status.value;print();});outside.addEventListener('change',print);
+ status.addEventListener('change',()=>{reportStatus=status.value;print();});outside.addEventListener('change',()=>{clientCopy=outside.checked;print();});
  m.append(E('section',{class:'panel row no-print'},F('Report',choose),F('Status',status),F('Client copy · omit internal costs',outside),csv,pdf,reportInvoiceId?B('Clear charge selection',()=>{reportInvoiceId=null;render();}):null),paper);print();
 }
 function csvWizard(){
@@ -528,9 +739,14 @@ function settings(){
   const chosen=logo.files[0];if(chosen.type!=='image/png'||chosen.size>512*1024)throw Error('Use a PNG company logo up to 512 KiB.');
   const a=await readAttachment(chosen);const x=new Uint8Array(await a.data.arrayBuffer());let b='';for(let i=0;i<x.length;i+=8192)b+=String.fromCharCode(...x.subarray(i,i+8192));dataUri='data:image/png;base64,'+btoa(b);
  }
- await change(x=>{x.settings.currency=c.value;x.settings.defaultRateCents=cents(f.get('rate'));x.settings.defaultCostRateCents=cents(f.get('cost'));x.settings.rounding={mode:f.get('rounding'),incrementMs:Number(f.get('increment'))*60000};
+ await change(x=>{x.settings.currency=c.value;
+  const nextZone=String(f.get('timeZone')).trim(); if(x.settings.timeZone!==nextZone){x.settings.timeZone=nextZone;audit(x,'workspace time zone changed',nextZone);}
+  x.settings.targetRateCents=cents(f.get('targetRate'));x.settings.defaultRateCents=cents(f.get('rate'));x.settings.defaultCostRateCents=cents(f.get('cost'));x.settings.rounding={mode:f.get('rounding'),incrementMs:Number(f.get('increment'))*60000};
   x.settings.companyName=String(f.get('company')).trim();x.settings.companyContact=String(f.get('contact')).trim();if(removeLogo)delete x.settings.companyLogo;if(dataUri)x.settings.companyLogo=dataUri;x.settings.budgetAlert=Number(f.get('budget'))/100;});notify('Settings saved.');}catch(e){notify(e.message,true);}}},
-  E('div',{class:'grid'},F('Currency',c,'Currency is locked once business records exist.'),F('Default hourly billing rate',I('rate','text',fieldAmount(s.defaultRateCents))),F('Default internal hourly cost',I('cost','text',fieldAmount(s.defaultCostRateCents))),
+  E('div',{class:'grid'},F('Currency',c,'Currency is locked once business records exist.'),F('Workspace time zone',I('timeZone','text',s.timeZone??'UTC',{required:true,list:'time-zones',maxlength:100}),'Reports reassign positioned time using this zone; stored instants and historical rates stay unchanged.'),
+  E('datalist',{id:'time-zones'},['UTC',...Intl.supportedValuesOf('timeZone')].map(value=>E('option',{value}))),
+  F('Target effective rate / hour',I('targetRate','text',fieldAmount(s.targetRateCents)), 'Optional goal compared with revenue per total hour.'),
+  F('Default hourly billing rate' ,I('rate','text',fieldAmount(s.defaultRateCents))),F('Default internal hourly cost',I('cost','text',fieldAmount(s.defaultCostRateCents))),
   F('Billable rounding',S('rounding',[['none','Preserve exact time'],['nearest','Nearest increment'],['up','Up'],['down','Down']],s.rounding?.mode??'none')),
   F('Increment (minutes)',I('increment','number',(s.rounding?.incrementMs??60000)/60000,{min:1,max:60,required:true})),F('Hours budget warning %',I('budget','number',Math.round((s.budgetAlert??.8)*100),{min:1,max:100,required:true})),
   F('Document company',I('company','text',s.companyName,{maxlength:180})),F('Document contact',I('contact','text',s.companyContact,{maxlength:220})),F('Document logo (PNG)',logo)),
@@ -552,13 +768,18 @@ document.addEventListener('keydown',ev=>{
  if(ev.ctrlKey&&ev.shiftKey&&ev.code==='KeyT'&&!ev.repeat&&!document.querySelector('dialog[open]')){
   ev.preventDefault();
   if(!saved||busy)return;
-  const fn=state().timer?.status==='running'?()=>change(d=>{d.timer=pauseTimer(d.timer,now());}):!state().timer?()=>start({projectId:timerProject}):null;
+  const fn=state().timer?.status==='running'?()=>change(async d=>{d.timer=pauseTimer(d.timer,await timerNow());}):!state().timer?()=>start({projectId:timerProject}):null;
   if(fn)fn().catch(e=>notify(e.message,true));
  }
 });
+globalThis.prismaDesktop?.onPowerTransition?.(n=>{
+ epoch=Math.max(epoch,n);if(!saved||!state().timer)return;
+ displayTimer();if(!busy&&!demo&&state().timer.status==='running')change(async d=>{d.timer=checkpointTimer(d.timer,await timerNow());},{refresh:false,check:false}).catch(e=>notify(e.message,true));
+});
 setInterval(()=>{if(!saved)return;const p=$('#elapsed');if(p&&state().timer){const i=inspectTimer(state().timer,now());p.textContent=clockString(i.elapsedMs);if(i.reviewRequired&&!toolbar.querySelector('button.primary')?.textContent.includes('Review'))displayTimer();}},1000);
-setInterval(()=>{if(saved&&!busy&&!demo&&saved.timer?.status==='running')change(d=>{d.timer=checkpointTimer(d.timer,now());},{refresh:false,check:false}).catch(e=>notify(e.message,true));},30000);
+setInterval(()=>{if(saved&&!busy&&!demo&&saved.timer?.status==='running')change(async d=>{d.timer=checkpointTimer(d.timer,await timerNow());},{refresh:false,check:false}).catch(e=>notify(e.message,true));},30000);
 (async()=>{try{
- ({data:saved,revision}=await load());recent=saved.entries.findLast(x=>x.projectId&&!saved.projects.find(p=>p.id===x.projectId)?.archived)??null;render();
- if(saved.timer?.status==='running')await change(d=>{d.timer=checkpointTimer(d.timer,now());});
+ ({data:saved,revision}=await load());if(revision===0){saved.settings.timeZone=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';}
+ recent=saved.entries.findLast(x=>x.projectId&&!saved.projects.find(p=>p.id===x.projectId)?.archived)??null;render();
+ if(saved.timer?.status==='running')await change(async d=>{d.timer=checkpointTimer(d.timer,await timerNow());});
 }catch(err){m.replaceChildren(E('h1',{},'Workspace unavailable'),empty(err.message),B('Try opening again',()=>location.reload()));}})();

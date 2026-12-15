@@ -25,7 +25,7 @@ test('Billable real UI: demo, timer recovery, rate lock, bills, receipts, CSV, P
   await p.goto(home);await heading('Overview').waitFor();
   await click('Explore sample data');await p.getByText('Demo mode · Changes are not saved with your records.').waitFor();
   await shot('overview');
-  await go('Profitability');await p.getByText('Costs exceed attributed revenue',{exact:false}).first().waitFor();await shot('profitability');
+  await go('Profitability');await p.getByText('Deficit:',{exact:false}).first().waitFor();await shot('profitability');
   await click('▶ Design');await b('Stop & save').waitFor();await click('Pause');await click('Resume');await click('Stop & save');
   await click('Exit demo');assert.equal((await load()).entries.length,0);
   await click('Start timer');await click('Pause');await click('Resume');await b('Pause').waitFor();await p.reload();await heading('Overview').waitFor();
@@ -110,7 +110,9 @@ test('Billable report PDF: repeated headings, 140 rows, first and final data at 
   const data=execFileSync('pdftotext',['-layout',pdf,'-'],{encoding:'utf8'});
   const pageCount=Number(execFileSync('pdfinfo',[pdf],{encoding:'utf8'}).match(/Pages:\s+(\d+)/)[1]);
   for(const sample of ['Evidence item 001','Evidence item 140'])assert.ok(data.includes(sample));
-  assert.ok(pageCount>=3);assert.ok((data.match(/UTC \/ work date/g)||[]).length>=3);
+  assert.ok(pageCount>=3);assert.equal((data.match(/Work date/g)||[]).length,pageCount);
+  assert.equal(data.split('\f').slice(0,-1).filter(page=>page.trim()).length,pageCount);
+  assert.doesNotMatch(data,/\b(?:null|undefined)\b/i);
   console.log('Long Chromium PDF:',pageCount,'pages, 140 source rows, repeated table headings verified.');
  }finally{await browser?.close();if(srv.exitCode===null&&srv.signalCode===null){const done=once(srv,'close');srv.kill();await done;}}
 });
@@ -133,7 +135,7 @@ test('all twelve report selectors render with fictitious data; billing status is
   }
   await chooser.selectOption('Billing Statement');
   await p.locator('[name=reportStatus]').selectOption('overdue');
-  assert.ok(await p.locator('.print-sheet').getByText('No matching records.').isVisible());
+  assert.ok(await p.locator('.print-sheet').getByText('AL-011',{exact:true}).isVisible());
   assert.deepEqual(error,[]);
  }finally{await browser?.close();if(srv.exitCode===null&&srv.signalCode===null){const done=once(srv,'close');srv.kill();await done;}}
 });
