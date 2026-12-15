@@ -19,7 +19,7 @@ export function validateGapSchedule(schedule){
    throw Error('Choose workdays, a same-day start before the end, and a gap threshold from 15 to 240 minutes.');
  return schedule;
 }
-const projectPalette = ['#00d9f5','#82a9ff','#c991fb','#ffad83','#8ce5b6'];
+const projectPalette = ['var(--accent)','var(--chart-2)','var(--chart-3)','var(--warning)','var(--good)'];
 const isCanceled = row => row.canceled === true || row.cancelled === true || row.status === 'canceled' || row.status === 'cancelled' || row.status === 'void';
 const intervalsFor = row => row.intervals?.length ? row.intervals :
   row.startMs != null && row.endMs != null ? [{startMs:row.startMs,endMs:row.endMs}] : [];
@@ -284,7 +284,7 @@ export function renderCalendar({entries,projects,zone,selectedDay,span,gapSchedu
    // target instead of stretching them over neighboring clock times.
    if(short)item.replaceChildren(node('span',{class:'pb-cal-short-marker',title:summary,'aria-hidden':'true'}));
    const widthLanes=Math.min(laneLimit,block.lanes);
-   place(item,{'cal-top':px(block.startMs-day.startMs)+'px','cal-height':height+'px','cal-left':block.lane/widthLanes*100+'%','cal-width':100/widthLanes+'%','cal-color':p?.color??'#bac9df'});
+   place(item,{'cal-top':px(block.startMs-day.startMs)+'px','cal-height':height+'px','cal-left':block.lane/widthLanes*100+'%','cal-width':100/widthLanes+'%','cal-color':p?.color??'var(--muted)'});
    if(!short&&!block.clipped&&calendarEditEligible(x,{locked:blocked})){
     item.classList.add('pb-cal-movable');
     edit.addEventListener('pointerdown',event=>begin(event,block,item,lane,false));

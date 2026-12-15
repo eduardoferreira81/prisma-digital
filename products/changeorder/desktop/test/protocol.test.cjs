@@ -20,6 +20,7 @@ test('only the fixed private host is an allowed app URL', () => {
 test('bundled application and imports have expected mime and isolation headers', async () => {
   for (const [name, mime] of Object.entries({
     '': 'text/html; charset=UTF-8', 'theme.css': 'text/css; charset=UTF-8',
+    'theme-preference.js': 'text/javascript; charset=UTF-8',
     'app.mjs': 'text/javascript; charset=UTF-8', 'lib/storage.mjs': 'text/javascript; charset=UTF-8',
     'assets/icon-192.png': 'image/png'
   })) {

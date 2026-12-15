@@ -19,3 +19,20 @@
 
 ## Reprodução
 Definir PLAYWRIGHT_MODULE, CHROME_EXECUTABLE e caminhos para o código anterior. CO_PREVIOUS_WEB aponta para a pasta web da 1.1.0; PRISMA_LEGACY_STORAGE_FILE aponta para o web/lib/storage.mjs original da 1.0.1 e com o import relativo preservado. Ver tests/ para casos de domínio, interface e armazenamento. Suítes Chromium que iniciam servidor padrão precisam rodar em sequência (--test-concurrency=1). A suíte gráfica separada do executável Electron/Windows não entra na contagem Linux.
+
+## Aparência na candidata QA
+
+Settings & backup → Appearance → Color theme has System, Light and Dark.
+Switching updates the interface immediately and persists within the browser or
+Electron profile; the choice is not imported or exported in workspace backups.
+Light uses muted blue-gray work surfaces; Dark preserves Midnight Premium.
+Report/PDF documents retain a paper palette in both themes, while their controls
+follow the workspace. The Electron bridge sets themeSource only for its process;
+native system pickers can vary and must be verified on the disposable G7 account.
+
+Run `node --test tests/theme.e2e.cjs` with a local Chromium and
+`EVIDENCE_DIR` to reproduce the 12 screenshots. Also check the OS change in
+System, reopening the application, retained setting after upgrades and native
+dialogs in Windows. The source does not make a candidate EXE safe to launch in
+an existing account: ChangeOrder's desktop profile is appData/Prisma ChangeOrder.
+Use a distinct disposable Windows user or VM; do not use an existing profile.

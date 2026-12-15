@@ -302,6 +302,11 @@ function renderCostCatalog(data){
   return panel;
 }
 function renderSettings(root,{data}){
+  const appearance=window.changeOrderAppearance;
+  const theme=e('select',{id:'appearance-theme',onchange:event=>{
+    if(!appearance.set(event.target.value))notify('Theme changed for this session; this profile refused to save the preference.','error');
+  }},['system','light','dark'].map(mode=>e('option',{value:mode},{system:'System',light:'Light',dark:'Dark'}[mode])));
+  theme.value=appearance.mode;
   const last=data.settings.lastBackupAt;
   const age=last?Date.now()-Date.parse(last):Infinity;
   root.append(heading('Settings & backup','Manage your local workspace and keep a separate copy of your records.'));
@@ -350,6 +355,7 @@ function renderSettings(root,{data}){
     installPrompt=null;render();
   },'primary');
   root.append(e('div',{class:'settings-grid'},
+    e('section',{class:'panel'},e('h2',{},'Appearance'),e('div',{class:'field'},e('label',{for:'appearance-theme'},'Color theme'),theme,e('small',{},'System follows this device. Your choice stays in this profile. Printed and PDF documents remain paper-friendly.'))),
     e('section',{class:'panel'},e('h2',{},'Workspace'),form),
     renderDocumentBrandSettings(data,async next=>{
       await update(d=>{if(next)d.settings.documentBrand=next;else delete d.settings.documentBrand;});

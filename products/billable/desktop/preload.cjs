@@ -1,6 +1,10 @@
 'use strict';
 const { contextBridge, ipcRenderer } = require('electron');
 contextBridge.exposeInMainWorld('prismaDesktop', Object.freeze({
+  setAppearance: (mode) => {
+    if (mode !== 'light' && mode !== 'dark' && mode !== 'system') throw new TypeError('Invalid appearance mode.');
+    return ipcRenderer.invoke('prisma-billable:appearance', mode);
+  },
   readPowerEpoch: () => ipcRenderer.invoke('prisma-billable:read-power-epoch'),
   onPowerTransition: (cb) => {
     if(typeof cb!=='function')throw new TypeError('A callback is required.');

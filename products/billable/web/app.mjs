@@ -838,6 +838,14 @@ function addDatedRate(){
 function settings(){
  heading('Settings & Backup','The workspace is stored on this device. Keep a verified backup outside the app.');
  const d=state(), s=d.settings;
+ const appearance=globalThis.billableAppearance;
+ const theme=S('appearanceMode',[['system','System (device preference)'],['light','Light'],['dark','Dark']],appearance.mode);
+ theme.setAttribute('aria-label','Appearance theme');
+ const outcome=E('small',{'aria-live':'polite'});
+ theme.addEventListener('change',()=>{outcome.textContent=appearance.set(theme.value)
+  ? 'Appearance saved on this device.' : 'Appearance changed for this session; this device could not save it.';});
+ const appearancePanel=P('Appearance',F('Appearance theme',theme,
+  'Changes immediately. System follows this device; this preference is not stored in backups.'),outcome);
  const c=S('currency',['USD','CAD','GBP','EUR','AUD','NZD','BRL'].map(x=>[x,x]),s.currency);
  c.disabled=!!(d.entries.length||d.expenses.length||d.invoices.length||d.timer||d.rates.length||d.projects.length||d.clients.length||d.activities.length||d.scenarios.length);
  const logo=I('logo','file',null,{accept:'image/png'});let removeLogo=false;
@@ -892,7 +900,7 @@ function settings(){
  const type=S('kind',Object.keys(IMPORT_FIELDS).map(x=>[x,x]),'entries');type.setAttribute('aria-label','CSV export data type');
  const csv=P('CSV migration',E('p',{class:'muted'},'CSV imports are previewed, checked and committed together. Time rows without timestamps need a date and duration.'),E('div',{class:'row'},B('Import CSV',()=>csvWizard(),'primary'),type,B('Export migration CSV',()=>download(exportImportCsv(type.value,state()),'prisma-billable-'+type.value+'.csv'))));
  const auditPanel=P('Change history',d.audit.length?T(['When','Action','Record'],d.audit.slice(-40).reverse().map(x=>[x.at,x.action??x.type??'Change',x.ref??x.kind??'—']),'Local change history'):empty('No tracked edits.'));
- m.append(E('div',{class:'grid'},P('Workspace and document branding',form),E('div',{class:'stack'},backup,csv,P('Local privacy',E('p',{class:'muted'},'No account or telemetry. This version does not monitor applications or window titles. Ctrl+Shift+T starts or pauses the global timer.')))),
+ m.append(E('div',{class:'grid'},P('Workspace and document branding',form),E('div',{class:'stack'},appearancePanel,backup,csv,P('Local privacy',E('p',{class:'muted'},'No account or telemetry. This version does not monitor applications or window titles. Ctrl+Shift+T starts or pauses the global timer.')))),
  P('Dated rates',B('Add dated rate',()=>addDatedRate(),'primary'),d.rates.length?T(['Scope','Effective from','Billing / h','Cost / h'],d.rates.slice(-50).reverse().map(x=>[x.scope+(x.scopeId?' · '+name(x.scope==='activity'?'activities':x.scope+'s',x.scopeId):''),x.effectiveFrom,money(x.rateCents),money(x.costRateCents)]),'Rate schedules'):E('p',{class:'muted'},'No dated schedules. Defaults and explicit record overrides still work.')),auditPanel);
 }
 document.addEventListener('keydown',ev=>{
@@ -914,3 +922,5 @@ setInterval(()=>{if(saved&&!busy&&!demo&&saved.timer?.status==='running')change(
  recent=saved.entries.findLast(x=>x.projectId&&!saved.projects.find(p=>p.id===x.projectId)?.archived)??null;render();
  if(saved.timer?.status==='running')await change(async d=>{d.timer=checkpointTimer(d.timer,await timerNow());});
 }catch(err){m.replaceChildren(E('h1',{},'Workspace unavailable'),empty(err.message),B('Try opening again',()=>location.reload()));}})();
+
+addEventListener('billable-appearance-change',()=>{const theme=$('[name=appearanceMode]');if(theme)theme.value=globalThis.billableAppearance.mode;});

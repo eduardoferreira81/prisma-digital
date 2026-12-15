@@ -60,3 +60,17 @@ do not tell a user to bypass system or organization security.
    should remain, installer-owned files and shortcuts should be removed.
 5. Compare observations with the release coverage report and record failures
    separately; do not claim native success from Linux or Chromium tests.
+
+### Appearance QA
+
+Settings & Backup → Appearance switches Light, Dark, or System immediately.
+The selection belongs to the Billable profile/origin and is absent from
+workspace exports and backups. The PDF stylesheet stays print-oriented.
+The isolated Electron bridge synchronizes only its app-local nativeTheme;
+it does not write Windows settings.
+Run `node --test tests/theme-ui.e2e.cjs` from the product directory with
+Playwright installed; `EVIDENCE_DIR` enables light/dark screenshots. A native
+Windows rerun is still required to verify closing and reopening the packaged
+application, upgrading the previous QA candidate, OS preference changes,
+native file dialogs and window chrome, and 100%, 125%, and 150% DPI. Browser
+results do not prove SmartScreen, signing, or native installer behavior.

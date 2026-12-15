@@ -14,6 +14,7 @@ const ASSETS = Object.freeze({
   'lib/periods.mjs': 'text/javascript; charset=UTF-8',
   'lib/analytics.mjs': 'text/javascript; charset=UTF-8',
   'report.css': 'text/css; charset=UTF-8',
+  'theme.js': 'text/javascript; charset=UTF-8',
   'app.mjs': 'text/javascript; charset=UTF-8',
   'manifest.webmanifest': 'application/manifest+json',
   'assets/prisma-digital.png': 'image/png',

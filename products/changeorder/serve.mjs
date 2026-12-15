@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {extname} from 'node:path';
 const host='127.0.0.1', port=48731, address=`http://${host}:${port}`;
 const files=new Set([
- 'index.html','theme.css','directory.css','orders.css','report.css','app.mjs','manifest.webmanifest','sw.js',
+ 'index.html','theme.css','theme-preference.js','directory.css','orders.css','report.css','app.mjs','manifest.webmanifest','sw.js',
  'assets/prisma-digital.png','assets/icon-192.png','assets/icon-512.png',
  'lib/domain.mjs','lib/storage.mjs','lib/orders.mjs','lib/directory.mjs','lib/reports.mjs'
 ]);

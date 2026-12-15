@@ -4,12 +4,12 @@
 .co-report-toolbar{display:flex;align-items:end;flex-wrap:wrap;gap:12px;margin:0 0 10px}
 .co-report-field{display:grid;gap:5px;min-width:10rem;flex:1 1 13rem}
 .co-report-field span,.co-report-check{font-size:.9rem;font-weight:650}
-.co-report-field select{min-height:42px;width:100%;background:#142540;color:#f5f7fa;border:1px solid #476282;border-radius:8px;padding:.45rem .55rem}
+.co-report-field select{min-height:42px;width:100%;background:var(--input);color:var(--text);border:1px solid var(--line-strong);border-radius:8px;padding:.45rem .55rem}
 .co-report-select-slot:empty{display:none}
 .co-report-check{min-height:42px;display:inline-flex;align-items:center;gap:7px}
 .co-report-check[hidden]{display:none}
-.co-report-check input{width:17px;height:17px;accent-color:#00d9f5}
-.co-report-print{min-height:42px;background:#00d9f5;color:#081326;border:1px solid #00d9f5;border-radius:8px;padding:0 .9rem;font-weight:750;cursor:pointer}
+.co-report-check input{width:17px;height:17px;accent-color:var(--accent)}
+.co-report-print{min-height:42px;background:var(--accent);color:var(--on-action);border:1px solid var(--accent);border-radius:8px;padding:0 .9rem;font-weight:750;cursor:pointer}
 .co-report-help{font-size:.85rem;opacity:.9;margin:0 0 13px}
 .co-report-sheet{width:min(100%,1120px);margin-inline:auto;box-sizing:border-box;padding:clamp(14px,5vw,48px);background:#fff;color:var(--co-r-ink);border-radius:12px;line-height:1.42;font:normal 14px/1.42 system-ui, -apple-system,Segoe UI,sans-serif;overflow-wrap:anywhere;box-shadow:0 4px 20px #0002}
 .co-report-document-header{display:flex;align-items:center;gap:18px;padding-bottom:16px;border-bottom:2px solid #168bb7}
@@ -66,7 +66,7 @@
 .co-report-contact{margin:.15rem 0;color:var(--co-r-muted);font-size:.8rem;white-space:pre-line}
 .co-report-logo--buyer{width:clamp(64px,18vw,120px);height:68px}
 .co-report-brand-sample{display:block;inline-size:110px;block-size:68px;object-fit:contain;background:#fff;border-radius:6px;margin:.5rem 0}
-.co-report-photo-picker{margin:0 0 14px;padding:.6rem .8rem;border:1px solid #476282;border-radius:8px;background:#142540}
+.co-report-photo-picker{margin:0 0 14px;padding:.6rem .8rem;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface)}
 .co-report-photo-picker[hidden]{display:none}
 .co-report-photo-picker summary{cursor:pointer;font-weight:700}
 .co-report-photo-options{margin:.65rem 0 0;min-width:0;border:0;padding:0}

@@ -5,6 +5,7 @@ const backup=(mode,password)=>invoke('backup',mode,password);
 const pickBackup=(mode,password)=>invoke('preview',mode,password);
 const restore=(mode,token,rev,password)=>invoke('restore',mode,token,rev,password);
 contextBridge.exposeInMainWorld('fieldops',Object.freeze({
+ themeGet:()=>invoke('theme-get'),themeSet:mode=>invoke('theme-set',mode),
  load:mode=>invoke('load',mode),
  save:(mode,state,expectedRevision)=>invoke('save',mode,state,expectedRevision),
  selectAttachment:()=>invoke('attachment'),

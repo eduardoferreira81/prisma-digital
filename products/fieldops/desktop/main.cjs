@@ -1,14 +1,15 @@
 'use strict';
 const path=require('node:path');
+const {readFileSync}=require('node:fs');
 const crypto=require('node:crypto');
-const {app,BrowserWindow,Menu,protocol,session,ipcMain,dialog,Notification,Tray}=require('electron');
+const {app,BrowserWindow,Menu,protocol,session,ipcMain,dialog,Notification,Tray,nativeTheme}=require('electron');
 const {appURL,bundle,HOME,isAppDocument}=require('./protocol.cjs');
 const {WorkspaceStore,atomicWrite,readBounded,validateAttachment,filenames,mimeFor,MAX_BACKUP,MAX_ATTACHMENT}=require('./storage.cjs');
 const {buildLocalAlertNotifier,buildTrayAlerts}=require('./notifications-030.cjs');
 const {collectLocalAlerts}=require('./validators.cjs');
 const NAME='Prisma FieldOps 0.4.1 QA';
 const APP_ID='digital.prisma.fieldops.qa041';
-const WEB=app.isPackaged ? path.join(process.resourcesPath,'web') : path.resolve(__dirname,'..');
+const WEB=app.isPackaged ? path.join(app.getAppPath(),'build','web') : path.resolve(__dirname,'..');
 const modeAllowed=mode=>{if(!['live','demo'].includes(mode)) throw new Error('Choose a valid workspace.');};
 app.setName(NAME);
 app.setAppUserModelId(APP_ID);
@@ -22,6 +23,16 @@ app.commandLine.appendSwitch('disable-component-update');
 app.commandLine.appendSwitch('no-pings');
 protocol.registerSchemesAsPrivileged([{scheme:'prisma-fieldops',privileges:{standard:true,secure:true,supportFetchAPI:true}}]);
 const store=new WorkspaceStore(profile.workspaces);
+const appearancePath=path.join(profile.root,'appearance-v1.txt');
+const themeModes=new Set(['light','dark','system']);
+let selectedTheme='system';
+async function loadAppearance(){
+ try{
+  const stored=(await readBounded(appearancePath,16)).toString('utf8');
+  if(themeModes.has(stored)) selectedTheme=stored;
+ }catch{/* A missing or unreadable preference leaves the system default. */}
+ nativeTheme.themeSource=selectedTheme;
+}
 let win=null;
 let gated=false;
 let active=0;
@@ -61,11 +72,17 @@ async function pick(w,title,extensions) {
 let alertMode=null,modeEpoch=0;
 const notifyLocal=buildLocalAlertNotifier({Notification,loadWorkspace:mode=>store.load(mode),
  acceptsWindow:w=>w===win&&alertMode==='live',hasDue:(s,day)=>collectLocalAlerts(s,day,0).rows.length>0});
-const trayAlerts=buildTrayAlerts({Tray,Menu,iconPath:path.join(WEB,'assets','prisma-digital-original.png'),notify:notifyLocal,quit:()=>app.quit()});
+const trayAlerts=buildTrayAlerts({Tray,Menu,iconPath:nativeImage.createFromBuffer(readFileSync(path.join(WEB,'assets','prisma-digital-original.png'))),notify:notifyLocal,quit:()=>app.quit()});
 guarded('load',async(w,mode)=>{
  const epoch=++modeEpoch;alertMode=null;trayAlerts.sync(w,null,null);
  const res=await store.load(mode);if(epoch===modeEpoch){alertMode=mode;trayAlerts.sync(w,mode,res?.state);}return res;
 });
+guarded('theme-get',()=>selectedTheme);
+guarded('theme-set',async(_w,mode)=>{
+ if(!themeModes.has(mode))throw new Error('Choose a supported appearance.');
+ await atomicWrite(appearancePath,Buffer.from(mode,'utf8'));
+ selectedTheme=mode;nativeTheme.themeSource=mode;return selectedTheme;
+},{exclusive:true});
 guarded('alerts-notice',w=>notifyLocal(w));
 guarded('save',async(w,mode,state,rev)=>{const res=await store.save(mode,state,rev);if(w===win&&mode===alertMode)trayAlerts.sync(w,mode,state);return res;});
 guarded('attachment',async(w)=>{
@@ -111,7 +128,7 @@ guarded('print',(w)=>new Promise((resolve,reject)=>w.webContents.print({silent:f
 function makeWindow(partition) {
  win=new BrowserWindow({
   title:NAME,width:1440,height:920,minWidth:800,minHeight:520,show:false,autoHideMenuBar:true,
-  backgroundColor:'#091224',icon:path.join(WEB,'assets','prisma-digital-original.png'),
+  backgroundColor:nativeTheme.shouldUseDarkColors?'#0a1220':'#edf3f7',icon:path.join(WEB,'assets','prisma-digital-original.png'),
   webPreferences:{session:partition,preload:path.join(__dirname,'preload.cjs'),contextIsolation:true,sandbox:true,nodeIntegration:false,webSecurity:true,devTools:false,webviewTag:false,spellcheck:false}
  });
  const w=win;
@@ -145,6 +162,7 @@ else {
   ses.on('will-download',e=>e.preventDefault());
   Menu.setApplicationMenu(menu());
   await store.purgeStages();
+  await loadAppearance();
   await makeWindow(ses);
  }).catch(()=>{
   allowingClose=true;

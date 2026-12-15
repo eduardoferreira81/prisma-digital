@@ -12,15 +12,15 @@
 .dispatch-hour{position:absolute;left:0;right:0;border-top:1px solid var(--line);z-index:2;color:var(--muted);font-size:.64rem;pointer-events:none}
 .dispatch-hour span{display:block;padding:2px 0 0 4px;width:55px}
 .dispatch-band{position:absolute;left:57px;right:2px;pointer-events:none}
-.dispatch-band.working{background:#1c3c3f}
-.dispatch-band.leave{background:repeating-linear-gradient(-45deg,#563d53 0,#563d53 3px,#352b42 3px,#352b42 7px)}
-.dispatch-visit{z-index:3;position:absolute;min-height:10px;padding:0 3px;border:1px solid #4c7d98;border-inline-start:3px solid var(--aqua);background:#17354a;color:var(--ink);border-radius:3px;text-align:left;overflow:hidden;font-size:.75rem;line-height:1.06}
+.dispatch-band.working{background:var(--success-surface)}
+.dispatch-band.leave{background:repeating-linear-gradient(-45deg,var(--alert-line) 0,var(--alert-line) 3px,var(--warn-surface) 3px,var(--warn-surface) 7px)}
+.dispatch-visit{z-index:3;position:absolute;min-height:10px;padding:0 3px;border:1px solid var(--accent-line);border-inline-start:3px solid var(--aqua);background:var(--highlight);color:var(--ink);border-radius:3px;text-align:left;overflow:hidden;font-size:.75rem;line-height:1.06}
 .dispatch-visit strong,.dispatch-visit span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dispatch-visit span{opacity:.86;font-size:.69rem}
 .dispatch-visit:focus-visible{z-index:4;outline:2px solid var(--cyan);outline-offset:-1px}
-.dispatch-visit:hover{background:#1d485e}
-.dispatch-visit.conflict{border-color:var(--warn);background:#532e3c}
-.dispatch-visit.closed{background:#263446;border-inline-start-color:#828daa}
+.dispatch-visit:hover{background:var(--visit-hover)}
+.dispatch-visit.conflict{border-color:var(--warn);background:var(--danger-surface)}
+.dispatch-visit.closed{background:var(--neutral-surface);border-inline-start-color:var(--neutral-line)}
 
 .week-dispatch-toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:0 0 10px}
 .week-dispatch-toolbar strong{font-size:.88rem;margin-left:.4rem}
@@ -33,19 +33,19 @@
 .week-dispatch thead th{background:var(--panel);padding:8px 5px}
 .week-dispatch tbody th span{display:block;overflow-wrap:anywhere;font-size:.78rem}
 .week-dispatch tbody th small,.week-today{display:block;font-size:.68rem;color:var(--cyan);font-weight:500}
-.week-dispatch td.today,.week-dispatch thead th.today{background:#172f46}
+.week-dispatch td.today,.week-dispatch thead th.today{background:var(--tile)}
 .week-dispatch-cell.over{box-shadow:inset 0 0 0 2px var(--cyan)}
 .week-load,.week-empty{display:block;font-size:.65rem;color:var(--muted);margin:1px 1px 3px}
 .week-load.excess{color:var(--warn)}
 .week-empty{text-align:center;opacity:.7}
-.week-dispatch-card{display:block;width:100%;padding:4px 3px;margin:0 0 3px;background:#17354a;color:var(--ink);border:1px solid #4c7d98;border-inline-start:2px solid var(--aqua);border-radius:4px;text-align:start;line-height:1.16}
+.week-dispatch-card{display:block;width:100%;padding:4px 3px;margin:0 0 3px;background:var(--highlight);color:var(--ink);border:1px solid var(--accent-line);border-inline-start:2px solid var(--aqua);border-radius:4px;text-align:start;line-height:1.16}
 .week-dispatch-card strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.72rem}
 .week-dispatch-card span{display:block;color:var(--muted);font-size:.63rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .week-dispatch-card b{display:block;color:var(--warn);font-size:.61rem}
-.week-dispatch-card:hover{background:#204b62}
+.week-dispatch-card:hover{background:var(--visit-selected)}
 .week-dispatch-card:focus-visible{outline-offset:-2px}
-.week-dispatch-card.conflict{border-color:var(--warn);background:#532e3c}
-.week-dispatch-card.completed:not(.conflict){border-inline-start-color:#828daa;background:#263446}
+.week-dispatch-card.conflict{border-color:var(--warn);background:var(--danger-surface)}
+.week-dispatch-card.completed:not(.conflict){border-inline-start-color:var(--neutral-line);background:var(--neutral-surface)}
 .week-dispatch-cell details summary{font-size:.68rem;color:var(--cyan);cursor:pointer;margin-bottom:4px}
 .week-dispatch-card strong{display:-webkit-box;white-space:normal;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
 .dispatch-pagination{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0 8px;color:var(--muted)}

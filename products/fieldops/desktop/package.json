@@ -24,6 +24,7 @@
     },
     "files": [
       "main.cjs",
+      "build/web/**",
       "qa-profile.cjs",
       "validators.cjs",
       "notifications-030.cjs",
@@ -34,10 +35,6 @@
       "!node_modules/**"
     ],
     "extraResources": [
-      {
-        "from": "build/web",
-        "to": "web"
-      },
       {
         "from": "THIRD-PARTY-NOTICES.txt",
         "to": "THIRD-PARTY-NOTICES.txt"

@@ -3,7 +3,7 @@
 const path = require('node:path');
 const { mkdirSync } = require('node:fs');
 const { writeFile } = require('node:fs/promises');
-const { app, BrowserWindow, dialog, ipcMain, Menu, protocol, session } = require('electron');
+const { app, BrowserWindow, dialog, ipcMain, Menu, nativeTheme, protocol, session } = require('electron');
 const { HOME, isAppUrl, isAppDocument, isDownloadUrl, makeBundleHandler } = require('./protocol.cjs');
 
 const NAME = 'Prisma ChangeOrder';
@@ -57,7 +57,7 @@ function createWindow() {
     webviewTag: false
   };
   win = new BrowserWindow({
-    title: NAME, backgroundColor: '#081326', icon: path.join(WEB, 'assets', 'icon-192.png'),
+    title: NAME, backgroundColor: nativeTheme.shouldUseDarkColors ? '#081326' : '#edf2f6', icon: path.join(WEB, 'assets', 'icon-192.png'),
     width: 1440, height: 920, minWidth: 680, minHeight: 440, show: false, autoHideMenuBar: true,
     webPreferences: wcPreference
   });
@@ -82,6 +82,17 @@ function createWindow() {
     }
   });
 }
+
+ipcMain.handle('prisma:apply-theme', (event, mode) => {
+  const contents = win?.webContents;
+  const frame = event.senderFrame;
+  if (!contents || event.sender !== contents || !frame || frame !== contents.mainFrame || !isAppDocument(frame.url))
+    throw new Error('Appearance changes are not permitted from this page.');
+  if (!['system', 'light', 'dark'].includes(mode)) throw new TypeError('Invalid appearance preference.');
+  // This changes Electron's appearance for this app process only.
+  nativeTheme.themeSource = mode;
+  win.setBackgroundColor(nativeTheme.shouldUseDarkColors ? '#081326' : '#edf2f6');
+});
 
 ipcMain.handle('prisma:save-report-pdf', async (event, landscape) => {
   const current = win;

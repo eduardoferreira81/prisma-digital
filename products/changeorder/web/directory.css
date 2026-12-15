@@ -26,7 +26,7 @@
 .dir-primary:hover:not(:disabled){filter:brightness(1.12)}
 .dir-warn{border-color:var(--danger);color:var(--danger)}
 .dir-modal{width:min(96vw,45rem);max-height:90vh;padding:0;outline:none;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:1rem}
-.dir-modal::backdrop{background:rgba(2,8,18,.78)}
+.dir-modal::backdrop{background:var(--backdrop)}
 .dir-modal-inner{padding:clamp(.9rem,3vw,1.4rem);display:grid;gap:.85rem}
 .dir-modal-head h2,.dir-modal-inner h3,.dir-record-title{overflow-wrap:anywhere;margin:0}
 .dir-modal-actions{justify-content:flex-end;flex-wrap:wrap;gap:.5rem}

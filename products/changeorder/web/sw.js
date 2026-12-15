@@ -1,8 +1,8 @@
 /* Release: increment APP_VERSION with every change to the offline bundle. */
-const APP_VERSION='1.1.1';
+const APP_VERSION='1.1.1-theme-qa.1';
 const CACHE_PREFIX='prisma-changeorder:';
 const CACHE=CACHE_PREFIX+APP_VERSION;
-const FILES=['./','index.html','theme.css','directory.css','orders.css','report.css','app.mjs','manifest.webmanifest','assets/prisma-digital.png','assets/icon-192.png','assets/icon-512.png','lib/domain.mjs','lib/storage.mjs','lib/orders.mjs','lib/directory.mjs','lib/reports.mjs'];
+const FILES=['./','index.html','theme.css','theme-preference.js','directory.css','orders.css','report.css','app.mjs','manifest.webmanifest','assets/prisma-digital.png','assets/icon-192.png','assets/icon-512.png','lib/domain.mjs','lib/storage.mjs','lib/orders.mjs','lib/directory.mjs','lib/reports.mjs'];
 const approved=new Set(FILES.map(x=>new URL(x,self.registration.scope).href));
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);

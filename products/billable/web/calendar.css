@@ -3,7 +3,7 @@
 .pb-cal-toolbar input{width:auto}
 .pb-cal-range{min-width:8rem;text-align:center}
 .pb-cal-toolbar button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
-.pb-cal-scroll{max-height:clamp(320px,64vh,720px);overflow:auto;scrollbar-gutter:stable;overscroll-behavior:contain;border:1px solid var(--line);border-radius:9px;background:#0c182b}
+.pb-cal-scroll{max-height:clamp(320px,64vh,720px);overflow:auto;scrollbar-gutter:stable;overscroll-behavior:contain;border:1px solid var(--line);border-radius:9px;background:var(--chrome)}
 .pb-cal-sheet{display:grid;align-items:start}
 .pb-cal-day{grid-template-columns:minmax(230px,1fr)}
 .pb-cal-week{grid-template-columns:repeat(7,minmax(134px,1fr))}
@@ -14,7 +14,7 @@
 .pb-cal-slots{position:relative;height:var(--cal-day-height);cursor:crosshair}
 .pb-cal-tick,.pb-cal-gap,.pb-cal-event{position:absolute;top:var(--cal-top)}
 .pb-cal-tick{inset-inline:0;width:100%;border-top:1px solid var(--line);padding:2px 5px;font:500 .71rem/1.4 system-ui;color:var(--muted);font-variant-numeric:tabular-nums;pointer-events:none}
-.pb-cal-gap{inset-inline:38px 1px;min-height:1px;height:var(--cal-height);border:1px dashed #405878;border-radius:3px;background:#14254045;pointer-events:none}
+.pb-cal-gap{inset-inline:38px 1px;min-height:1px;height:var(--cal-height);border:1px dashed var(--gap-line);border-radius:3px;background:var(--gap-fill);pointer-events:none}
 .pb-cal-events{position:absolute;inset:0 0 0 39px;pointer-events:none}
 .pb-cal-event{pointer-events:auto;left:var(--cal-left);width:calc(var(--cal-width) - 2px);height:var(--cal-height);transform:translate(var(--cal-shift-x,0px),var(--cal-shift-y,0px));z-index:2}
 .pb-cal-event:focus-within,.pb-cal-event:hover{z-index:3}

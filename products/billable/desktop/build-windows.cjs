@@ -18,7 +18,7 @@ if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error('Version must contain exac
 
 const WINDOW_ZIP = 'electron-v45.7.0-win32-x64.zip';
 const WINDOW_SHA256 = '911cf1d9f6f0af55971f53a3e316b5c22706eaba6c54095f976446932c3cfd82';
-const REQUIRED = ['index.html','style.css','excellence.css','calendar.css','print.css','lib/periods.mjs','lib/analytics.mjs','lib/calendar.mjs','lib/demo.mjs','app.mjs','assets/prisma-digital.png','lib/time.mjs','lib/finance.mjs','lib/storage.mjs','lib/backup-crypto.mjs'];
+const REQUIRED = ['theme.js','index.html','style.css','excellence.css','calendar.css','print.css','lib/periods.mjs','lib/analytics.mjs','lib/calendar.mjs','lib/demo.mjs','app.mjs','assets/prisma-digital.png','lib/time.mjs','lib/finance.mjs','lib/storage.mjs','lib/backup-crypto.mjs'];
 async function verifyRuntime(zip) {
   const dir = path.dirname(zip);
   const checksumList = fs.readFileSync(path.join(dir,'SHASUMS256.txt'),'utf8');

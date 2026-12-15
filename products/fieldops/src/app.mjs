@@ -1,3 +1,4 @@
+import {getTheme,setTheme,initTheme} from './theme.mjs';
 import {parseMinor,editMinor,formatMinor} from './domain/currency-030.mjs';
 import {maybeNotifyAlerts030} from './alerts-030.mjs';
 import {builderAction} from './report-builder-030.mjs';
@@ -41,7 +42,7 @@ function render(keepSearch=false){
  $('scope').textContent=(desktop?'Desktop integration QA · ':'Browser integration QA · ')+state.settings.zone+' · '+state.settings.currency;
  $('demo-mode').textContent=ui.mode==='demo'?'Back to live workspace':'Open demo';
  $('navigation').innerHTML=groups.map(([title,entries])=>'<section class="navgroup"><h2>'+esc(title)+'</h2>'+entries.map(([k,l,icon])=>'<button class="navitem" type="button" data-act="page:'+k+'"'+(ui.page===k?' aria-current="page"':'')+'><span class="navglyph" aria-hidden="true">'+icon+'</span>'+l+'</button>').join('')+'</section>').join('');
- try{main.innerHTML=renderPage(state,ui);enhanceTimeline(main);void maybeNotifyAlerts030(state,ui,desktop,fmtDate(state.settings.zone))}catch(e){main.innerHTML='<div class="empty"><strong>Unable to show this view</strong>'+esc(e.message)+'</div>';}
+ try{main.innerHTML=renderPage(state,ui);if($('appearance-theme'))$('appearance-theme').value=getTheme();enhanceTimeline(main);void maybeNotifyAlerts030(state,ui,desktop,fmtDate(state.settings.zone))}catch(e){main.innerHTML='<div class="empty"><strong>Unable to show this view</strong>'+esc(e.message)+'</div>';}
  if(keepSearch){const inp=$('quick-search');if(inp){inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length)}}
 }
 function navigate(page,filters={}){if(!labels[page])throw new Error('Unknown workspace page.');const oldDate=ui.date;ui={page,mode:ui.mode,search:'',date:oldDate,...filters};render();main.focus({preventScroll:true});scrollTo(0,0);}
@@ -541,7 +542,8 @@ document.addEventListener('input',e=>{if(e.target.id==='quick-search'){ui.search
  if(e.target.id==='csv-text'&&mod?.kind==='csv'){mod.preview=null;d.querySelector('[data-act="csv-commit"]').disabled=true;}
 });
 document.addEventListener('change',async e=>{
- const el=e.target,k=el.dataset.filter;if(k){if(k==='rbTemplate'){for(const key of ['rbFrom','rbTo','rbCustomer','rbJob','rbVendor','rbStorage'])delete ui[key];}else if(k==='rbCustomer')delete ui.rbJob;if(ui.page==='schedule')ui.dispatchPages=undefined;if(k==='jobStatus')ui.jobsPage=1;ui[k]=el.value;render();const control=main.querySelector('[data-filter="'+k+'"]');control?.focus();return;}
+ const el=e.target;if(el.id==='appearance-theme'){if(!await setTheme(el.value)){el.value=getTheme();message('Appearance could not be saved.',true);}return;}
+ const k=el.dataset.filter;if(k){if(k==='rbTemplate'){for(const key of ['rbFrom','rbTo','rbCustomer','rbJob','rbVendor','rbStorage'])delete ui[key];}else if(k==='rbCustomer')delete ui.rbJob;if(ui.page==='schedule')ui.dispatchPages=undefined;if(k==='jobStatus')ui.jobsPage=1;ui[k]=el.value;render();const control=main.querySelector('[data-filter="'+k+'"]');control?.focus();return;}
  if(el.name==='templateId'||el.name==='jobId')dynamicFields();
  if(el.id==='csv-file'&&el.files?.[0]){if(el.files[0].size>2000000){message('Use a CSV no larger than 2 MB.',true);return;} $('csv-text').value=await el.files[0].text();mod.preview=null;mod.mapping=null;d.querySelector('[data-act="csv-commit"]').disabled=true;}
  if(el.dataset.map&&mod?.kind==='csv'){if(el.value==='')delete mod.mapping[el.dataset.map];else mod.mapping[el.dataset.map]=Number(el.value);showCsvPreview(true);}
@@ -586,4 +588,4 @@ const c=e.target.closest('[data-week-dispatch],[data-dispatch-lane],[data-day]')
  try{await change('visit.move',{id:v.id,start:c.dataset.day+localStamp(state.settings.zone,v.start).slice(10),local:true,zone:state.settings.zone});}
  catch(e){message(e.message,true);}
 });
-openMode('live').catch(e=>{message(e.message,true);render();});
+initTheme().then(()=>openMode('live')).catch(e=>{message(e.message,true);render();});

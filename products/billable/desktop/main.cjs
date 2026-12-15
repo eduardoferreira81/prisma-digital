@@ -3,7 +3,7 @@
 const path = require('node:path');
 const { mkdirSync } = require('node:fs');
 const { writeFile } = require('node:fs/promises');
-const { app, BrowserWindow, dialog, ipcMain, Menu, protocol, session, powerMonitor } = require('electron');
+const { app, BrowserWindow, dialog, ipcMain, Menu, nativeTheme, protocol, session, powerMonitor } = require('electron');
 const { HOME, isAppUrl, isAppDocument, isDownloadUrl, makeBundleHandler } = require('./protocol.cjs');
 
 const NAME = 'Prisma Billable';
@@ -88,6 +88,15 @@ function markPowerTransition(){
   powerEpoch++;
   if(win&&!win.isDestroyed())win.webContents.send('prisma-billable:power-transition',powerEpoch);
 }
+// Electron application preference only; never modify the OS or its registry.
+ipcMain.handle('prisma-billable:appearance', (event, mode) => {
+  const contents = win?.webContents, frame = event.senderFrame;
+  if (!contents || event.sender !== contents || !frame || frame !== contents.mainFrame || !isAppDocument(frame.url))
+    throw new Error('Appearance is not available to this page.');
+  if (mode !== 'light' && mode !== 'dark' && mode !== 'system')
+    throw new TypeError('Invalid appearance mode.');
+  nativeTheme.themeSource = mode;
+});
 ipcMain.handle('prisma-billable:read-power-epoch',event=>{
   const contents=win?.webContents, frame=event.senderFrame;
   if(!contents||event.sender!==contents||!frame||frame!==contents.mainFrame||!isAppDocument(frame.url))throw new Error('Power status is not available to this page.');

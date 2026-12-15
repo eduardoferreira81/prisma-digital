@@ -11,13 +11,13 @@
 .ana-choices li{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:600px;border-bottom:1px solid var(--line);padding:8px 0}
 .ana-history{width:min(100%,730px);display:block}
 .ana-history text{fill:var(--muted);font-family:inherit;font-size:9px}
-.ana-history .ana-baseline{stroke:#81a0c0}
+.ana-history .ana-baseline{stroke:var(--chart-grid)}
 .ana-history .ana-axis{stroke:var(--line)}
-.ana-history .ana-latest{fill:#51d8ef}
-.ana-history .ana-earlier{fill:#bda8ff;stroke:#faf3ff;stroke-dasharray:2 2}
+.ana-history .ana-latest{fill:var(--aqua)}
+.ana-history .ana-earlier{fill:var(--chart-brand);stroke:var(--chart-edge);stroke-dasharray:2 2}
 .ana-chart-legend{display:flex;gap:16px;flex-wrap:wrap}
-.ana-chart-legend span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:5px;background:#51d8ef}
-.ana-chart-legend span+span::before{background:#bda8ff;border:1px dashed #faf3ff}
+.ana-chart-legend span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:5px;background:var(--aqua)}
+.ana-chart-legend span+span::before{background:var(--chart-brand);border:1px dashed var(--chart-edge)}
 .dash-supplement-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}
 .dash-supplement-grid .metric{min-height:75px}
 @media(max-width:1070px){.ana-overview,.dash-supplement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -9,6 +9,7 @@ const ASSETS = Object.freeze({
   'directory.css': 'text/css; charset=UTF-8',
   'orders.css': 'text/css; charset=UTF-8',
   'report.css': 'text/css; charset=UTF-8',
+  'theme-preference.js': 'text/javascript; charset=UTF-8',
   'app.mjs': 'text/javascript; charset=UTF-8',
   'manifest.webmanifest': 'application/manifest+json',
   'assets/prisma-digital.png': 'image/png',
