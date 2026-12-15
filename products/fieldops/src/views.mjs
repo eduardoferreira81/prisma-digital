@@ -338,7 +338,15 @@ export function details(s,key,id){
    actions=act(button('form:job-transition','Change status',id),button('form:job-correct','Correct job',id),button('form:job-checklist','Checklist',id),button('form:expense','Add cost',id),button('confirm:cost.complete','Mark cost review complete',id),!['completed','billed','cancelled'].includes(row.status)&&button('form:visit','Schedule visit',id),row.status==='in_progress'&&button('form:job-complete','Record completion',id),row.status==='completed'&&button('form:invoice','Record bill',id));
    break;
  }
- case 'customers':more=line(table(['Location','Address','Actions'],s.locations.filter(l=>l.customerId===id).map(l=>[text(l.name),text(l.address),button('detail:locations','Open',l.id)])),'Locations')+line(table(['Contact','Email','Phone'],(row.contacts??[]).map(x=>[text(x.name),text(x.email),text(x.phone)])),'Contacts');break;
+ case 'catalog':
+   list('Type',nice(row.kind));list('SKU',row.sku);list('Unit',row.unit);list('Category',row.category);
+   list('Unit cost',money(row.costCents));list('Selling price',money(row.priceCents));
+   list('Low-stock threshold',row.minimum);list('Estimated minutes',row.estimatedMinutes);
+   actions=button('form:catalog-edit','Edit catalog item',id);break;
+ case 'customers':
+   list('Type',nice(row.kind));list('Billing address',row.billingAddress);
+   if(!row.archivedAt)actions=button('form:customer-edit','Edit customer',id);
+   more=line(table(['Location','Address','Actions'],s.locations.filter(l=>l.customerId===id).map(l=>[text(l.name),text(l.address),button('detail:locations','Open',l.id)])),'Locations')+line(table(['Contact','Email','Phone'],(row.contacts??[]).map(x=>[text(x.name),text(x.email),text(x.phone)])),'Contacts');break;
  case 'estimates':more=(row.quote?note(row.quoteSelection?'Accepted: '+quoteGroups(row.quote).map(g=>g.label+': '+g.options.find(o=>row.quoteSelection.options.includes(o.id)).label).join(' · '):'Base scope only below; compare options for customer totals.'):'')+line(table(['Line','Quantity','Unit price','Unit cost'],(row.lines??[]).map(x=>[text(x.description),text(x.quantity),amt(x.unitPriceCents),amt(x.unitCostCents)])),'Line items')+line(render([['Subtotal',amt(row.subtotalCents)],['Tax (entered rate)',amt(row.taxCents)],['Customer total',amt(row.totalCents)],['Recorded revisions',text(row.revisions?.length??0)]]),'Estimate totals');actions=(!row.quote||row.status!=='draft')?button('print-estimate','PDF / print',id):button('quote-accept','Compare & select',id);break;
  case 'inspections':actions=button('print-inspection','PDF / print',id);more=line(table(['Answer','Value'],inspectionVisibleFields(row.templateFields??[],row.values).map(f=>{let v=row.values?.[f.key];return [text(f.label),text(Array.isArray(v)?v.length+' attachment(s)':v)]})),'Inspection answers');break;
  case 'assets':more=line(table(['Work order','Status','Open'],s.jobs.filter(j=>j.assetId===id).map(j=>[text(j.title),badge(j.status),button('detail:jobs','Open',j.id)])),'Service history');break;

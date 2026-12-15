@@ -93,7 +93,7 @@ function modalClose(){
 }
 d.addEventListener('cancel',()=>{mod=null;});
 const record=(table,id)=>state[table]?.find(x=>x.id===id);
-const tables={contact:'customers',archive:'customers',location:'customers','request-status':'requests','convert-request-job':'requests','convert-request-estimate':'requests',revision:'estimates','job-transition':'jobs','job-correct':'jobs','job-complete':'jobs','job-checklist':'jobs','team-timeoff':'team',plan:'assets','plan-generate':'plans','plan-exception':'plans',stock:'catalog','cost-reverse':'costs',receipt:'invoices',credit:'invoices',reverse:'receipts','template-revise':'templates'};
+const tables={'customer-edit':'customers','catalog-edit':'catalog',contact:'customers',archive:'customers',location:'customers','request-status':'requests','convert-request-job':'requests','convert-request-estimate':'requests',revision:'estimates','job-transition':'jobs','job-correct':'jobs','job-complete':'jobs','job-checklist':'jobs','team-timeoff':'team',plan:'assets','plan-generate':'plans','plan-exception':'plans',stock:'catalog','cost-reverse':'costs',receipt:'invoices',credit:'invoices',reverse:'receipts','template-revise':'templates'};
 function renderForm(p){
  const groups=p.rowGroups??[];
  const rowArea=groups.map(g=>'<fieldset class="editable-lines" data-lines="'+esc(g.key)+'"><legend>'+esc(g.label)+'</legend><div data-list></div><button type="button" class="button" data-add-row>'+esc(g.addLabel??'Add line')+'</button></fieldset>').join('');
