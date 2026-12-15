@@ -1,9 +1,9 @@
-# Relatório parcial de preparação e validação Windows — Prisma Digital
+# Relatório de preparação e validação Windows — Prisma Digital
 
-**Data:** 14/12/2026 (America/Sao_Paulo)  
+**Consolidação:** 14/12/2026 às 22:33 (America/Sao_Paulo)
 **Ambiente:** Dell G7 7588; Windows 10 Home Single Language 22H2, build 19045, x64.  
 **Fonte auditada:** `eduardoferreira81/prisma-digital`, commit `cd4862141f2fd37cea56437894bfe4c7df807241`.  
-**Escopo:** preparação, integridade, testes automatizados, compilação e inspeção estática. A edição inclui instalação e inspeção visual parcial do FieldOps 0.4.1 QA, com evidências guardadas localmente. A matriz distingue testes executados, bloqueados e ainda não executados; esta não é homologação completa.
+**Escopo:** preparação, integridade, testes automatizados, compilação, instalação, interface, planilhas, documentos e análise de segurança. A matriz distingue testes executados, bloqueados e ainda não executados. A homologação integral permanece aberta nas condições descritas no resumo.
 
 ## Resumo do ambiente
 
@@ -26,7 +26,7 @@ O repositório público não lista releases publicados na página [GitHub Releas
 - The Small Contractor's Profit Handbook 0.4.1 (release candidate).
 - Maker Profit Kit 1.0 e planilha auxiliar de preço/break-even.
 
-SHA-256 de Electron 45.7.0 x64 conferido contra o manifesto oficial e o pin do build: `911cf1d9f6f0af55971f53a3e316b5c22706eaba6c54095f976446932c3cfd82`. Installers locais foram gerados a partir da cópia em QA e permanecem sem assinatura Authenticode. O instalador FieldOps foi executado no ambiente de QA após autorização do usuário; ChangeOrder e Billable continuam sem instalação visual.
+SHA-256 de Electron 45.7.0 x64 conferido contra o manifesto oficial e o pin do build: `911cf1d9f6f0af55971f53a3e316b5c22706eaba6c54095f976446932c3cfd82`. Instaladores locais foram gerados a partir da cópia em QA e permanecem sem assinatura Authenticode. FieldOps foi instalado pela interface. ChangeOrder e Billable foram instalados por linha de comando e executados no Windows. Os resultados posteriores registram também a correção e o novo teste do ChangeOrder.
 
 Auditoria de manifestos do repositório: 182 arquivos correspondem no caminho declarado; seis ativos correspondem ao hash, mas estão sob `Releases/0.4.1` em vez de no caminho listado; quatro entradas não foram encontradas (PDF de amostra privada, ZIP de auditoria, ZIP de adendo jurídico e documento de estoque); uma entrada README do FieldOps diverge do hash esperado. Total: 193 linhas/entradas consideradas. Detalhes em `C:\PrismaDigital\QA\Packages\sha256-manifest-audit.json`.
 
@@ -297,4 +297,33 @@ Os instaladores locais foram executados em modo silencioso por PowerShell. Antes
 | BILL-SETUP-02 | Instalar, abrir aplicativo instalado, criar tempo, reiniciar e desinstalar | Instalação e remoção completas, tempo persistido | Instalação retornou 0, executável idêntico ao candidato, registro e atalhos presentes. Tempo recuperado após reinício, encerramento retornou 0. Desinstalação retornou 0 e removeu marcador, registro e atalhos | native-install-results.txt e evidence/billable-native-0.3.0/ | Aprovado para esses fluxos | Informativo |
 
 O instalador original do ChangeOrder foi preservado em `C:\PrismaDigital\QA\Packages\Prisma-ChangeOrder-1.1.1-before-marker-fix.exe` com SHA-256 `4F99AF807500A35B6F979604719BACD5758D1478A24623ABD66CB804598F957A`. O candidato corrigido mantém a versão de produto e não foi publicado comercialmente. Os testes de reinstalação usam a mesma versão. Atualização e reversão entre versões distintas continuam sem artefatos anteriores verificáveis.
+
+## Impressão de planilhas e correção de datas do Maker
+
+O Excel 2016 abriu cópias QA em modo somente leitura e exportou áreas selecionadas para PDF. As imagens em `evidence/excel-print/` são renderizações desses PDFs. As imagens em `evidence/handbook-0.4.1-render/` e `evidence/maker-1.0-render/` são renderizações das páginas dos PDFs originais. São evidências do conteúdo renderizado, sem a moldura dos leitores.
+
+| ID | Procedimento | Esperado | Observado | Evidência | Classe | Gravidade |
+|---|---|---|---|---|---|---|
+| XLSX-PRINT-01 | Exportar Overhead, Dashboard e Channel comparison pelo Excel para PDF | Uma página legível por área selecionada | Três PDFs de uma página exportados. Impressão física não executada | evidence/excel-print/handbook-overhead.png, maker-dashboard.png e pricing.png | Aprovado para exportação | Informativo |
+| XLSX-MAKER-LOCALE-01 | Abrir Maker Demo no Excel em português e verificar Dashboard C7 | Datas ISO 2026-12-05 a 2026-12-06 | `yyyy-12-05 to yyyy-12-06`. A fórmula original usa `TEXT` com `yyyy-mm-dd` | evidence/excel-print/maker-dashboard.png | Reprovado no arquivo original | Média |
+| XLSX-MAKER-LOCALE-02 | Substituir somente C7 em cópia QA pela fórmula da fonte corrigida, testar datas com zeros, vazias e reabrir o arquivo salvo | Datas ISO completas e totais inalterados | Datas 2026 e 2025 e campos vazios passaram. Demo manteve 80, 110 e 190. Clean manteve 0, 0 e 0. Comparação de células nos dois arquivos encontrou apenas C7 alterada | evidence/excel-print/maker-dashboard-corrected.png; candidatos em `C:\PrismaDigital\QA\Work\Maker-ISO-date-QA` | Aprovado na cópia QA | Informativo |
+| XLSX-MAKER-BUILD-01 | Executar teste da fórmula e verificar dependência do gerador | Teste passa e gerador disponível | Teste Node passou. `@oai/artifact-tool` ausente e não disponível no registro npm público. O gerador completo não pôde ser recompilado nesta máquina | date-formula.test.mjs, build-maker-profit-kit.mjs | Bloqueado para build completo | Média |
+
+A fonte do gerador foi corrigida para compor ano, mês e dia numericamente. Os candidatos QA foram salvos pelo Excel a partir de cópias, sem substituir os arquivos congelados. A verificação de células não cobre diferenças internas de formatação introduzidas pelo Excel ao salvar.
+
+| ID | Procedimento | Esperado | Observado | Evidência | Classe | Gravidade |
+|---|---|---|---|---|---|---|
+| PUB-RENDER-01 | Renderizar capa, sumário, ilustração e página 35 do PDF 0.4.1 | Páginas legíveis | Quatro imagens 756×1080 extraídas do PDF | evidence/handbook-0.4.1-render/ | Aprovado para amostra | Informativo |
+| MAKER-RENDER-01 | Renderizar a primeira página do Quick Start | Página legível | Imagem 918×1188 renderizada | evidence/maker-1.0-render/quick-start.png | Aprovado para amostra | Informativo |
+
+## Auditoria matemática complementar
+
+As cinco planilhas contêm 7.530 células com fórmulas. A extração agrupou referências relativas por arquivo, aba e coluna em 222 famílias. Os exemplos e as contagens estão em `workbook-formula-groups.json`. Não houve erro de normalização nem referências `#REF!` ou externas detectadas nessa extração. O agrupamento ajuda a revisar padrões repetidos e não comprova sozinho a correção de cada regra.
+
+| ID | Procedimento | Esperado | Observado | Evidência | Classe | Gravidade |
+|---|---|---|---|---|---|---|
+| MATH-APPS-01 | Comparar 100 cenários de imposto e desconto FieldOps, margem e lançamentos ChangeOrder, arredondamento e cotações Billable com referências independentes | Valores em centavos coincidem | 3 testes passaram. Incluem desconto excessivo, margem de 100%, valor de meio centavo e entradas negativas | financial-reference-results.txt e qa/validation/financial-reference.test.mjs | Aprovado nos cenários | Informativo |
+| MATH-EXCEL-01 | Alterar cópias do comparador com preço 20, custo 8, taxa 1 e custo fixo 85. Repetir com taxa percentual, zero, decimais, extremo e entradas inválidas | Contribuição 11 e equilíbrio 8 no exemplo. Bloquear negativos e vazios | Base resultou 11, 8 e 80. Com 3% de taxa, 10,40, 9 e 71. Caso decimal produziu 10,61029 por unidade e 61,92203 de resultado. Extremo coincidiu com referência decimal | excel-financial-scenarios.txt | Aprovado nos cenários | Informativo |
+| MATH-EXCEL-02 | Alterar custo mensal, horas e margem na cópia Handbook | Custo 6100, 30,50 por hora e equilíbrio 15250. Tratar zero e negativos | Valores coincidiram. Zero, negativo, vazio parcial e entradas extremas foram exercitados | excel-financial-scenarios.txt | Aprovado nos cenários | Informativo |
+| MATH-HB-01 | Executar a auditoria independente de tabelas do projeto contra os capítulos Markdown no checkout | Conferir operações, tabelas financeiras e casos limite | 21 testes passaram. O roteiro se chama check_finance_040 e lê o manuscrito do checkout. A correspondência integral com todas as páginas do PDF não foi comprovada | handbook-finance-reference-tests.txt | Aprovado para o manuscrito e as tabelas cobertas | Informativo |
 

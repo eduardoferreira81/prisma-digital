@@ -1,0 +1,2000 @@
+[
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Overhead",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C17",
+    "example_formula": "=IF(OR(COUNT(C8:C15)=0,COUNT(C8:C15)<>COUNTA(C8:C15),MIN(C8:C15)<0),\"\",SUM(C8:C15))",
+    "normalized_formula": "=IF(OR(COUNT(ZZ1991:ZZ1998)=0,COUNT(ZZ1991:ZZ1998)<>COUNTA(ZZ1991:ZZ1998),MIN(ZZ1991:ZZ1998)<0),\"\",SUM(ZZ1991:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Overhead",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C20",
+    "example_formula": "=IF(OR(COUNT(C17,C19)<2,C19<=0),\"\",C17/C19)",
+    "normalized_formula": "=IF(OR(COUNT(ZZ1997,ZZ1999)<2,ZZ1999<=0),\"\",ZZ1997/ZZ1999)"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Overhead",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C23",
+    "example_formula": "=IF(OR(COUNT(C17,C22)<2,C22<=0,C22>1),\"\",C17/C22)",
+    "normalized_formula": "=IF(OR(COUNT(ZZ1994,ZZ1999)<2,ZZ1999<=0,ZZ1999>1),\"\",ZZ1994/ZZ1999)"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Labor",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C13",
+    "example_formula": "=IF(C17<>\"Ready\",\"\",C8*C10+C11)",
+    "normalized_formula": "=IF(ZZ2004<>\"Ready\",\"\",ZZ1995*ZZ1997+ZZ1998)"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Labor",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D13",
+    "example_formula": "=IF(D17<>\"Ready\",\"\",D8*D10+D11)",
+    "normalized_formula": "=IF(ZZ2004<>\"Ready\",\"\",ZZ1995*ZZ1997+ZZ1998)"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Labor",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C14",
+    "example_formula": "=IF(C17<>\"Ready\",\"\",IFERROR(C9/C8,\"n.a.\"))",
+    "normalized_formula": "=IF(ZZ2003<>\"Ready\",\"\",IFERROR(ZZ1995/ZZ1994,\"n.a.\"))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Labor",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D14",
+    "example_formula": "=IF(D17<>\"Ready\",\"\",IFERROR(D9/D8,\"n.a.\"))",
+    "normalized_formula": "=IF(ZZ2003<>\"Ready\",\"\",IFERROR(ZZ1995/ZZ1994,\"n.a.\"))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Labor",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C15",
+    "example_formula": "=IF(C17<>\"Ready\",\"\",C13/C9)",
+    "normalized_formula": "=IF(ZZ2002<>\"Ready\",\"\",ZZ1998/ZZ1994)"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Labor",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D15",
+    "example_formula": "=IF(D17<>\"Ready\",\"\",D13/D9)",
+    "normalized_formula": "=IF(ZZ2002<>\"Ready\",\"\",ZZ1998/ZZ1994)"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Labor",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C17",
+    "example_formula": "=IF(COUNT(C8:C11)<4,\"Inputs needed\",IF(OR(C8<=0,C9<=0,C9>C8,MIN(C10:C11)<0),\"Review inputs\",\"Ready\"))",
+    "normalized_formula": "=IF(COUNT(ZZ1991:ZZ1994)<4,\"Inputs needed\",IF(OR(ZZ1991<=0,ZZ1992<=0,ZZ1992>ZZ1991,MIN(ZZ1993:ZZ1994)<0),\"Review inputs\",\"Ready\"))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Labor",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D17",
+    "example_formula": "=IF(COUNT(D8:D11)<4,\"Inputs needed\",IF(OR(D8<=0,D9<=0,D9>D8,MIN(D10:D11)<0),\"Review inputs\",\"Ready\"))",
+    "normalized_formula": "=IF(COUNT(ZZ1991:ZZ1994)<4,\"Inputs needed\",IF(OR(ZZ1991<=0,ZZ1992<=0,ZZ1992>ZZ1991,MIN(ZZ1993:ZZ1994)<0),\"Review inputs\",\"Ready\"))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Pricing",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C10",
+    "example_formula": "=IF(OR(COUNT(C8:C9)<2,C8<=0,C9<0),\"\",ROUND(C8*(1+C9),2))",
+    "normalized_formula": "=IF(OR(COUNT(ZZ1998:ZZ1999)<2,ZZ1998<=0,ZZ1999<0),\"\",ROUND(ZZ1998*(1+ZZ1999),2))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Pricing",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C11",
+    "example_formula": "=IF(COUNT(C10)=0,\"\",C10-C8)",
+    "normalized_formula": "=IF(COUNT(ZZ1999)=0,\"\",ZZ1999-ZZ1997)"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Pricing",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C12",
+    "example_formula": "=IF(COUNT(C10)=0,\"\",IFERROR(C11/C10,\"n.a.\"))",
+    "normalized_formula": "=IF(COUNT(ZZ1998)=0,\"\",IFERROR(ZZ1999/ZZ1998,\"n.a.\"))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Pricing",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C14",
+    "example_formula": "=IF(OR(COUNT(C8,C13)<2,C8<=0,C13<0,C13>=1),\"\",ROUNDUP(C8/(IF(AND(C13<=0.999999,C13=ROUND(C13,12)),ROUND(1-C13,12),1-C13)),2))",
+    "normalized_formula": "=IF(OR(COUNT(ZZ1994,ZZ1999)<2,ZZ1994<=0,ZZ1999<0,ZZ1999>=1),\"\",ROUNDUP(ZZ1994/(IF(AND(ZZ1999<=0.999999,ZZ1999=ROUND(ZZ1999,12)),ROUND(1-ZZ1999,12),1-ZZ1999)),2))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Pricing",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C15",
+    "example_formula": "=IF(COUNT(C14)=0,\"\",IFERROR(C13/(1-C13),\"n.a.\"))",
+    "normalized_formula": "=IF(COUNT(ZZ1999)=0,\"\",IFERROR(ZZ1998/(1-ZZ1998),\"n.a.\"))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Estimate",
+    "column": "E",
+    "count": 7,
+    "example_cell": "E9",
+    "example_formula": "=IF(OR(COUNT(C9:D9)<2,MIN(C9:D9)<0),\"\",ROUND(C9*D9,2))",
+    "normalized_formula": "=IF(OR(COUNT(ZX2000:ZY2000)<2,MIN(ZX2000:ZY2000)<0),\"\",ROUND(ZX2000*ZY2000,2))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Estimate",
+    "column": "E",
+    "count": 1,
+    "example_cell": "E16",
+    "example_formula": "=IF(OR(COUNT(E9:E15)=0,COUNTA(C9:D15)<>2*COUNT(E9:E15)),\"\",SUM(E9:E15))",
+    "normalized_formula": "=IF(OR(COUNT(ZZ1993:ZZ1999)=0,COUNTA(ZX1993:ZY1999)<>2*COUNT(ZZ1993:ZZ1999)),\"\",SUM(ZZ1993:ZZ1999))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Estimate",
+    "column": "E",
+    "count": 1,
+    "example_cell": "E20",
+    "example_formula": "=IF(OR(COUNT(E16:E18)<3,MIN(E16:E18)<0),\"\",SUM(E16:E18))",
+    "normalized_formula": "=IF(OR(COUNT(ZZ1996:ZZ1998)<3,MIN(ZZ1996:ZZ1998)<0),\"\",SUM(ZZ1996:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Estimate",
+    "column": "E",
+    "count": 1,
+    "example_cell": "E21",
+    "example_formula": "=IF(OR(COUNT(E19:E20)<2,E20<=0,E19<0,E19>=1,COUNTA(C9:D15)<>2*COUNT(E9:E15)),\"\",ROUNDUP(E20/(IF(AND(E19<=0.999999,E19=ROUND(E19,12)),ROUND(1-E19,12),1-E19)),2))",
+    "normalized_formula": "=IF(OR(COUNT(ZZ1998:ZZ1999)<2,ZZ1999<=0,ZZ1998<0,ZZ1998>=1,COUNTA(ZX1988:ZY1994)<>2*COUNT(ZZ1988:ZZ1994)),\"\",ROUNDUP(ZZ1999/(IF(AND(ZZ1998<=0.999999,ZZ1998=ROUND(ZZ1998,12)),ROUND(1-ZZ1998,12),1-ZZ1998)),2))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Estimate",
+    "column": "E",
+    "count": 1,
+    "example_cell": "E22",
+    "example_formula": "=IF(COUNT(E21)=0,\"\",E21-E20)",
+    "normalized_formula": "=IF(COUNT(ZZ1999)=0,\"\",ZZ1999-ZZ1998)"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Actuals",
+    "column": "F",
+    "count": 5,
+    "example_cell": "F9",
+    "example_formula": "=IF(OR(COUNT(D9:E9)<2,MIN(D9:E9)<0),\"\",SUM(D9:E9))",
+    "normalized_formula": "=IF(OR(COUNT(ZX2000:ZY2000)<2,MIN(ZX2000:ZY2000)<0),\"\",SUM(ZX2000:ZY2000))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Actuals",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C15",
+    "example_formula": "=IF(OR(COUNT(C9:C13)<>ROWS(B9:B13),MIN(C9:C13)<0),\"\",SUM(C9:C13))",
+    "normalized_formula": "=IF(OR(COUNT(ZZ1994:ZZ1998)<>ROWS(ZY1994:ZY1998),MIN(ZZ1994:ZZ1998)<0),\"\",SUM(ZZ1994:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Actuals",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D15",
+    "example_formula": "=IF(OR(COUNT(D9:D13)<>ROWS(B9:B13),MIN(D9:D13)<0),\"\",SUM(D9:D13))",
+    "normalized_formula": "=IF(OR(COUNT(ZZ1994:ZZ1998)<>ROWS(ZX1994:ZX1998),MIN(ZZ1994:ZZ1998)<0),\"\",SUM(ZZ1994:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Actuals",
+    "column": "E",
+    "count": 1,
+    "example_cell": "E15",
+    "example_formula": "=IF(OR(COUNT(E9:E13)<>ROWS(B9:B13),MIN(E9:E13)<0),\"\",SUM(E9:E13))",
+    "normalized_formula": "=IF(OR(COUNT(ZZ1994:ZZ1998)<>ROWS(ZW1994:ZW1998),MIN(ZZ1994:ZZ1998)<0),\"\",SUM(ZZ1994:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Actuals",
+    "column": "F",
+    "count": 1,
+    "example_cell": "F15",
+    "example_formula": "=IF(OR(COUNT(F9:F13)<>ROWS(B9:B13),MIN(F9:F13)<0),\"\",SUM(F9:F13))",
+    "normalized_formula": "=IF(OR(COUNT(ZZ1994:ZZ1998)<>ROWS(ZV1994:ZV1998),MIN(ZZ1994:ZZ1998)<0),\"\",SUM(ZZ1994:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Actuals",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C17",
+    "example_formula": "=IF(OR(COUNT(C6,C15)<2,C6<0),\"\",C6-C15)",
+    "normalized_formula": "=IF(OR(COUNT(ZZ1989,ZZ1998)<2,ZZ1989<0),\"\",ZZ1989-ZZ1998)"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Actuals",
+    "column": "F",
+    "count": 1,
+    "example_cell": "F17",
+    "example_formula": "=IF(OR(COUNT(C6,F15)<2,C6<0),\"\",C6-F15)",
+    "normalized_formula": "=IF(OR(COUNT(ZW1989,ZZ1998)<2,ZW1989<0),\"\",ZW1989-ZZ1998)"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Actuals",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C18",
+    "example_formula": "=IF(COUNT(C17)=0,\"\",IFERROR(C17/C6,\"n.a.\"))",
+    "normalized_formula": "=IF(COUNT(ZZ1999)=0,\"\",IFERROR(ZZ1999/ZZ1988,\"n.a.\"))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Actuals",
+    "column": "F",
+    "count": 1,
+    "example_cell": "F18",
+    "example_formula": "=IF(COUNT(F17)=0,\"\",IFERROR(F17/C6,\"n.a.\"))",
+    "normalized_formula": "=IF(COUNT(ZZ1999)=0,\"\",IFERROR(ZZ1999/ZW1988,\"n.a.\"))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Actuals",
+    "column": "F",
+    "count": 1,
+    "example_cell": "F19",
+    "example_formula": "=IF(COUNT(C15,F15)<2,\"\",F15-C15)",
+    "normalized_formula": "=IF(COUNT(ZW1996,ZZ1996)<2,\"\",ZZ1996-ZW1996)"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Changes",
+    "column": "J",
+    "count": 30,
+    "example_cell": "J9",
+    "example_formula": "=IF(OR(K9=\"Review billing\",K9=\"Follow up\",K9=\"No cash due\"),F9-H9,\"\")",
+    "normalized_formula": "=IF(OR(AAA2000=\"Review billing\",AAA2000=\"Follow up\",AAA2000=\"No cash due\"),ZV2000-ZX2000,\"\")"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Changes",
+    "column": "K",
+    "count": 30,
+    "example_cell": "K9",
+    "example_formula": "=IF(B9=\"\",IF(COUNTA(C9:I9)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D9=\"\",COUNT(E9:I9)<5),\"Complete row\",IF(AND(D9<>\"Requested\",D9<>\"Pending\",D9<>\"Approved\",D9<>\"Declined\"),\"Review approval\",IF(OR(MIN(E9:I9)<0,I9>H9,H9>F9,AND(D9<>\"Approved\",F9>0)),\"Reconcile stages\",IF(D9<>\"Approved\",IF(G9>0,\"Cost at risk\",IF(D9=\"Declined\",\"Close record\",\"Seek approval\")),IF(F9>H9,\"Review billing\",IF(H9>I9,\"Follow up\",\"No cash due\"))))))))",
+    "normalized_formula": "=IF(ZQ2000=\"\",IF(COUNTA(ZR2000:ZX2000)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(ZQ2000,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(ZS2000=\"\",COUNT(ZT2000:ZX2000)<5),\"Complete row\",IF(AND(ZS2000<>\"Requested\",ZS2000<>\"Pending\",ZS2000<>\"Approved\",ZS2000<>\"Declined\"),\"Review approval\",IF(OR(MIN(ZT2000:ZX2000)<0,ZX2000>ZW2000,ZW2000>ZU2000,AND(ZS2000<>\"Approved\",ZU2000>0)),\"Reconcile stages\",IF(ZS2000<>\"Approved\",IF(ZV2000>0,\"Cost at risk\",IF(ZS2000=\"Declined\",\"Close record\",\"Seek approval\")),IF(ZU2000>ZW2000,\"Review billing\",IF(ZW2000>ZX2000,\"Follow up\",\"No cash due\"))))))))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Changes",
+    "column": "L",
+    "count": 30,
+    "example_cell": "L9",
+    "example_formula": "=IF(OR(K9=\"Review billing\",K9=\"Follow up\",K9=\"No cash due\"),H9-I9,\"\")",
+    "normalized_formula": "=IF(OR(ZY2000=\"Review billing\",ZY2000=\"Follow up\",ZY2000=\"No cash due\"),ZV2000-ZW2000,\"\")"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Changes",
+    "column": "E",
+    "count": 1,
+    "example_cell": "E40",
+    "example_formula": "=IF(COUNT(E9:E38)=0,\"\",SUM(E9:E38))",
+    "normalized_formula": "=IF(COUNT(ZZ1969:ZZ1998)=0,\"\",SUM(ZZ1969:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Changes",
+    "column": "F",
+    "count": 1,
+    "example_cell": "F40",
+    "example_formula": "=IF(COUNT(F9:F38)=0,\"\",SUM(F9:F38))",
+    "normalized_formula": "=IF(COUNT(ZZ1969:ZZ1998)=0,\"\",SUM(ZZ1969:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Changes",
+    "column": "G",
+    "count": 1,
+    "example_cell": "G40",
+    "example_formula": "=IF(COUNT(G9:G38)=0,\"\",SUM(G9:G38))",
+    "normalized_formula": "=IF(COUNT(ZZ1969:ZZ1998)=0,\"\",SUM(ZZ1969:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Changes",
+    "column": "H",
+    "count": 1,
+    "example_cell": "H40",
+    "example_formula": "=IF(COUNT(H9:H38)=0,\"\",SUM(H9:H38))",
+    "normalized_formula": "=IF(COUNT(ZZ1969:ZZ1998)=0,\"\",SUM(ZZ1969:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Changes",
+    "column": "I",
+    "count": 1,
+    "example_cell": "I40",
+    "example_formula": "=IF(COUNT(I9:I38)=0,\"\",SUM(I9:I38))",
+    "normalized_formula": "=IF(COUNT(ZZ1969:ZZ1998)=0,\"\",SUM(ZZ1969:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Changes",
+    "column": "J",
+    "count": 1,
+    "example_cell": "J40",
+    "example_formula": "=IF(COUNT(J9:J38)=0,\"\",SUM(J9:J38))",
+    "normalized_formula": "=IF(COUNT(ZZ1969:ZZ1998)=0,\"\",SUM(ZZ1969:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Changes",
+    "column": "L",
+    "count": 1,
+    "example_cell": "L40",
+    "example_formula": "=IF(COUNT(L9:L38)=0,\"\",SUM(L9:L38))",
+    "normalized_formula": "=IF(COUNT(ZZ1969:ZZ1998)=0,\"\",SUM(ZZ1969:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Cash",
+    "column": "E",
+    "count": 13,
+    "example_cell": "E10",
+    "example_formula": "=IF(OR(B10=\"\",COUNT(C10:D10)<2,MIN(C10:D10)<0),\"\",C10-D10)",
+    "normalized_formula": "=IF(OR(ZW2000=\"\",COUNT(ZX2000:ZY2000)<2,MIN(ZX2000:ZY2000)<0),\"\",ZX2000-ZY2000)"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Cash",
+    "column": "F",
+    "count": 1,
+    "example_cell": "F10",
+    "example_formula": "=IF(COUNT($C$6,E10)<2,\"\",$C$6+E10)",
+    "normalized_formula": "=IF(COUNT($C$6,ZY2000)<2,\"\",$C$6+ZY2000)"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Cash",
+    "column": "G",
+    "count": 13,
+    "example_cell": "G10",
+    "example_formula": "=IF(OR(COUNT($C$7,F10)<2,$C$7<0),\"\",MAX(0,$C$7-F10))",
+    "normalized_formula": "=IF(OR(COUNT($C$7,ZY2000)<2,$C$7<0),\"\",MAX(0,$C$7-ZY2000))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Cash",
+    "column": "F",
+    "count": 12,
+    "example_cell": "F11",
+    "example_formula": "=IF(COUNT(F10,E11)<2,\"\",F10+E11)",
+    "normalized_formula": "=IF(COUNT(ZZ1999,ZY2000)<2,\"\",ZZ1999+ZY2000)"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Cash",
+    "column": "F",
+    "count": 1,
+    "example_cell": "F24",
+    "example_formula": "=IF(COUNT(F10:F22)=0,\"\",MIN(C6,F10:F22))",
+    "normalized_formula": "=IF(COUNT(ZZ1986:ZZ1998)=0,\"\",MIN(ZW1982,ZZ1986:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Cash",
+    "column": "G",
+    "count": 1,
+    "example_cell": "G25",
+    "example_formula": "=IF(OR(COUNT(C7,F24)<2,C7<0),\"\",MAX(0,C7-F24))",
+    "normalized_formula": "=IF(OR(COUNT(ZV1982,ZY1999)<2,ZV1982<0),\"\",MAX(0,ZV1982-ZY1999))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Cash",
+    "column": "G",
+    "count": 1,
+    "example_cell": "G26",
+    "example_formula": "=IF(COUNT(C6:C7)<2,\"Enter opening cash and cushion\",IF(C7<0,\"Enter a nonnegative cushion\",IF(COUNTA(B10:D22)=0,\"No periods entered\",IF(COUNTA(B10:D22)<>3*COUNT(F10:F22),\"Resolve missing periods\",\"No gaps in entered periods\"))))",
+    "normalized_formula": "=IF(COUNT(ZV1980:ZV1981)<2,\"Enter opening cash and cushion\",IF(ZV1981<0,\"Enter a nonnegative cushion\",IF(COUNTA(ZU1984:ZW1996)=0,\"No periods entered\",IF(COUNTA(ZU1984:ZW1996)<>3*COUNT(ZY1984:ZY1996),\"Resolve missing periods\",\"No gaps in entered periods\"))))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Weekly",
+    "column": "F",
+    "count": 1,
+    "example_cell": "F6",
+    "example_formula": "=ROWS(B9:B17)-COUNTIF(C9:C17,\"Complete\")",
+    "normalized_formula": "=ROWS(ZV2003:ZV2011)-COUNTIF(ZW2003:ZW2011,\"Complete\")"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Customers",
+    "column": "F",
+    "count": 25,
+    "example_cell": "F9",
+    "example_formula": "=IF(OR(B9=\"\",COUNT(D9:E9)<2,MIN(D9:E9)<0),\"\",SUM(D9:E9))",
+    "normalized_formula": "=IF(OR(ZV2000=\"\",COUNT(ZX2000:ZY2000)<2,MIN(ZX2000:ZY2000)<0),\"\",SUM(ZX2000:ZY2000))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Customers",
+    "column": "G",
+    "count": 25,
+    "example_cell": "G9",
+    "example_formula": "=IF(OR(B9=\"\",COUNT(C9,F9)<2,C9<0),\"\",C9-F9)",
+    "normalized_formula": "=IF(OR(ZU2000=\"\",COUNT(ZV2000,ZY2000)<2,ZV2000<0),\"\",ZV2000-ZY2000)"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Customers",
+    "column": "H",
+    "count": 25,
+    "example_cell": "H9",
+    "example_formula": "=IF(COUNT(G9)=0,\"\",IFERROR(G9/C9,\"n.a.\"))",
+    "normalized_formula": "=IF(COUNT(ZY2000)=0,\"\",IFERROR(ZY2000/ZU2000,\"n.a.\"))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Customers",
+    "column": "J",
+    "count": 25,
+    "example_cell": "J9",
+    "example_formula": "=IF(COUNT(G9,I9)<2,\"\",IF(I9<0,\"\",IFERROR(G9/I9,\"n.a.\")))",
+    "normalized_formula": "=IF(COUNT(ZW2000,ZY2000)<2,\"\",IF(ZY2000<0,\"\",IFERROR(ZW2000/ZY2000,\"n.a.\")))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Customers",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C35",
+    "example_formula": "=IF(OR($C$36<>\"\",COUNT(C9:C33)=0,COUNTA(B9:B33)<>COUNT(C9:C33),AND(\"C\"<>\"G\",MIN(C9:C33)<0)),\"\",SUM(C9:C33))",
+    "normalized_formula": "=IF(OR($C$36<>\"\",COUNT(ZZ1974:ZZ1998)=0,COUNTA(ZY1974:ZY1998)<>COUNT(ZZ1974:ZZ1998),AND(\"C\"<>\"G\",MIN(ZZ1974:ZZ1998)<0)),\"\",SUM(ZZ1974:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Customers",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D35",
+    "example_formula": "=IF(OR($C$36<>\"\",COUNT(D9:D33)=0,COUNTA(B9:B33)<>COUNT(D9:D33),AND(\"D\"<>\"G\",MIN(D9:D33)<0)),\"\",SUM(D9:D33))",
+    "normalized_formula": "=IF(OR($C$36<>\"\",COUNT(ZZ1974:ZZ1998)=0,COUNTA(ZX1974:ZX1998)<>COUNT(ZZ1974:ZZ1998),AND(\"D\"<>\"G\",MIN(ZZ1974:ZZ1998)<0)),\"\",SUM(ZZ1974:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Customers",
+    "column": "E",
+    "count": 1,
+    "example_cell": "E35",
+    "example_formula": "=IF(OR($C$36<>\"\",COUNT(E9:E33)=0,COUNTA(B9:B33)<>COUNT(E9:E33),AND(\"E\"<>\"G\",MIN(E9:E33)<0)),\"\",SUM(E9:E33))",
+    "normalized_formula": "=IF(OR($C$36<>\"\",COUNT(ZZ1974:ZZ1998)=0,COUNTA(ZW1974:ZW1998)<>COUNT(ZZ1974:ZZ1998),AND(\"E\"<>\"G\",MIN(ZZ1974:ZZ1998)<0)),\"\",SUM(ZZ1974:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Customers",
+    "column": "F",
+    "count": 1,
+    "example_cell": "F35",
+    "example_formula": "=IF(OR($C$36<>\"\",COUNT(F9:F33)=0,COUNTA(B9:B33)<>COUNT(F9:F33),AND(\"F\"<>\"G\",MIN(F9:F33)<0)),\"\",SUM(F9:F33))",
+    "normalized_formula": "=IF(OR($C$36<>\"\",COUNT(ZZ1974:ZZ1998)=0,COUNTA(ZV1974:ZV1998)<>COUNT(ZZ1974:ZZ1998),AND(\"F\"<>\"G\",MIN(ZZ1974:ZZ1998)<0)),\"\",SUM(ZZ1974:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Customers",
+    "column": "G",
+    "count": 1,
+    "example_cell": "G35",
+    "example_formula": "=IF(OR($C$36<>\"\",COUNT(G9:G33)=0,COUNTA(B9:B33)<>COUNT(G9:G33),AND(\"G\"<>\"G\",MIN(G9:G33)<0)),\"\",SUM(G9:G33))",
+    "normalized_formula": "=IF(OR($C$36<>\"\",COUNT(ZZ1974:ZZ1998)=0,COUNTA(ZU1974:ZU1998)<>COUNT(ZZ1974:ZZ1998),AND(\"G\"<>\"G\",MIN(ZZ1974:ZZ1998)<0)),\"\",SUM(ZZ1974:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Customers",
+    "column": "H",
+    "count": 1,
+    "example_cell": "H35",
+    "example_formula": "=IF(OR(COUNT(C35,G35)<2,COUNTA(B9:B33)<>COUNT(G9:G33)),\"\",IFERROR(G35/C35,\"n.a.\"))",
+    "normalized_formula": "=IF(OR(COUNT(ZU2000,ZY2000)<2,COUNTA(ZT1974:ZT1998)<>COUNT(ZY1974:ZY1998)),\"\",IFERROR(ZY2000/ZU2000,\"n.a.\"))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Customers",
+    "column": "I",
+    "count": 1,
+    "example_cell": "I35",
+    "example_formula": "=IF(OR($C$36<>\"\",COUNT(I9:I33)=0,COUNTA(B9:B33)<>COUNT(I9:I33),AND(\"I\"<>\"G\",MIN(I9:I33)<0)),\"\",SUM(I9:I33))",
+    "normalized_formula": "=IF(OR($C$36<>\"\",COUNT(ZZ1974:ZZ1998)=0,COUNTA(ZS1974:ZS1998)<>COUNT(ZZ1974:ZZ1998),AND(\"I\"<>\"G\",MIN(ZZ1974:ZZ1998)<0)),\"\",SUM(ZZ1974:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Customers",
+    "column": "J",
+    "count": 1,
+    "example_cell": "J35",
+    "example_formula": "=IF(OR(COUNT(G35,I35)<2,COUNTA(B9:B33)<>COUNT(G9:G33),COUNTA(B9:B33)<>COUNT(I9:I33)),\"\",IFERROR(G35/I35,\"n.a.\"))",
+    "normalized_formula": "=IF(OR(COUNT(ZW2000,ZY2000)<2,COUNTA(ZR1974:ZR1998)<>COUNT(ZW1974:ZW1998),COUNTA(ZR1974:ZR1998)<>COUNT(ZY1974:ZY1998)),\"\",IFERROR(ZW2000/ZY2000,\"n.a.\"))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Customers",
+    "column": "K",
+    "count": 1,
+    "example_cell": "K35",
+    "example_formula": "=IF(OR($C$36<>\"\",COUNT(K9:K33)=0,COUNTA(B9:B33)<>COUNT(K9:K33),AND(\"K\"<>\"G\",MIN(K9:K33)<0)),\"\",SUM(K9:K33))",
+    "normalized_formula": "=IF(OR($C$36<>\"\",COUNT(ZZ1974:ZZ1998)=0,COUNTA(ZQ1974:ZQ1998)<>COUNT(ZZ1974:ZZ1998),AND(\"K\"<>\"G\",MIN(ZZ1974:ZZ1998)<0)),\"\",SUM(ZZ1974:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "Customers",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C36",
+    "example_formula": "=IF(COUNTIFS(B9:B33,\"\",C9:C33,\"<>\")+COUNTIFS(B9:B33,\"\",D9:D33,\"<>\")+COUNTIFS(B9:B33,\"\",E9:E33,\"<>\")+COUNTIFS(B9:B33,\"\",I9:I33,\"<>\")+COUNTIFS(B9:B33,\"\",K9:K33,\"<>\")>0,\"Add customer name\",\"\")",
+    "normalized_formula": "=IF(COUNTIFS(ZY1973:ZY1997,\"\",ZZ1973:ZZ1997,\"<>\")+COUNTIFS(ZY1973:ZY1997,\"\",AAA1973:AAA1997,\"<>\")+COUNTIFS(ZY1973:ZY1997,\"\",AAB1973:AAB1997,\"<>\")+COUNTIFS(ZY1973:ZY1997,\"\",AAF1973:AAF1997,\"<>\")+COUNTIFS(ZY1973:ZY1997,\"\",AAH1973:AAH1997,\"<>\")>0,\"Add customer name\",\"\")"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "30 Days",
+    "column": "F",
+    "count": 1,
+    "example_cell": "F6",
+    "example_formula": "=COUNTIF(G9:G38,\"Complete\")",
+    "normalized_formula": "=COUNTIF(AAA2003:AAA2032,\"Complete\")"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Clean.xlsx",
+    "sheet": "30 Days",
+    "column": "E",
+    "count": 30,
+    "example_cell": "E9",
+    "example_formula": "=IF(COUNT($C$6)=0,\"\",IF(OR($C$6<61,$C$6>2958436,INT($C$6)<>$C$6),\"\",$C$6+B9-1))",
+    "normalized_formula": "=IF(COUNT($C$6)=0,\"\",IF(OR($C$6<61,$C$6>2958436,INT($C$6)<>$C$6),\"\",$C$6+ZW2000-1))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Overhead",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C17",
+    "example_formula": "=IF(OR(COUNT(C8:C15)=0,COUNT(C8:C15)<>COUNTA(C8:C15),MIN(C8:C15)<0),\"\",SUM(C8:C15))",
+    "normalized_formula": "=IF(OR(COUNT(ZZ1991:ZZ1998)=0,COUNT(ZZ1991:ZZ1998)<>COUNTA(ZZ1991:ZZ1998),MIN(ZZ1991:ZZ1998)<0),\"\",SUM(ZZ1991:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Overhead",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C20",
+    "example_formula": "=IF(OR(COUNT(C17,C19)<2,C19<=0),\"\",C17/C19)",
+    "normalized_formula": "=IF(OR(COUNT(ZZ1997,ZZ1999)<2,ZZ1999<=0),\"\",ZZ1997/ZZ1999)"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Overhead",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C23",
+    "example_formula": "=IF(OR(COUNT(C17,C22)<2,C22<=0,C22>1),\"\",C17/C22)",
+    "normalized_formula": "=IF(OR(COUNT(ZZ1994,ZZ1999)<2,ZZ1999<=0,ZZ1999>1),\"\",ZZ1994/ZZ1999)"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Labor",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C13",
+    "example_formula": "=IF(C17<>\"Ready\",\"\",C8*C10+C11)",
+    "normalized_formula": "=IF(ZZ2004<>\"Ready\",\"\",ZZ1995*ZZ1997+ZZ1998)"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Labor",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D13",
+    "example_formula": "=IF(D17<>\"Ready\",\"\",D8*D10+D11)",
+    "normalized_formula": "=IF(ZZ2004<>\"Ready\",\"\",ZZ1995*ZZ1997+ZZ1998)"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Labor",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C14",
+    "example_formula": "=IF(C17<>\"Ready\",\"\",IFERROR(C9/C8,\"n.a.\"))",
+    "normalized_formula": "=IF(ZZ2003<>\"Ready\",\"\",IFERROR(ZZ1995/ZZ1994,\"n.a.\"))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Labor",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D14",
+    "example_formula": "=IF(D17<>\"Ready\",\"\",IFERROR(D9/D8,\"n.a.\"))",
+    "normalized_formula": "=IF(ZZ2003<>\"Ready\",\"\",IFERROR(ZZ1995/ZZ1994,\"n.a.\"))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Labor",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C15",
+    "example_formula": "=IF(C17<>\"Ready\",\"\",C13/C9)",
+    "normalized_formula": "=IF(ZZ2002<>\"Ready\",\"\",ZZ1998/ZZ1994)"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Labor",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D15",
+    "example_formula": "=IF(D17<>\"Ready\",\"\",D13/D9)",
+    "normalized_formula": "=IF(ZZ2002<>\"Ready\",\"\",ZZ1998/ZZ1994)"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Labor",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C17",
+    "example_formula": "=IF(COUNT(C8:C11)<4,\"Inputs needed\",IF(OR(C8<=0,C9<=0,C9>C8,MIN(C10:C11)<0),\"Review inputs\",\"Ready\"))",
+    "normalized_formula": "=IF(COUNT(ZZ1991:ZZ1994)<4,\"Inputs needed\",IF(OR(ZZ1991<=0,ZZ1992<=0,ZZ1992>ZZ1991,MIN(ZZ1993:ZZ1994)<0),\"Review inputs\",\"Ready\"))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Labor",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D17",
+    "example_formula": "=IF(COUNT(D8:D11)<4,\"Inputs needed\",IF(OR(D8<=0,D9<=0,D9>D8,MIN(D10:D11)<0),\"Review inputs\",\"Ready\"))",
+    "normalized_formula": "=IF(COUNT(ZZ1991:ZZ1994)<4,\"Inputs needed\",IF(OR(ZZ1991<=0,ZZ1992<=0,ZZ1992>ZZ1991,MIN(ZZ1993:ZZ1994)<0),\"Review inputs\",\"Ready\"))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Pricing",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C10",
+    "example_formula": "=IF(OR(COUNT(C8:C9)<2,C8<=0,C9<0),\"\",ROUND(C8*(1+C9),2))",
+    "normalized_formula": "=IF(OR(COUNT(ZZ1998:ZZ1999)<2,ZZ1998<=0,ZZ1999<0),\"\",ROUND(ZZ1998*(1+ZZ1999),2))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Pricing",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C11",
+    "example_formula": "=IF(COUNT(C10)=0,\"\",C10-C8)",
+    "normalized_formula": "=IF(COUNT(ZZ1999)=0,\"\",ZZ1999-ZZ1997)"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Pricing",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C12",
+    "example_formula": "=IF(COUNT(C10)=0,\"\",IFERROR(C11/C10,\"n.a.\"))",
+    "normalized_formula": "=IF(COUNT(ZZ1998)=0,\"\",IFERROR(ZZ1999/ZZ1998,\"n.a.\"))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Pricing",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C14",
+    "example_formula": "=IF(OR(COUNT(C8,C13)<2,C8<=0,C13<0,C13>=1),\"\",ROUNDUP(C8/(IF(AND(C13<=0.999999,C13=ROUND(C13,12)),ROUND(1-C13,12),1-C13)),2))",
+    "normalized_formula": "=IF(OR(COUNT(ZZ1994,ZZ1999)<2,ZZ1994<=0,ZZ1999<0,ZZ1999>=1),\"\",ROUNDUP(ZZ1994/(IF(AND(ZZ1999<=0.999999,ZZ1999=ROUND(ZZ1999,12)),ROUND(1-ZZ1999,12),1-ZZ1999)),2))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Pricing",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C15",
+    "example_formula": "=IF(COUNT(C14)=0,\"\",IFERROR(C13/(1-C13),\"n.a.\"))",
+    "normalized_formula": "=IF(COUNT(ZZ1999)=0,\"\",IFERROR(ZZ1998/(1-ZZ1998),\"n.a.\"))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Estimate",
+    "column": "E",
+    "count": 7,
+    "example_cell": "E9",
+    "example_formula": "=IF(OR(COUNT(C9:D9)<2,MIN(C9:D9)<0),\"\",ROUND(C9*D9,2))",
+    "normalized_formula": "=IF(OR(COUNT(ZX2000:ZY2000)<2,MIN(ZX2000:ZY2000)<0),\"\",ROUND(ZX2000*ZY2000,2))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Estimate",
+    "column": "E",
+    "count": 1,
+    "example_cell": "E16",
+    "example_formula": "=IF(OR(COUNT(E9:E15)=0,COUNTA(C9:D15)<>2*COUNT(E9:E15)),\"\",SUM(E9:E15))",
+    "normalized_formula": "=IF(OR(COUNT(ZZ1993:ZZ1999)=0,COUNTA(ZX1993:ZY1999)<>2*COUNT(ZZ1993:ZZ1999)),\"\",SUM(ZZ1993:ZZ1999))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Estimate",
+    "column": "E",
+    "count": 1,
+    "example_cell": "E20",
+    "example_formula": "=IF(OR(COUNT(E16:E18)<3,MIN(E16:E18)<0),\"\",SUM(E16:E18))",
+    "normalized_formula": "=IF(OR(COUNT(ZZ1996:ZZ1998)<3,MIN(ZZ1996:ZZ1998)<0),\"\",SUM(ZZ1996:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Estimate",
+    "column": "E",
+    "count": 1,
+    "example_cell": "E21",
+    "example_formula": "=IF(OR(COUNT(E19:E20)<2,E20<=0,E19<0,E19>=1,COUNTA(C9:D15)<>2*COUNT(E9:E15)),\"\",ROUNDUP(E20/(IF(AND(E19<=0.999999,E19=ROUND(E19,12)),ROUND(1-E19,12),1-E19)),2))",
+    "normalized_formula": "=IF(OR(COUNT(ZZ1998:ZZ1999)<2,ZZ1999<=0,ZZ1998<0,ZZ1998>=1,COUNTA(ZX1988:ZY1994)<>2*COUNT(ZZ1988:ZZ1994)),\"\",ROUNDUP(ZZ1999/(IF(AND(ZZ1998<=0.999999,ZZ1998=ROUND(ZZ1998,12)),ROUND(1-ZZ1998,12),1-ZZ1998)),2))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Estimate",
+    "column": "E",
+    "count": 1,
+    "example_cell": "E22",
+    "example_formula": "=IF(COUNT(E21)=0,\"\",E21-E20)",
+    "normalized_formula": "=IF(COUNT(ZZ1999)=0,\"\",ZZ1999-ZZ1998)"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Actuals",
+    "column": "F",
+    "count": 5,
+    "example_cell": "F9",
+    "example_formula": "=IF(OR(COUNT(D9:E9)<2,MIN(D9:E9)<0),\"\",SUM(D9:E9))",
+    "normalized_formula": "=IF(OR(COUNT(ZX2000:ZY2000)<2,MIN(ZX2000:ZY2000)<0),\"\",SUM(ZX2000:ZY2000))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Actuals",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C15",
+    "example_formula": "=IF(OR(COUNT(C9:C13)<>ROWS(B9:B13),MIN(C9:C13)<0),\"\",SUM(C9:C13))",
+    "normalized_formula": "=IF(OR(COUNT(ZZ1994:ZZ1998)<>ROWS(ZY1994:ZY1998),MIN(ZZ1994:ZZ1998)<0),\"\",SUM(ZZ1994:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Actuals",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D15",
+    "example_formula": "=IF(OR(COUNT(D9:D13)<>ROWS(B9:B13),MIN(D9:D13)<0),\"\",SUM(D9:D13))",
+    "normalized_formula": "=IF(OR(COUNT(ZZ1994:ZZ1998)<>ROWS(ZX1994:ZX1998),MIN(ZZ1994:ZZ1998)<0),\"\",SUM(ZZ1994:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Actuals",
+    "column": "E",
+    "count": 1,
+    "example_cell": "E15",
+    "example_formula": "=IF(OR(COUNT(E9:E13)<>ROWS(B9:B13),MIN(E9:E13)<0),\"\",SUM(E9:E13))",
+    "normalized_formula": "=IF(OR(COUNT(ZZ1994:ZZ1998)<>ROWS(ZW1994:ZW1998),MIN(ZZ1994:ZZ1998)<0),\"\",SUM(ZZ1994:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Actuals",
+    "column": "F",
+    "count": 1,
+    "example_cell": "F15",
+    "example_formula": "=IF(OR(COUNT(F9:F13)<>ROWS(B9:B13),MIN(F9:F13)<0),\"\",SUM(F9:F13))",
+    "normalized_formula": "=IF(OR(COUNT(ZZ1994:ZZ1998)<>ROWS(ZV1994:ZV1998),MIN(ZZ1994:ZZ1998)<0),\"\",SUM(ZZ1994:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Actuals",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C17",
+    "example_formula": "=IF(OR(COUNT(C6,C15)<2,C6<0),\"\",C6-C15)",
+    "normalized_formula": "=IF(OR(COUNT(ZZ1989,ZZ1998)<2,ZZ1989<0),\"\",ZZ1989-ZZ1998)"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Actuals",
+    "column": "F",
+    "count": 1,
+    "example_cell": "F17",
+    "example_formula": "=IF(OR(COUNT(C6,F15)<2,C6<0),\"\",C6-F15)",
+    "normalized_formula": "=IF(OR(COUNT(ZW1989,ZZ1998)<2,ZW1989<0),\"\",ZW1989-ZZ1998)"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Actuals",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C18",
+    "example_formula": "=IF(COUNT(C17)=0,\"\",IFERROR(C17/C6,\"n.a.\"))",
+    "normalized_formula": "=IF(COUNT(ZZ1999)=0,\"\",IFERROR(ZZ1999/ZZ1988,\"n.a.\"))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Actuals",
+    "column": "F",
+    "count": 1,
+    "example_cell": "F18",
+    "example_formula": "=IF(COUNT(F17)=0,\"\",IFERROR(F17/C6,\"n.a.\"))",
+    "normalized_formula": "=IF(COUNT(ZZ1999)=0,\"\",IFERROR(ZZ1999/ZW1988,\"n.a.\"))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Actuals",
+    "column": "F",
+    "count": 1,
+    "example_cell": "F19",
+    "example_formula": "=IF(COUNT(C15,F15)<2,\"\",F15-C15)",
+    "normalized_formula": "=IF(COUNT(ZW1996,ZZ1996)<2,\"\",ZZ1996-ZW1996)"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Changes",
+    "column": "J",
+    "count": 30,
+    "example_cell": "J9",
+    "example_formula": "=IF(OR(K9=\"Review billing\",K9=\"Follow up\",K9=\"No cash due\"),F9-H9,\"\")",
+    "normalized_formula": "=IF(OR(AAA2000=\"Review billing\",AAA2000=\"Follow up\",AAA2000=\"No cash due\"),ZV2000-ZX2000,\"\")"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Changes",
+    "column": "K",
+    "count": 30,
+    "example_cell": "K9",
+    "example_formula": "=IF(B9=\"\",IF(COUNTA(C9:I9)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D9=\"\",COUNT(E9:I9)<5),\"Complete row\",IF(AND(D9<>\"Requested\",D9<>\"Pending\",D9<>\"Approved\",D9<>\"Declined\"),\"Review approval\",IF(OR(MIN(E9:I9)<0,I9>H9,H9>F9,AND(D9<>\"Approved\",F9>0)),\"Reconcile stages\",IF(D9<>\"Approved\",IF(G9>0,\"Cost at risk\",IF(D9=\"Declined\",\"Close record\",\"Seek approval\")),IF(F9>H9,\"Review billing\",IF(H9>I9,\"Follow up\",\"No cash due\"))))))))",
+    "normalized_formula": "=IF(ZQ2000=\"\",IF(COUNTA(ZR2000:ZX2000)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(ZQ2000,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(ZS2000=\"\",COUNT(ZT2000:ZX2000)<5),\"Complete row\",IF(AND(ZS2000<>\"Requested\",ZS2000<>\"Pending\",ZS2000<>\"Approved\",ZS2000<>\"Declined\"),\"Review approval\",IF(OR(MIN(ZT2000:ZX2000)<0,ZX2000>ZW2000,ZW2000>ZU2000,AND(ZS2000<>\"Approved\",ZU2000>0)),\"Reconcile stages\",IF(ZS2000<>\"Approved\",IF(ZV2000>0,\"Cost at risk\",IF(ZS2000=\"Declined\",\"Close record\",\"Seek approval\")),IF(ZU2000>ZW2000,\"Review billing\",IF(ZW2000>ZX2000,\"Follow up\",\"No cash due\"))))))))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Changes",
+    "column": "L",
+    "count": 30,
+    "example_cell": "L9",
+    "example_formula": "=IF(OR(K9=\"Review billing\",K9=\"Follow up\",K9=\"No cash due\"),H9-I9,\"\")",
+    "normalized_formula": "=IF(OR(ZY2000=\"Review billing\",ZY2000=\"Follow up\",ZY2000=\"No cash due\"),ZV2000-ZW2000,\"\")"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Changes",
+    "column": "E",
+    "count": 1,
+    "example_cell": "E40",
+    "example_formula": "=IF(COUNT(E9:E38)=0,\"\",SUM(E9:E38))",
+    "normalized_formula": "=IF(COUNT(ZZ1969:ZZ1998)=0,\"\",SUM(ZZ1969:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Changes",
+    "column": "F",
+    "count": 1,
+    "example_cell": "F40",
+    "example_formula": "=IF(COUNT(F9:F38)=0,\"\",SUM(F9:F38))",
+    "normalized_formula": "=IF(COUNT(ZZ1969:ZZ1998)=0,\"\",SUM(ZZ1969:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Changes",
+    "column": "G",
+    "count": 1,
+    "example_cell": "G40",
+    "example_formula": "=IF(COUNT(G9:G38)=0,\"\",SUM(G9:G38))",
+    "normalized_formula": "=IF(COUNT(ZZ1969:ZZ1998)=0,\"\",SUM(ZZ1969:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Changes",
+    "column": "H",
+    "count": 1,
+    "example_cell": "H40",
+    "example_formula": "=IF(COUNT(H9:H38)=0,\"\",SUM(H9:H38))",
+    "normalized_formula": "=IF(COUNT(ZZ1969:ZZ1998)=0,\"\",SUM(ZZ1969:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Changes",
+    "column": "I",
+    "count": 1,
+    "example_cell": "I40",
+    "example_formula": "=IF(COUNT(I9:I38)=0,\"\",SUM(I9:I38))",
+    "normalized_formula": "=IF(COUNT(ZZ1969:ZZ1998)=0,\"\",SUM(ZZ1969:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Changes",
+    "column": "J",
+    "count": 1,
+    "example_cell": "J40",
+    "example_formula": "=IF(COUNT(J9:J38)=0,\"\",SUM(J9:J38))",
+    "normalized_formula": "=IF(COUNT(ZZ1969:ZZ1998)=0,\"\",SUM(ZZ1969:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Changes",
+    "column": "L",
+    "count": 1,
+    "example_cell": "L40",
+    "example_formula": "=IF(COUNT(L9:L38)=0,\"\",SUM(L9:L38))",
+    "normalized_formula": "=IF(COUNT(ZZ1969:ZZ1998)=0,\"\",SUM(ZZ1969:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Cash",
+    "column": "E",
+    "count": 13,
+    "example_cell": "E10",
+    "example_formula": "=IF(OR(B10=\"\",COUNT(C10:D10)<2,MIN(C10:D10)<0),\"\",C10-D10)",
+    "normalized_formula": "=IF(OR(ZW2000=\"\",COUNT(ZX2000:ZY2000)<2,MIN(ZX2000:ZY2000)<0),\"\",ZX2000-ZY2000)"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Cash",
+    "column": "F",
+    "count": 1,
+    "example_cell": "F10",
+    "example_formula": "=IF(COUNT($C$6,E10)<2,\"\",$C$6+E10)",
+    "normalized_formula": "=IF(COUNT($C$6,ZY2000)<2,\"\",$C$6+ZY2000)"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Cash",
+    "column": "G",
+    "count": 13,
+    "example_cell": "G10",
+    "example_formula": "=IF(OR(COUNT($C$7,F10)<2,$C$7<0),\"\",MAX(0,$C$7-F10))",
+    "normalized_formula": "=IF(OR(COUNT($C$7,ZY2000)<2,$C$7<0),\"\",MAX(0,$C$7-ZY2000))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Cash",
+    "column": "F",
+    "count": 12,
+    "example_cell": "F11",
+    "example_formula": "=IF(COUNT(F10,E11)<2,\"\",F10+E11)",
+    "normalized_formula": "=IF(COUNT(ZZ1999,ZY2000)<2,\"\",ZZ1999+ZY2000)"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Cash",
+    "column": "F",
+    "count": 1,
+    "example_cell": "F24",
+    "example_formula": "=IF(COUNT(F10:F22)=0,\"\",MIN(C6,F10:F22))",
+    "normalized_formula": "=IF(COUNT(ZZ1986:ZZ1998)=0,\"\",MIN(ZW1982,ZZ1986:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Cash",
+    "column": "G",
+    "count": 1,
+    "example_cell": "G25",
+    "example_formula": "=IF(OR(COUNT(C7,F24)<2,C7<0),\"\",MAX(0,C7-F24))",
+    "normalized_formula": "=IF(OR(COUNT(ZV1982,ZY1999)<2,ZV1982<0),\"\",MAX(0,ZV1982-ZY1999))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Cash",
+    "column": "G",
+    "count": 1,
+    "example_cell": "G26",
+    "example_formula": "=IF(COUNT(C6:C7)<2,\"Enter opening cash and cushion\",IF(C7<0,\"Enter a nonnegative cushion\",IF(COUNTA(B10:D22)=0,\"No periods entered\",IF(COUNTA(B10:D22)<>3*COUNT(F10:F22),\"Resolve missing periods\",\"No gaps in entered periods\"))))",
+    "normalized_formula": "=IF(COUNT(ZV1980:ZV1981)<2,\"Enter opening cash and cushion\",IF(ZV1981<0,\"Enter a nonnegative cushion\",IF(COUNTA(ZU1984:ZW1996)=0,\"No periods entered\",IF(COUNTA(ZU1984:ZW1996)<>3*COUNT(ZY1984:ZY1996),\"Resolve missing periods\",\"No gaps in entered periods\"))))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Weekly",
+    "column": "F",
+    "count": 1,
+    "example_cell": "F6",
+    "example_formula": "=ROWS(B9:B17)-COUNTIF(C9:C17,\"Complete\")",
+    "normalized_formula": "=ROWS(ZV2003:ZV2011)-COUNTIF(ZW2003:ZW2011,\"Complete\")"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Customers",
+    "column": "F",
+    "count": 25,
+    "example_cell": "F9",
+    "example_formula": "=IF(OR(B9=\"\",COUNT(D9:E9)<2,MIN(D9:E9)<0),\"\",SUM(D9:E9))",
+    "normalized_formula": "=IF(OR(ZV2000=\"\",COUNT(ZX2000:ZY2000)<2,MIN(ZX2000:ZY2000)<0),\"\",SUM(ZX2000:ZY2000))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Customers",
+    "column": "G",
+    "count": 25,
+    "example_cell": "G9",
+    "example_formula": "=IF(OR(B9=\"\",COUNT(C9,F9)<2,C9<0),\"\",C9-F9)",
+    "normalized_formula": "=IF(OR(ZU2000=\"\",COUNT(ZV2000,ZY2000)<2,ZV2000<0),\"\",ZV2000-ZY2000)"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Customers",
+    "column": "H",
+    "count": 25,
+    "example_cell": "H9",
+    "example_formula": "=IF(COUNT(G9)=0,\"\",IFERROR(G9/C9,\"n.a.\"))",
+    "normalized_formula": "=IF(COUNT(ZY2000)=0,\"\",IFERROR(ZY2000/ZU2000,\"n.a.\"))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Customers",
+    "column": "J",
+    "count": 25,
+    "example_cell": "J9",
+    "example_formula": "=IF(COUNT(G9,I9)<2,\"\",IF(I9<0,\"\",IFERROR(G9/I9,\"n.a.\")))",
+    "normalized_formula": "=IF(COUNT(ZW2000,ZY2000)<2,\"\",IF(ZY2000<0,\"\",IFERROR(ZW2000/ZY2000,\"n.a.\")))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Customers",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C35",
+    "example_formula": "=IF(OR($C$36<>\"\",COUNT(C9:C33)=0,COUNTA(B9:B33)<>COUNT(C9:C33),AND(\"C\"<>\"G\",MIN(C9:C33)<0)),\"\",SUM(C9:C33))",
+    "normalized_formula": "=IF(OR($C$36<>\"\",COUNT(ZZ1974:ZZ1998)=0,COUNTA(ZY1974:ZY1998)<>COUNT(ZZ1974:ZZ1998),AND(\"C\"<>\"G\",MIN(ZZ1974:ZZ1998)<0)),\"\",SUM(ZZ1974:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Customers",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D35",
+    "example_formula": "=IF(OR($C$36<>\"\",COUNT(D9:D33)=0,COUNTA(B9:B33)<>COUNT(D9:D33),AND(\"D\"<>\"G\",MIN(D9:D33)<0)),\"\",SUM(D9:D33))",
+    "normalized_formula": "=IF(OR($C$36<>\"\",COUNT(ZZ1974:ZZ1998)=0,COUNTA(ZX1974:ZX1998)<>COUNT(ZZ1974:ZZ1998),AND(\"D\"<>\"G\",MIN(ZZ1974:ZZ1998)<0)),\"\",SUM(ZZ1974:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Customers",
+    "column": "E",
+    "count": 1,
+    "example_cell": "E35",
+    "example_formula": "=IF(OR($C$36<>\"\",COUNT(E9:E33)=0,COUNTA(B9:B33)<>COUNT(E9:E33),AND(\"E\"<>\"G\",MIN(E9:E33)<0)),\"\",SUM(E9:E33))",
+    "normalized_formula": "=IF(OR($C$36<>\"\",COUNT(ZZ1974:ZZ1998)=0,COUNTA(ZW1974:ZW1998)<>COUNT(ZZ1974:ZZ1998),AND(\"E\"<>\"G\",MIN(ZZ1974:ZZ1998)<0)),\"\",SUM(ZZ1974:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Customers",
+    "column": "F",
+    "count": 1,
+    "example_cell": "F35",
+    "example_formula": "=IF(OR($C$36<>\"\",COUNT(F9:F33)=0,COUNTA(B9:B33)<>COUNT(F9:F33),AND(\"F\"<>\"G\",MIN(F9:F33)<0)),\"\",SUM(F9:F33))",
+    "normalized_formula": "=IF(OR($C$36<>\"\",COUNT(ZZ1974:ZZ1998)=0,COUNTA(ZV1974:ZV1998)<>COUNT(ZZ1974:ZZ1998),AND(\"F\"<>\"G\",MIN(ZZ1974:ZZ1998)<0)),\"\",SUM(ZZ1974:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Customers",
+    "column": "G",
+    "count": 1,
+    "example_cell": "G35",
+    "example_formula": "=IF(OR($C$36<>\"\",COUNT(G9:G33)=0,COUNTA(B9:B33)<>COUNT(G9:G33),AND(\"G\"<>\"G\",MIN(G9:G33)<0)),\"\",SUM(G9:G33))",
+    "normalized_formula": "=IF(OR($C$36<>\"\",COUNT(ZZ1974:ZZ1998)=0,COUNTA(ZU1974:ZU1998)<>COUNT(ZZ1974:ZZ1998),AND(\"G\"<>\"G\",MIN(ZZ1974:ZZ1998)<0)),\"\",SUM(ZZ1974:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Customers",
+    "column": "H",
+    "count": 1,
+    "example_cell": "H35",
+    "example_formula": "=IF(OR(COUNT(C35,G35)<2,COUNTA(B9:B33)<>COUNT(G9:G33)),\"\",IFERROR(G35/C35,\"n.a.\"))",
+    "normalized_formula": "=IF(OR(COUNT(ZU2000,ZY2000)<2,COUNTA(ZT1974:ZT1998)<>COUNT(ZY1974:ZY1998)),\"\",IFERROR(ZY2000/ZU2000,\"n.a.\"))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Customers",
+    "column": "I",
+    "count": 1,
+    "example_cell": "I35",
+    "example_formula": "=IF(OR($C$36<>\"\",COUNT(I9:I33)=0,COUNTA(B9:B33)<>COUNT(I9:I33),AND(\"I\"<>\"G\",MIN(I9:I33)<0)),\"\",SUM(I9:I33))",
+    "normalized_formula": "=IF(OR($C$36<>\"\",COUNT(ZZ1974:ZZ1998)=0,COUNTA(ZS1974:ZS1998)<>COUNT(ZZ1974:ZZ1998),AND(\"I\"<>\"G\",MIN(ZZ1974:ZZ1998)<0)),\"\",SUM(ZZ1974:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Customers",
+    "column": "J",
+    "count": 1,
+    "example_cell": "J35",
+    "example_formula": "=IF(OR(COUNT(G35,I35)<2,COUNTA(B9:B33)<>COUNT(G9:G33),COUNTA(B9:B33)<>COUNT(I9:I33)),\"\",IFERROR(G35/I35,\"n.a.\"))",
+    "normalized_formula": "=IF(OR(COUNT(ZW2000,ZY2000)<2,COUNTA(ZR1974:ZR1998)<>COUNT(ZW1974:ZW1998),COUNTA(ZR1974:ZR1998)<>COUNT(ZY1974:ZY1998)),\"\",IFERROR(ZW2000/ZY2000,\"n.a.\"))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Customers",
+    "column": "K",
+    "count": 1,
+    "example_cell": "K35",
+    "example_formula": "=IF(OR($C$36<>\"\",COUNT(K9:K33)=0,COUNTA(B9:B33)<>COUNT(K9:K33),AND(\"K\"<>\"G\",MIN(K9:K33)<0)),\"\",SUM(K9:K33))",
+    "normalized_formula": "=IF(OR($C$36<>\"\",COUNT(ZZ1974:ZZ1998)=0,COUNTA(ZQ1974:ZQ1998)<>COUNT(ZZ1974:ZZ1998),AND(\"K\"<>\"G\",MIN(ZZ1974:ZZ1998)<0)),\"\",SUM(ZZ1974:ZZ1998))"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "Customers",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C36",
+    "example_formula": "=IF(COUNTIFS(B9:B33,\"\",C9:C33,\"<>\")+COUNTIFS(B9:B33,\"\",D9:D33,\"<>\")+COUNTIFS(B9:B33,\"\",E9:E33,\"<>\")+COUNTIFS(B9:B33,\"\",I9:I33,\"<>\")+COUNTIFS(B9:B33,\"\",K9:K33,\"<>\")>0,\"Add customer name\",\"\")",
+    "normalized_formula": "=IF(COUNTIFS(ZY1973:ZY1997,\"\",ZZ1973:ZZ1997,\"<>\")+COUNTIFS(ZY1973:ZY1997,\"\",AAA1973:AAA1997,\"<>\")+COUNTIFS(ZY1973:ZY1997,\"\",AAB1973:AAB1997,\"<>\")+COUNTIFS(ZY1973:ZY1997,\"\",AAF1973:AAF1997,\"<>\")+COUNTIFS(ZY1973:ZY1997,\"\",AAH1973:AAH1997,\"<>\")>0,\"Add customer name\",\"\")"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "30 Days",
+    "column": "F",
+    "count": 1,
+    "example_cell": "F6",
+    "example_formula": "=COUNTIF(G9:G38,\"Complete\")",
+    "normalized_formula": "=COUNTIF(AAA2003:AAA2032,\"Complete\")"
+  },
+  {
+    "workbook": "Prisma-Contractor-Toolkit-Demo.xlsx",
+    "sheet": "30 Days",
+    "column": "E",
+    "count": 30,
+    "example_cell": "E9",
+    "example_formula": "=IF(COUNT($C$6)=0,\"\",IF(OR($C$6<61,$C$6>2958436,INT($C$6)<>$C$6),\"\",$C$6+B9-1))",
+    "normalized_formula": "=IF(COUNT($C$6)=0,\"\",IF(OR($C$6<61,$C$6>2958436,INT($C$6)<>$C$6),\"\",$C$6+ZW2000-1))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Start Here",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D10",
+    "example_formula": "=IF(NOT(IFERROR(AND(LEN(D6)=3,CODE(UPPER(MID(D6,1,1)))>=65,CODE(UPPER(MID(D6,1,1)))<=90,CODE(UPPER(MID(D6,2,1)))>=65,CODE(UPPER(MID(D6,2,1)))<=90,CODE(UPPER(MID(D6,3,1)))>=65,CODE(UPPER(MID(D6,3,1)))<=90),FALSE)),\"Use a 3-letter currency code\",IF(OR(AND(D7<>\"\",NOT(AND(COUNT(D7)=1,D7>=DATE(2000,1,1),D7<=DATE(2099,12,31),IFERROR(D7=INT(D7),FALSE)))),AND(D8<>\"\",NOT(AND(COUNT(D8)=1,D8>=DATE(2000,1,1),D8<=DATE(2099,12,31),IFERROR(D8=INT(D8),FALSE))))),\"Use valid dates\",IF(AND(D7<>\"\",D8<>\"\",D7>D8),\"From is after Through\",\"OK\")))",
+    "normalized_formula": "=IF(NOT(IFERROR(AND(LEN(ZZ1996)=3,CODE(UPPER(MID(ZZ1996,1,1)))>=65,CODE(UPPER(MID(ZZ1996,1,1)))<=90,CODE(UPPER(MID(ZZ1996,2,1)))>=65,CODE(UPPER(MID(ZZ1996,2,1)))<=90,CODE(UPPER(MID(ZZ1996,3,1)))>=65,CODE(UPPER(MID(ZZ1996,3,1)))<=90),FALSE)),\"Use a 3-letter currency code\",IF(OR(AND(ZZ1997<>\"\",NOT(AND(COUNT(ZZ1997)=1,ZZ1997>=DATE(2000,1,1),ZZ1997<=DATE(2099,12,31),IFERROR(ZZ1997=INT(ZZ1997),FALSE)))),AND(ZZ1998<>\"\",NOT(AND(COUNT(ZZ1998)=1,ZZ1998>=DATE(2000,1,1),ZZ1998<=DATE(2099,12,31),IFERROR(ZZ1998=INT(ZZ1998),FALSE))))),\"Use valid dates\",IF(AND(ZZ1997<>\"\",ZZ1998<>\"\",ZZ1997>ZZ1998),\"From is after Through\",\"OK\")))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Dashboard",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C5",
+    "example_formula": "='Start Here'!D6",
+    "normalized_formula": "='Start Here'!AAA2001"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Dashboard",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C6",
+    "example_formula": "=IF('Start Here'!D9=\"\",\"All events\",'Start Here'!D9)",
+    "normalized_formula": "=IF('Start Here'!AAA2003=\"\",\"All events\",'Start Here'!AAA2003)"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Dashboard",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C7",
+    "example_formula": "=IF('Start Here'!D10<>\"OK\",\"Check Start Here\",IF('Start Here'!D7=\"\",\"Earliest\",TEXT('Start Here'!D7,\"yyyy-mm-dd\"))&\" to \"&IF('Start Here'!D8=\"\",\"Latest\",TEXT('Start Here'!D8,\"yyyy-mm-dd\")))",
+    "normalized_formula": "=IF('Start Here'!AAA2003<>\"OK\",\"Check Start Here\",IF('Start Here'!AAA2000=\"\",\"Earliest\",TEXT('Start Here'!AAA2000,\"yyyy-mm-dd\"))&\" to \"&IF('Start Here'!AAA2001=\"\",\"Latest\",TEXT('Start Here'!AAA2001,\"yyyy-mm-dd\")))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Dashboard",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C9",
+    "example_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$K$8:$K$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$K$8:$K$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+    "normalized_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$K$8:$K$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$K$8:$K$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Dashboard",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D9",
+    "example_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$K$8:$K$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$K$8:$K$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+    "normalized_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$K$8:$K$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$K$8:$K$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Dashboard",
+    "column": "E",
+    "count": 8,
+    "example_cell": "E9",
+    "example_formula": "=IF(C9=\"\",\"\",SUM(C9:D9))",
+    "normalized_formula": "=IF(ZX2000=\"\",\"\",SUM(ZX2000:ZY2000))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Dashboard",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C10",
+    "example_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$L$8:$L$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$L$8:$L$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+    "normalized_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$L$8:$L$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$L$8:$L$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Dashboard",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D10",
+    "example_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$L$8:$L$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$L$8:$L$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+    "normalized_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$L$8:$L$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$L$8:$L$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Dashboard",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C11",
+    "example_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$I$8:$I$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$I$8:$I$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+    "normalized_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$I$8:$I$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$I$8:$I$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Dashboard",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D11",
+    "example_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$I$8:$I$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$I$8:$I$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+    "normalized_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$I$8:$I$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$I$8:$I$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Dashboard",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C12",
+    "example_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$J$8:$J$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$J$8:$J$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+    "normalized_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$J$8:$J$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$J$8:$J$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Dashboard",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D12",
+    "example_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$J$8:$J$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$J$8:$J$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+    "normalized_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$J$8:$J$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$J$8:$J$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Dashboard",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C13",
+    "example_formula": "=IF(C9=\"\",\"\",C9-SUM(C10:C12))",
+    "normalized_formula": "=IF(ZZ1996=\"\",\"\",ZZ1996-SUM(ZZ1997:ZZ1999))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Dashboard",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D13",
+    "example_formula": "=IF(D9=\"\",\"\",D9-SUM(D10:D12))",
+    "normalized_formula": "=IF(ZZ1996=\"\",\"\",ZZ1996-SUM(ZZ1997:ZZ1999))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Dashboard",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C14",
+    "example_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Expenses!$F$8:$F$507,Expenses!$G$8:$G$507,\"OK\",Expenses!$C$8:$C$507,C$8,Expenses!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Expenses!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Expenses!$F$8:$F$507,Expenses!$G$8:$G$507,\"OK\",Expenses!$C$8:$C$507,C$8,Expenses!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Expenses!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Expenses!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+    "normalized_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Expenses!$F$8:$F$507,Expenses!$G$8:$G$507,\"OK\",Expenses!$C$8:$C$507,ZZ$8,Expenses!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Expenses!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Expenses!$F$8:$F$507,Expenses!$G$8:$G$507,\"OK\",Expenses!$C$8:$C$507,ZZ$8,Expenses!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Expenses!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Expenses!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Dashboard",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D14",
+    "example_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Expenses!$F$8:$F$507,Expenses!$G$8:$G$507,\"OK\",Expenses!$C$8:$C$507,D$8,Expenses!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Expenses!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Expenses!$F$8:$F$507,Expenses!$G$8:$G$507,\"OK\",Expenses!$C$8:$C$507,D$8,Expenses!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Expenses!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Expenses!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+    "normalized_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Expenses!$F$8:$F$507,Expenses!$G$8:$G$507,\"OK\",Expenses!$C$8:$C$507,ZZ$8,Expenses!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Expenses!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Expenses!$F$8:$F$507,Expenses!$G$8:$G$507,\"OK\",Expenses!$C$8:$C$507,ZZ$8,Expenses!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Expenses!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Expenses!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Dashboard",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C15",
+    "example_formula": "=IF(C13=\"\",\"\",C13-C14)",
+    "normalized_formula": "=IF(ZZ1998=\"\",\"\",ZZ1998-ZZ1999)"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Dashboard",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D15",
+    "example_formula": "=IF(D13=\"\",\"\",D13-D14)",
+    "normalized_formula": "=IF(ZZ1998=\"\",\"\",ZZ1998-ZZ1999)"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Dashboard",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C16",
+    "example_formula": "=IF(C9=\"\",\"\",IF(C9>0,IFERROR(C15/C9,\"n.a.\"),\"n.a.\"))",
+    "normalized_formula": "=IF(ZZ1993=\"\",\"\",IF(ZZ1993>0,IFERROR(ZZ1999/ZZ1993,\"n.a.\"),\"n.a.\"))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Dashboard",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D16",
+    "example_formula": "=IF(D9=\"\",\"\",IF(D9>0,IFERROR(D15/D9,\"n.a.\"),\"n.a.\"))",
+    "normalized_formula": "=IF(ZZ1993=\"\",\"\",IF(ZZ1993>0,IFERROR(ZZ1999/ZZ1993,\"n.a.\"),\"n.a.\"))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Dashboard",
+    "column": "E",
+    "count": 1,
+    "example_cell": "E16",
+    "example_formula": "=IF(E9=\"\",\"\",IF(E9>0,IFERROR(E15/E9,\"n.a.\"),\"n.a.\"))",
+    "normalized_formula": "=IF(ZZ1993=\"\",\"\",IF(ZZ1993>0,IFERROR(ZZ1999/ZZ1993,\"n.a.\"),\"n.a.\"))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Dashboard",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C17",
+    "example_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",-SUMIFS(Activity!$N$8:$N$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),-SUMIFS(Activity!$N$8:$N$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+    "normalized_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",-SUMIFS(Activity!$N$8:$N$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),-SUMIFS(Activity!$N$8:$N$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Dashboard",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D17",
+    "example_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",-SUMIFS(Activity!$N$8:$N$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),-SUMIFS(Activity!$N$8:$N$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+    "normalized_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",-SUMIFS(Activity!$N$8:$N$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),-SUMIFS(Activity!$N$8:$N$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Dashboard",
+    "column": "E",
+    "count": 1,
+    "example_cell": "E21",
+    "example_formula": "=COUNTIF(Products!$L$8:$L$107,\"Fix*\")",
+    "normalized_formula": "=COUNTIF(Products!$L$8:$L$107,\"Fix*\")"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Dashboard",
+    "column": "E",
+    "count": 1,
+    "example_cell": "E22",
+    "example_formula": "=COUNTIF(Activity!$O$8:$O$507,\"Fix*\")",
+    "normalized_formula": "=COUNTIF(Activity!$O$8:$O$507,\"Fix*\")"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Dashboard",
+    "column": "E",
+    "count": 1,
+    "example_cell": "E23",
+    "example_formula": "=COUNTIF(Expenses!$G$8:$G$507,\"Fix*\")",
+    "normalized_formula": "=COUNTIF(Expenses!$G$8:$G$507,\"Fix*\")"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Dashboard",
+    "column": "E",
+    "count": 1,
+    "example_cell": "E24",
+    "example_formula": "=COUNTIF(Products!$K$8:$K$107,\"Negative stock\")",
+    "normalized_formula": "=COUNTIF(Products!$K$8:$K$107,\"Negative stock\")"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Dashboard",
+    "column": "B",
+    "count": 1,
+    "example_cell": "B25",
+    "example_formula": "=IF('Start Here'!D10<>\"OK\",\"Fix settings on Start Here to see totals.\",IF(SUM(E21:E23)>0,\"Totals exclude invalid rows. Check the highlighted records.\",\"Only valid rows are included.\"))",
+    "normalized_formula": "=IF('Start Here'!AAB1985<>\"OK\",\"Fix settings on Start Here to see totals.\",IF(SUM(AAC1996:AAC1998)>0,\"Totals exclude invalid rows. Check the highlighted records.\",\"Only valid rows are included.\"))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Products",
+    "column": "I",
+    "count": 100,
+    "example_cell": "I8",
+    "example_formula": "=IF(L8<>\"OK\",\"\",SUM(E8:H8))",
+    "normalized_formula": "=IF(AAC2000<>\"OK\",\"\",SUM(ZV2000:ZY2000))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Products",
+    "column": "J",
+    "count": 100,
+    "example_cell": "J8",
+    "example_formula": "=IF(L8<>\"OK\",\"\",D8+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B8,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+    "normalized_formula": "=IF(AAB2000<>\"OK\",\"\",ZT2000+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(ZR2000,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Products",
+    "column": "K",
+    "count": 100,
+    "example_cell": "K8",
+    "example_formula": "=IF(L8<>\"OK\",\"\",IF(J8<0,\"Negative stock\",IF(J8=0,\"Out of stock\",\"OK\")))",
+    "normalized_formula": "=IF(AAA2000<>\"OK\",\"\",IF(ZY2000<0,\"Negative stock\",IF(ZY2000=0,\"Out of stock\",\"OK\")))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Products",
+    "column": "L",
+    "count": 100,
+    "example_cell": "L8",
+    "example_formula": "=IF(COUNTA(B8:H8)=0,\"\",IF(OR(LEN(TRIM(B8))=0,COUNT(B8)>0,LEN(TRIM(C8))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B8,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D8)<>1,D8<0,NOT(IFERROR(D8=INT(D8),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E8:H8)<>4,MIN(E8:H8)<0),\"Fix unit costs\",\"OK\")))))",
+    "normalized_formula": "=IF(COUNTA(ZP2000:ZV2000)=0,\"\",IF(OR(LEN(TRIM(ZP2000))=0,COUNT(ZP2000)>0,LEN(TRIM(ZQ2000))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(ZP2000,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(ZR2000)<>1,ZR2000<0,NOT(IFERROR(ZR2000=INT(ZR2000),FALSE))),\"Fix opening qty\",IF(OR(COUNT(ZS2000:ZV2000)<>4,MIN(ZS2000:ZV2000)<0),\"Fix unit costs\",\"OK\")))))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Activity",
+    "column": "K",
+    "count": 500,
+    "example_cell": "K8",
+    "example_formula": "=IF(O8<>\"OK\",\"\",IF(C8=\"Sale\",G8*H8,IF(C8=\"Return\",-G8*H8,0)))",
+    "normalized_formula": "=IF(AAD2000<>\"OK\",\"\",IF(ZR2000=\"Sale\",ZV2000*ZW2000,IF(ZR2000=\"Return\",-ZV2000*ZW2000,0)))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Activity",
+    "column": "L",
+    "count": 500,
+    "example_cell": "L8",
+    "example_formula": "=IF(O8<>\"OK\",\"\",IF(C8=\"Sale\",G8*INDEX(Products!$I$8:$I$107,MATCH(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(D8,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Products!$B$8:$B$107,0)),IF(C8=\"Return\",-G8*INDEX(Products!$I$8:$I$107,MATCH(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(D8,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Products!$B$8:$B$107,0)),0)))",
+    "normalized_formula": "=IF(AAC2000<>\"OK\",\"\",IF(ZQ2000=\"Sale\",ZU2000*INDEX(Products!$I$8:$I$107,MATCH(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(ZR2000,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Products!$B$8:$B$107,0)),IF(ZQ2000=\"Return\",-ZU2000*INDEX(Products!$I$8:$I$107,MATCH(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(ZR2000,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Products!$B$8:$B$107,0)),0)))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Activity",
+    "column": "M",
+    "count": 500,
+    "example_cell": "M8",
+    "example_formula": "=IF(O8<>\"OK\",\"\",K8-L8-I8-J8)",
+    "normalized_formula": "=IF(AAB2000<>\"OK\",\"\",ZX2000-ZY2000-ZV2000-ZW2000)"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Activity",
+    "column": "N",
+    "count": 500,
+    "example_cell": "N8",
+    "example_formula": "=IF(O8<>\"OK\",\"\",IF(OR(C8=\"Sale\",C8=\"Stock Out\"),-G8,G8))",
+    "normalized_formula": "=IF(AAA2000<>\"OK\",\"\",IF(OR(ZO2000=\"Sale\",ZO2000=\"Stock Out\"),-ZS2000,ZS2000))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Activity",
+    "column": "O",
+    "count": 500,
+    "example_cell": "O8",
+    "example_formula": "=IF(COUNTA(B8:J8)=0,\"\",IF(NOT(AND(COUNT(B8)=1,B8>=DATE(2000,1,1),B8<=DATE(2099,12,31),IFERROR(B8=INT(B8),FALSE))),\"Fix date\",IF(NOT(OR(OR(C8=\"Sale\",C8=\"Return\"),OR(C8=\"Stock In\",C8=\"Stock Out\"))),\"Fix type\",IF(OR(LEN(TRIM(D8))=0,COUNT(D8)>0,COUNTIFS(Products!$B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(D8,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Products!$L$8:$L$107,\"OK\")<>1),\"Fix SKU or product\",IF(OR(COUNT(G8)<>1,G8<=0,NOT(IFERROR(G8=INT(G8),FALSE))),\"Fix qty\",IF(OR(C8=\"Sale\",C8=\"Return\"),IF(NOT(OR(E8=\"Market\",E8=\"Online\")),\"Fix channel\",IF(NOT(AND(AND(COUNT(H8)=1,H8>=0),OR(I8=\"\",AND(COUNT(I8)=1,I8>=0)),OR(J8=\"\",AND(COUNT(J8)=1,J8>=0)))),\"Fix price or fees\",\"OK\")),IF(OR(E8<>\"\",COUNTA(H8:J8)>0),\"Clear channel / price\",\"OK\")))))))",
+    "normalized_formula": "=IF(COUNTA(ZM2000:ZU2000)=0,\"\",IF(NOT(AND(COUNT(ZM2000)=1,ZM2000>=DATE(2000,1,1),ZM2000<=DATE(2099,12,31),IFERROR(ZM2000=INT(ZM2000),FALSE))),\"Fix date\",IF(NOT(OR(OR(ZN2000=\"Sale\",ZN2000=\"Return\"),OR(ZN2000=\"Stock In\",ZN2000=\"Stock Out\"))),\"Fix type\",IF(OR(LEN(TRIM(ZO2000))=0,COUNT(ZO2000)>0,COUNTIFS(Products!$B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(ZO2000,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Products!$L$8:$L$107,\"OK\")<>1),\"Fix SKU or product\",IF(OR(COUNT(ZR2000)<>1,ZR2000<=0,NOT(IFERROR(ZR2000=INT(ZR2000),FALSE))),\"Fix qty\",IF(OR(ZN2000=\"Sale\",ZN2000=\"Return\"),IF(NOT(OR(ZP2000=\"Market\",ZP2000=\"Online\")),\"Fix channel\",IF(NOT(AND(AND(COUNT(ZS2000)=1,ZS2000>=0),OR(ZT2000=\"\",AND(COUNT(ZT2000)=1,ZT2000>=0)),OR(ZU2000=\"\",AND(COUNT(ZU2000)=1,ZU2000>=0)))),\"Fix price or fees\",\"OK\")),IF(OR(ZP2000<>\"\",COUNTA(ZS2000:ZU2000)>0),\"Clear channel / price\",\"OK\")))))))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "sheet": "Expenses",
+    "column": "G",
+    "count": 500,
+    "example_cell": "G8",
+    "example_formula": "=IF(COUNTA(B8:F8)=0,\"\",IF(NOT(AND(COUNT(B8)=1,B8>=DATE(2000,1,1),B8<=DATE(2099,12,31),IFERROR(B8=INT(B8),FALSE))),\"Fix date\",IF(NOT(OR(C8=\"Market\",C8=\"Online\")),\"Fix channel\",IF(LEN(TRIM(E8))=0,\"Fix description\",IF(OR(COUNT(F8)<>1,F8<=0),\"Fix amount\",\"OK\")))))",
+    "normalized_formula": "=IF(COUNTA(ZU2000:ZY2000)=0,\"\",IF(NOT(AND(COUNT(ZU2000)=1,ZU2000>=DATE(2000,1,1),ZU2000<=DATE(2099,12,31),IFERROR(ZU2000=INT(ZU2000),FALSE))),\"Fix date\",IF(NOT(OR(ZV2000=\"Market\",ZV2000=\"Online\")),\"Fix channel\",IF(LEN(TRIM(ZX2000))=0,\"Fix description\",IF(OR(COUNT(ZY2000)<>1,ZY2000<=0),\"Fix amount\",\"OK\")))))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Start Here",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D10",
+    "example_formula": "=IF(NOT(IFERROR(AND(LEN(D6)=3,CODE(UPPER(MID(D6,1,1)))>=65,CODE(UPPER(MID(D6,1,1)))<=90,CODE(UPPER(MID(D6,2,1)))>=65,CODE(UPPER(MID(D6,2,1)))<=90,CODE(UPPER(MID(D6,3,1)))>=65,CODE(UPPER(MID(D6,3,1)))<=90),FALSE)),\"Use a 3-letter currency code\",IF(OR(AND(D7<>\"\",NOT(AND(COUNT(D7)=1,D7>=DATE(2000,1,1),D7<=DATE(2099,12,31),IFERROR(D7=INT(D7),FALSE)))),AND(D8<>\"\",NOT(AND(COUNT(D8)=1,D8>=DATE(2000,1,1),D8<=DATE(2099,12,31),IFERROR(D8=INT(D8),FALSE))))),\"Use valid dates\",IF(AND(D7<>\"\",D8<>\"\",D7>D8),\"From is after Through\",\"OK\")))",
+    "normalized_formula": "=IF(NOT(IFERROR(AND(LEN(ZZ1996)=3,CODE(UPPER(MID(ZZ1996,1,1)))>=65,CODE(UPPER(MID(ZZ1996,1,1)))<=90,CODE(UPPER(MID(ZZ1996,2,1)))>=65,CODE(UPPER(MID(ZZ1996,2,1)))<=90,CODE(UPPER(MID(ZZ1996,3,1)))>=65,CODE(UPPER(MID(ZZ1996,3,1)))<=90),FALSE)),\"Use a 3-letter currency code\",IF(OR(AND(ZZ1997<>\"\",NOT(AND(COUNT(ZZ1997)=1,ZZ1997>=DATE(2000,1,1),ZZ1997<=DATE(2099,12,31),IFERROR(ZZ1997=INT(ZZ1997),FALSE)))),AND(ZZ1998<>\"\",NOT(AND(COUNT(ZZ1998)=1,ZZ1998>=DATE(2000,1,1),ZZ1998<=DATE(2099,12,31),IFERROR(ZZ1998=INT(ZZ1998),FALSE))))),\"Use valid dates\",IF(AND(ZZ1997<>\"\",ZZ1998<>\"\",ZZ1997>ZZ1998),\"From is after Through\",\"OK\")))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Dashboard",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C5",
+    "example_formula": "='Start Here'!D6",
+    "normalized_formula": "='Start Here'!AAA2001"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Dashboard",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C6",
+    "example_formula": "=IF('Start Here'!D9=\"\",\"All events\",'Start Here'!D9)",
+    "normalized_formula": "=IF('Start Here'!AAA2003=\"\",\"All events\",'Start Here'!AAA2003)"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Dashboard",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C7",
+    "example_formula": "=IF('Start Here'!D10<>\"OK\",\"Check Start Here\",IF('Start Here'!D7=\"\",\"Earliest\",TEXT('Start Here'!D7,\"yyyy-mm-dd\"))&\" to \"&IF('Start Here'!D8=\"\",\"Latest\",TEXT('Start Here'!D8,\"yyyy-mm-dd\")))",
+    "normalized_formula": "=IF('Start Here'!AAA2003<>\"OK\",\"Check Start Here\",IF('Start Here'!AAA2000=\"\",\"Earliest\",TEXT('Start Here'!AAA2000,\"yyyy-mm-dd\"))&\" to \"&IF('Start Here'!AAA2001=\"\",\"Latest\",TEXT('Start Here'!AAA2001,\"yyyy-mm-dd\")))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Dashboard",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C9",
+    "example_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$K$8:$K$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$K$8:$K$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+    "normalized_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$K$8:$K$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$K$8:$K$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Dashboard",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D9",
+    "example_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$K$8:$K$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$K$8:$K$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+    "normalized_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$K$8:$K$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$K$8:$K$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Dashboard",
+    "column": "E",
+    "count": 8,
+    "example_cell": "E9",
+    "example_formula": "=IF(C9=\"\",\"\",SUM(C9:D9))",
+    "normalized_formula": "=IF(ZX2000=\"\",\"\",SUM(ZX2000:ZY2000))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Dashboard",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C10",
+    "example_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$L$8:$L$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$L$8:$L$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+    "normalized_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$L$8:$L$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$L$8:$L$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Dashboard",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D10",
+    "example_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$L$8:$L$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$L$8:$L$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+    "normalized_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$L$8:$L$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$L$8:$L$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Dashboard",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C11",
+    "example_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$I$8:$I$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$I$8:$I$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+    "normalized_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$I$8:$I$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$I$8:$I$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Dashboard",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D11",
+    "example_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$I$8:$I$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$I$8:$I$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+    "normalized_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$I$8:$I$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$I$8:$I$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Dashboard",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C12",
+    "example_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$J$8:$J$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$J$8:$J$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+    "normalized_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$J$8:$J$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$J$8:$J$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Dashboard",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D12",
+    "example_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$J$8:$J$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$J$8:$J$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+    "normalized_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$J$8:$J$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$J$8:$J$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Dashboard",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C13",
+    "example_formula": "=IF(C9=\"\",\"\",C9-SUM(C10:C12))",
+    "normalized_formula": "=IF(ZZ1996=\"\",\"\",ZZ1996-SUM(ZZ1997:ZZ1999))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Dashboard",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D13",
+    "example_formula": "=IF(D9=\"\",\"\",D9-SUM(D10:D12))",
+    "normalized_formula": "=IF(ZZ1996=\"\",\"\",ZZ1996-SUM(ZZ1997:ZZ1999))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Dashboard",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C14",
+    "example_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Expenses!$F$8:$F$507,Expenses!$G$8:$G$507,\"OK\",Expenses!$C$8:$C$507,C$8,Expenses!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Expenses!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Expenses!$F$8:$F$507,Expenses!$G$8:$G$507,\"OK\",Expenses!$C$8:$C$507,C$8,Expenses!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Expenses!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Expenses!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+    "normalized_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Expenses!$F$8:$F$507,Expenses!$G$8:$G$507,\"OK\",Expenses!$C$8:$C$507,ZZ$8,Expenses!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Expenses!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Expenses!$F$8:$F$507,Expenses!$G$8:$G$507,\"OK\",Expenses!$C$8:$C$507,ZZ$8,Expenses!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Expenses!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Expenses!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Dashboard",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D14",
+    "example_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Expenses!$F$8:$F$507,Expenses!$G$8:$G$507,\"OK\",Expenses!$C$8:$C$507,D$8,Expenses!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Expenses!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Expenses!$F$8:$F$507,Expenses!$G$8:$G$507,\"OK\",Expenses!$C$8:$C$507,D$8,Expenses!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Expenses!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Expenses!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+    "normalized_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Expenses!$F$8:$F$507,Expenses!$G$8:$G$507,\"OK\",Expenses!$C$8:$C$507,ZZ$8,Expenses!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Expenses!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Expenses!$F$8:$F$507,Expenses!$G$8:$G$507,\"OK\",Expenses!$C$8:$C$507,ZZ$8,Expenses!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Expenses!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Expenses!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Dashboard",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C15",
+    "example_formula": "=IF(C13=\"\",\"\",C13-C14)",
+    "normalized_formula": "=IF(ZZ1998=\"\",\"\",ZZ1998-ZZ1999)"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Dashboard",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D15",
+    "example_formula": "=IF(D13=\"\",\"\",D13-D14)",
+    "normalized_formula": "=IF(ZZ1998=\"\",\"\",ZZ1998-ZZ1999)"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Dashboard",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C16",
+    "example_formula": "=IF(C9=\"\",\"\",IF(C9>0,IFERROR(C15/C9,\"n.a.\"),\"n.a.\"))",
+    "normalized_formula": "=IF(ZZ1993=\"\",\"\",IF(ZZ1993>0,IFERROR(ZZ1999/ZZ1993,\"n.a.\"),\"n.a.\"))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Dashboard",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D16",
+    "example_formula": "=IF(D9=\"\",\"\",IF(D9>0,IFERROR(D15/D9,\"n.a.\"),\"n.a.\"))",
+    "normalized_formula": "=IF(ZZ1993=\"\",\"\",IF(ZZ1993>0,IFERROR(ZZ1999/ZZ1993,\"n.a.\"),\"n.a.\"))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Dashboard",
+    "column": "E",
+    "count": 1,
+    "example_cell": "E16",
+    "example_formula": "=IF(E9=\"\",\"\",IF(E9>0,IFERROR(E15/E9,\"n.a.\"),\"n.a.\"))",
+    "normalized_formula": "=IF(ZZ1993=\"\",\"\",IF(ZZ1993>0,IFERROR(ZZ1999/ZZ1993,\"n.a.\"),\"n.a.\"))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Dashboard",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C17",
+    "example_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",-SUMIFS(Activity!$N$8:$N$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),-SUMIFS(Activity!$N$8:$N$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+    "normalized_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",-SUMIFS(Activity!$N$8:$N$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),-SUMIFS(Activity!$N$8:$N$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Dashboard",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D17",
+    "example_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",-SUMIFS(Activity!$N$8:$N$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),-SUMIFS(Activity!$N$8:$N$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+    "normalized_formula": "=IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",-SUMIFS(Activity!$N$8:$N$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),-SUMIFS(Activity!$N$8:$N$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,ZZ$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Dashboard",
+    "column": "E",
+    "count": 1,
+    "example_cell": "E21",
+    "example_formula": "=COUNTIF(Products!$L$8:$L$107,\"Fix*\")",
+    "normalized_formula": "=COUNTIF(Products!$L$8:$L$107,\"Fix*\")"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Dashboard",
+    "column": "E",
+    "count": 1,
+    "example_cell": "E22",
+    "example_formula": "=COUNTIF(Activity!$O$8:$O$507,\"Fix*\")",
+    "normalized_formula": "=COUNTIF(Activity!$O$8:$O$507,\"Fix*\")"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Dashboard",
+    "column": "E",
+    "count": 1,
+    "example_cell": "E23",
+    "example_formula": "=COUNTIF(Expenses!$G$8:$G$507,\"Fix*\")",
+    "normalized_formula": "=COUNTIF(Expenses!$G$8:$G$507,\"Fix*\")"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Dashboard",
+    "column": "E",
+    "count": 1,
+    "example_cell": "E24",
+    "example_formula": "=COUNTIF(Products!$K$8:$K$107,\"Negative stock\")",
+    "normalized_formula": "=COUNTIF(Products!$K$8:$K$107,\"Negative stock\")"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Dashboard",
+    "column": "B",
+    "count": 1,
+    "example_cell": "B25",
+    "example_formula": "=IF('Start Here'!D10<>\"OK\",\"Fix settings on Start Here to see totals.\",IF(SUM(E21:E23)>0,\"Totals exclude invalid rows. Check the highlighted records.\",\"Only valid rows are included.\"))",
+    "normalized_formula": "=IF('Start Here'!AAB1985<>\"OK\",\"Fix settings on Start Here to see totals.\",IF(SUM(AAC1996:AAC1998)>0,\"Totals exclude invalid rows. Check the highlighted records.\",\"Only valid rows are included.\"))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Products",
+    "column": "I",
+    "count": 100,
+    "example_cell": "I8",
+    "example_formula": "=IF(L8<>\"OK\",\"\",SUM(E8:H8))",
+    "normalized_formula": "=IF(AAC2000<>\"OK\",\"\",SUM(ZV2000:ZY2000))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Products",
+    "column": "J",
+    "count": 100,
+    "example_cell": "J8",
+    "example_formula": "=IF(L8<>\"OK\",\"\",D8+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B8,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+    "normalized_formula": "=IF(AAB2000<>\"OK\",\"\",ZT2000+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(ZR2000,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Products",
+    "column": "K",
+    "count": 100,
+    "example_cell": "K8",
+    "example_formula": "=IF(L8<>\"OK\",\"\",IF(J8<0,\"Negative stock\",IF(J8=0,\"Out of stock\",\"OK\")))",
+    "normalized_formula": "=IF(AAA2000<>\"OK\",\"\",IF(ZY2000<0,\"Negative stock\",IF(ZY2000=0,\"Out of stock\",\"OK\")))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Products",
+    "column": "L",
+    "count": 100,
+    "example_cell": "L8",
+    "example_formula": "=IF(COUNTA(B8:H8)=0,\"\",IF(OR(LEN(TRIM(B8))=0,COUNT(B8)>0,LEN(TRIM(C8))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B8,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D8)<>1,D8<0,NOT(IFERROR(D8=INT(D8),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E8:H8)<>4,MIN(E8:H8)<0),\"Fix unit costs\",\"OK\")))))",
+    "normalized_formula": "=IF(COUNTA(ZP2000:ZV2000)=0,\"\",IF(OR(LEN(TRIM(ZP2000))=0,COUNT(ZP2000)>0,LEN(TRIM(ZQ2000))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(ZP2000,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(ZR2000)<>1,ZR2000<0,NOT(IFERROR(ZR2000=INT(ZR2000),FALSE))),\"Fix opening qty\",IF(OR(COUNT(ZS2000:ZV2000)<>4,MIN(ZS2000:ZV2000)<0),\"Fix unit costs\",\"OK\")))))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Activity",
+    "column": "K",
+    "count": 500,
+    "example_cell": "K8",
+    "example_formula": "=IF(O8<>\"OK\",\"\",IF(C8=\"Sale\",G8*H8,IF(C8=\"Return\",-G8*H8,0)))",
+    "normalized_formula": "=IF(AAD2000<>\"OK\",\"\",IF(ZR2000=\"Sale\",ZV2000*ZW2000,IF(ZR2000=\"Return\",-ZV2000*ZW2000,0)))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Activity",
+    "column": "L",
+    "count": 500,
+    "example_cell": "L8",
+    "example_formula": "=IF(O8<>\"OK\",\"\",IF(C8=\"Sale\",G8*INDEX(Products!$I$8:$I$107,MATCH(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(D8,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Products!$B$8:$B$107,0)),IF(C8=\"Return\",-G8*INDEX(Products!$I$8:$I$107,MATCH(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(D8,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Products!$B$8:$B$107,0)),0)))",
+    "normalized_formula": "=IF(AAC2000<>\"OK\",\"\",IF(ZQ2000=\"Sale\",ZU2000*INDEX(Products!$I$8:$I$107,MATCH(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(ZR2000,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Products!$B$8:$B$107,0)),IF(ZQ2000=\"Return\",-ZU2000*INDEX(Products!$I$8:$I$107,MATCH(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(ZR2000,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Products!$B$8:$B$107,0)),0)))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Activity",
+    "column": "M",
+    "count": 500,
+    "example_cell": "M8",
+    "example_formula": "=IF(O8<>\"OK\",\"\",K8-L8-I8-J8)",
+    "normalized_formula": "=IF(AAB2000<>\"OK\",\"\",ZX2000-ZY2000-ZV2000-ZW2000)"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Activity",
+    "column": "N",
+    "count": 500,
+    "example_cell": "N8",
+    "example_formula": "=IF(O8<>\"OK\",\"\",IF(OR(C8=\"Sale\",C8=\"Stock Out\"),-G8,G8))",
+    "normalized_formula": "=IF(AAA2000<>\"OK\",\"\",IF(OR(ZO2000=\"Sale\",ZO2000=\"Stock Out\"),-ZS2000,ZS2000))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Activity",
+    "column": "O",
+    "count": 500,
+    "example_cell": "O8",
+    "example_formula": "=IF(COUNTA(B8:J8)=0,\"\",IF(NOT(AND(COUNT(B8)=1,B8>=DATE(2000,1,1),B8<=DATE(2099,12,31),IFERROR(B8=INT(B8),FALSE))),\"Fix date\",IF(NOT(OR(OR(C8=\"Sale\",C8=\"Return\"),OR(C8=\"Stock In\",C8=\"Stock Out\"))),\"Fix type\",IF(OR(LEN(TRIM(D8))=0,COUNT(D8)>0,COUNTIFS(Products!$B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(D8,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Products!$L$8:$L$107,\"OK\")<>1),\"Fix SKU or product\",IF(OR(COUNT(G8)<>1,G8<=0,NOT(IFERROR(G8=INT(G8),FALSE))),\"Fix qty\",IF(OR(C8=\"Sale\",C8=\"Return\"),IF(NOT(OR(E8=\"Market\",E8=\"Online\")),\"Fix channel\",IF(NOT(AND(AND(COUNT(H8)=1,H8>=0),OR(I8=\"\",AND(COUNT(I8)=1,I8>=0)),OR(J8=\"\",AND(COUNT(J8)=1,J8>=0)))),\"Fix price or fees\",\"OK\")),IF(OR(E8<>\"\",COUNTA(H8:J8)>0),\"Clear channel / price\",\"OK\")))))))",
+    "normalized_formula": "=IF(COUNTA(ZM2000:ZU2000)=0,\"\",IF(NOT(AND(COUNT(ZM2000)=1,ZM2000>=DATE(2000,1,1),ZM2000<=DATE(2099,12,31),IFERROR(ZM2000=INT(ZM2000),FALSE))),\"Fix date\",IF(NOT(OR(OR(ZN2000=\"Sale\",ZN2000=\"Return\"),OR(ZN2000=\"Stock In\",ZN2000=\"Stock Out\"))),\"Fix type\",IF(OR(LEN(TRIM(ZO2000))=0,COUNT(ZO2000)>0,COUNTIFS(Products!$B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(ZO2000,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Products!$L$8:$L$107,\"OK\")<>1),\"Fix SKU or product\",IF(OR(COUNT(ZR2000)<>1,ZR2000<=0,NOT(IFERROR(ZR2000=INT(ZR2000),FALSE))),\"Fix qty\",IF(OR(ZN2000=\"Sale\",ZN2000=\"Return\"),IF(NOT(OR(ZP2000=\"Market\",ZP2000=\"Online\")),\"Fix channel\",IF(NOT(AND(AND(COUNT(ZS2000)=1,ZS2000>=0),OR(ZT2000=\"\",AND(COUNT(ZT2000)=1,ZT2000>=0)),OR(ZU2000=\"\",AND(COUNT(ZU2000)=1,ZU2000>=0)))),\"Fix price or fees\",\"OK\")),IF(OR(ZP2000<>\"\",COUNTA(ZS2000:ZU2000)>0),\"Clear channel / price\",\"OK\")))))))"
+  },
+  {
+    "workbook": "Prisma-Maker-Profit-Kit.xlsx",
+    "sheet": "Expenses",
+    "column": "G",
+    "count": 500,
+    "example_cell": "G8",
+    "example_formula": "=IF(COUNTA(B8:F8)=0,\"\",IF(NOT(AND(COUNT(B8)=1,B8>=DATE(2000,1,1),B8<=DATE(2099,12,31),IFERROR(B8=INT(B8),FALSE))),\"Fix date\",IF(NOT(OR(C8=\"Market\",C8=\"Online\")),\"Fix channel\",IF(LEN(TRIM(E8))=0,\"Fix description\",IF(OR(COUNT(F8)<>1,F8<=0),\"Fix amount\",\"OK\")))))",
+    "normalized_formula": "=IF(COUNTA(ZU2000:ZY2000)=0,\"\",IF(NOT(AND(COUNT(ZU2000)=1,ZU2000>=DATE(2000,1,1),ZU2000<=DATE(2099,12,31),IFERROR(ZU2000=INT(ZU2000),FALSE))),\"Fix date\",IF(NOT(OR(ZV2000=\"Market\",ZV2000=\"Online\")),\"Fix channel\",IF(LEN(TRIM(ZX2000))=0,\"Fix description\",IF(OR(COUNT(ZY2000)<>1,ZY2000<=0),\"Fix amount\",\"OK\")))))"
+  },
+  {
+    "workbook": "Prisma-Pricing-and-Break-Even.xlsx",
+    "sheet": "Channel comparison",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C20",
+    "example_formula": "=IF(COUNT(C9:C17)<>9,\"Check inputs\",IF(OR(C9<=0,MIN(C10:C17)<0,C14>=1,C17<>INT(C17)),\"Check inputs\",\"Ready\"))",
+    "normalized_formula": "=IF(COUNT(ZZ1989:ZZ1997)<>9,\"Check inputs\",IF(OR(ZZ1989<=0,MIN(ZZ1990:ZZ1997)<0,ZZ1994>=1,ZZ1997<>INT(ZZ1997)),\"Check inputs\",\"Ready\"))"
+  },
+  {
+    "workbook": "Prisma-Pricing-and-Break-Even.xlsx",
+    "sheet": "Channel comparison",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D20",
+    "example_formula": "=IF(COUNT(D9:D17)<>9,\"Check inputs\",IF(OR(D9<=0,MIN(D10:D17)<0,D14>=1,D17<>INT(D17)),\"Check inputs\",\"Ready\"))",
+    "normalized_formula": "=IF(COUNT(ZZ1989:ZZ1997)<>9,\"Check inputs\",IF(OR(ZZ1989<=0,MIN(ZZ1990:ZZ1997)<0,ZZ1994>=1,ZZ1997<>INT(ZZ1997)),\"Check inputs\",\"Ready\"))"
+  },
+  {
+    "workbook": "Prisma-Pricing-and-Break-Even.xlsx",
+    "sheet": "Channel comparison",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C21",
+    "example_formula": "=IF(C20=\"Ready\",SUM(C10:C13),\"\")",
+    "normalized_formula": "=IF(ZZ1999=\"Ready\",SUM(ZZ1989:ZZ1992),\"\")"
+  },
+  {
+    "workbook": "Prisma-Pricing-and-Break-Even.xlsx",
+    "sheet": "Channel comparison",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D21",
+    "example_formula": "=IF(D20=\"Ready\",SUM(D10:D13),\"\")",
+    "normalized_formula": "=IF(ZZ1999=\"Ready\",SUM(ZZ1989:ZZ1992),\"\")"
+  },
+  {
+    "workbook": "Prisma-Pricing-and-Break-Even.xlsx",
+    "sheet": "Channel comparison",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C22",
+    "example_formula": "=IF(C20=\"Ready\",C9*C14+C15,\"\")",
+    "normalized_formula": "=IF(ZZ1998=\"Ready\",ZZ1987*ZZ1992+ZZ1993,\"\")"
+  },
+  {
+    "workbook": "Prisma-Pricing-and-Break-Even.xlsx",
+    "sheet": "Channel comparison",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D22",
+    "example_formula": "=IF(D20=\"Ready\",D9*D14+D15,\"\")",
+    "normalized_formula": "=IF(ZZ1998=\"Ready\",ZZ1987*ZZ1992+ZZ1993,\"\")"
+  },
+  {
+    "workbook": "Prisma-Pricing-and-Break-Even.xlsx",
+    "sheet": "Channel comparison",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C23",
+    "example_formula": "=IF(C20=\"Ready\",C9-C21-C22,\"\")",
+    "normalized_formula": "=IF(ZZ1997=\"Ready\",ZZ1986-ZZ1998-ZZ1999,\"\")"
+  },
+  {
+    "workbook": "Prisma-Pricing-and-Break-Even.xlsx",
+    "sheet": "Channel comparison",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D23",
+    "example_formula": "=IF(D20=\"Ready\",D9-D21-D22,\"\")",
+    "normalized_formula": "=IF(ZZ1997=\"Ready\",ZZ1986-ZZ1998-ZZ1999,\"\")"
+  },
+  {
+    "workbook": "Prisma-Pricing-and-Break-Even.xlsx",
+    "sheet": "Channel comparison",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C24",
+    "example_formula": "=IF(C20<>\"Ready\",\"\",IF(C23<=0,\"Not reachable\",ROUNDUP(C16/C23,0)))",
+    "normalized_formula": "=IF(ZZ1996<>\"Ready\",\"\",IF(ZZ1999<=0,\"Not reachable\",ROUNDUP(ZZ1992/ZZ1999,0)))"
+  },
+  {
+    "workbook": "Prisma-Pricing-and-Break-Even.xlsx",
+    "sheet": "Channel comparison",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D24",
+    "example_formula": "=IF(D20<>\"Ready\",\"\",IF(D23<=0,\"Not reachable\",ROUNDUP(D16/D23,0)))",
+    "normalized_formula": "=IF(ZZ1996<>\"Ready\",\"\",IF(ZZ1999<=0,\"Not reachable\",ROUNDUP(ZZ1992/ZZ1999,0)))"
+  },
+  {
+    "workbook": "Prisma-Pricing-and-Break-Even.xlsx",
+    "sheet": "Channel comparison",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C25",
+    "example_formula": "=IF(C20=\"Ready\",C23*C17-C16,\"\")",
+    "normalized_formula": "=IF(ZZ1995=\"Ready\",ZZ1998*ZZ1992-ZZ1991,\"\")"
+  },
+  {
+    "workbook": "Prisma-Pricing-and-Break-Even.xlsx",
+    "sheet": "Channel comparison",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D25",
+    "example_formula": "=IF(D20=\"Ready\",D23*D17-D16,\"\")",
+    "normalized_formula": "=IF(ZZ1995=\"Ready\",ZZ1998*ZZ1992-ZZ1991,\"\")"
+  },
+  {
+    "workbook": "Prisma-Pricing-and-Break-Even.xlsx",
+    "sheet": "Channel comparison",
+    "column": "C",
+    "count": 1,
+    "example_cell": "C26",
+    "example_formula": "=IF(C20=\"Ready\",IFERROR(C23/C9,\"n.a.\"),\"n.a.\")",
+    "normalized_formula": "=IF(ZZ1994=\"Ready\",IFERROR(ZZ1997/ZZ1983,\"n.a.\"),\"n.a.\")"
+  },
+  {
+    "workbook": "Prisma-Pricing-and-Break-Even.xlsx",
+    "sheet": "Channel comparison",
+    "column": "D",
+    "count": 1,
+    "example_cell": "D26",
+    "example_formula": "=IF(D20=\"Ready\",IFERROR(D23/D9,\"n.a.\"),\"n.a.\")",
+    "normalized_formula": "=IF(ZZ1994=\"Ready\",IFERROR(ZZ1997/ZZ1983,\"n.a.\"),\"n.a.\")"
+  }
+]
