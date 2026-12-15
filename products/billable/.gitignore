@@ -5,3 +5,4 @@
 /desktop/.cache/
 *.pbak
 !/tests/fixtures/from-billable-010.pbak
+!/tests/fixtures/from-billable-020.pbak

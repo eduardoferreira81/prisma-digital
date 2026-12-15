@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {createDecipheriv,pbkdf2Sync} from 'node:crypto';
+import {createDecipheriv,createHash,pbkdf2Sync} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {createProtectedArchive,isProtectedBackup,parseProtectedArchive} from '../web/lib/backup-crypto.mjs';
 import {parseArchive,readAttachment} from '../web/lib/storage.mjs';
@@ -90,9 +90,15 @@ test('Protected backups reject modified header, altered body/tag, reordered chun
 test('Frozen 0.1.0 and 0.2.0 plaintext archive files restore and convert into protected backups',async()=>{
  for(const version of ['010','020']){
   const old=await readFile(new URL('./fixtures/from-billable-'+version+'.pbak',import.meta.url));
+  if(version==='020')assert.equal(createHash('sha256').update(old).digest('hex'),
+   'e7bce96c5f31cd8030abd93678875966f1021821ca92240561020454a3658e61');
   const original=new Blob([old]);
   assert.equal(await isProtectedBackup(original),false);
   const data=await parseArchive(original);
+  if(version==='020'){
+   assert.equal(data.expenses[0].cents,3000);
+   assert.equal(await data.expenses[0].attachment.data.text(),'Synthetic receipt exported by 0.2.0');
+  }
   const next=await parseProtectedArchive(await createProtectedArchive(data,password),password);
   assert.deepEqual(next.entries,data.entries);
   assert.deepEqual(next.settings,data.settings);
