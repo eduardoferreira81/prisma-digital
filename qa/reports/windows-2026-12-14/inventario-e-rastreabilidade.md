@@ -5,8 +5,8 @@ Fonte: planning/PORTFOLIO.md do commit cd4862141f2fd37cea56437894bfe4c7df807241.
 | Iniciativa | Tipo | Estado da validação |
 |---|---|---|
 | Maker Profit Kit | Planilha e ferramenta financeira | Validado parcialmente; Excel Demo/Clean e preço; ressalvas de cobertura editorial e impressão |
-| ChangeOrder | Aplicativo | Bloqueado para homologação integral; suítes e pacote verificados, interface pendente |
-| Billable | Aplicativo | Reprovado: fixture ausente e interface pendente |
+| ChangeOrder | Aplicativo | Bloqueado para homologação integral; 9 testes web aprovados, migração e instalação nativa pendentes |
+| Billable | Aplicativo | Reprovado: fixture ausente; 10 testes web aprovados, instalação nativa pendente |
 | FieldOps | Aplicativo | Aprovado com ressalvas nos fluxos executados; build original falhou; faltam atualização/reversão reais, offline e DPI alternativo |
 | Small Contractor's Profit Handbook | Publicação e planilhas | Aprovado com ressalvas nos testes executados; anexos ausentes e revisão jurídica/visual pendente |
 | Small Service Business Playbook | Projeto planejado | Não testado: sem manuscrito completo |
@@ -42,8 +42,8 @@ Os identificadores apontam para as linhas de windows-validation.md e logs adjace
 | FieldOps edição de cliente e catálogo | FOPS-CUSTOMER-CRUD-02, FOPS-CATALOG-CRUD-01 | Interface de edição incompleta |
 | FieldOps desempenho e privacidade | FOPS-RESOURCE-02, FOPS-SEC-NET-STATIC-01 | Amostra ociosa e inspeção estática; offline e rede em execução pendentes |
 | FieldOps upgrade, rollback e outros DPI | Sem casos conclusivos | Não executado |
-| ChangeOrder alterações, aprovação, anexos e histórico | Suíte changeorder-unit-node24.txt e desktop; interface sem evidência conclusiva | Parcial |
-| Billable horas, timer, faturamento e recibos | Suíte billable-unit-node24.txt e desktop | Parcial; fixture ausente e interface pendente |
+| ChangeOrder alterações, aprovação, anexos e histórico | CO-WEB-01, changeorder-browser-retest.txt e desktop | Fluxos web executados; migração e instalação nativa pendentes |
+| Billable horas, timer, faturamento e recibos | BILL-WEB-01, billable-browser-retest.txt e desktop | Fluxos web executados; fixture ausente e instalação nativa pendente |
 | Cálculos e planilhas | XLSX-STATIC-01, XLSX-EXCEL-HB-01, XLSX-EXCEL-MAKER-01/02, XLSX-EXCEL-PRICE-01 | Cenários executados; extremos e impressão não exaustivos |
 | Handbook formatos e conteúdo | PUB-STATIC-01, HANDBOOK-UNIT-01, publication-static-check.json | Estrutura e testes verificados; revisão visual e jurídica limitadas |
 | Segurança | SEC-DEPS-01, SEC-OS-01, FOPS-SEC-NET-STATIC-01 | Parcial; vulnerabilidades de desenvolvimento e SO fora do suporte regular |
