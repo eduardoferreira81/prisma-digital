@@ -1,8 +1,10 @@
 import fs from "node:fs/promises";
+import path from "node:path";
 import { Workbook, SpreadsheetFile, FileBlob } from "@oai/artifact-tool";
 import { isoDateFormula } from "./date-formula.mjs";
-const out="/workspace/scratch/60614e76c6c6/outputs/prisma/v1";
-const tmp="/tmp/prisma-v1-workbook";
+if (!process.env.PRISMA_MAKER_OUTPUT_DIR) throw new Error("Set PRISMA_MAKER_OUTPUT_DIR to a new candidate directory");
+const out = path.resolve(process.env.PRISMA_MAKER_OUTPUT_DIR);
+const tmp = path.join(out, "previews");
 const P=107,A=507,E=507;
 const navy="#11172B", ink="#1C2541", purple="#5C47B1", rule="#B3A5E8", lilac="#F0EBFF", grey="#546383", dark="#202B4B", pale="#F6F8FF", blue="#224B9A", light="#FFF6DB", white="#FFFFFF";
 const font="Helvetica Neue", cash='#,##0.00;(#,##0.00);"-"', whole='#,##0;(#,##0);"-"', dt="yyyy-mm-dd";
@@ -211,7 +213,9 @@ function expect(label,actual,wanted){
     throw Error(label+" expected "+JSON.stringify(wanted)+" saw "+JSON.stringify(actual));
 }
 const read=(s,a)=>s.getRange(a).values[0][0];
-await fs.mkdir(out,{recursive:true});
+// Refuse existing folders so an original or earlier candidate cannot be overwritten.
+await fs.mkdir(out);
+await fs.mkdir(tmp);
 async function save(demo){
   const {w,start,db,prod,act,exp}=make(demo);
   w.recalculate();
@@ -237,6 +241,7 @@ async function save(demo){
     expect("restore",read(db,"E15"),190);expect("period label",read(db,"C7"),"2026-12-05 to 2026-12-06");val(start,"D6","$$");w.recalculate();expect("currency validation",read(start,"D10"),"Use a 3-letter currency code");val(start,"D6","USD");w.recalculate();
   }else{
     expect("empty total",read(db,"E15"),0);expect("empty margin",read(db,"E16"),"n.a.");
+    expect("empty dates",read(db,"C7"),"Earliest to Latest");
     expect("empty activity",read(act,"O8"),"");expect("empty issue count",read(db,"E22"),0);
   }
   const chk=await w.inspect({kind:"table",range:"Dashboard!B8:E17",include:"values,formulas",tableMaxRows:10,tableMaxCols:4,maxChars:2800});
@@ -253,7 +258,9 @@ async function save(demo){
   }
   const reload=await SpreadsheetFile.importXlsx(await FileBlob.load(target));
   reload.recalculate();
-  expect("reopened total",read(reload.worksheets.getItem("Dashboard"),"E15"),demo?190:0);
+  const rebuilt = reload.worksheets.getItem("Dashboard");
+  expect("reopened total",read(rebuilt,"E15"),demo?190:0);
+  expect("reopened label",read(rebuilt,"C7"),demo?"2026-12-05 to 2026-12-06":"Earliest to Latest");
   console.log("VERIFIED",target);
 }
 await save(true);
