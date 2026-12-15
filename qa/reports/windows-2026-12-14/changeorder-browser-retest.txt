@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: real browser: private actual cost, zero/clear, overrun, full backup and no copy into duplicate
+ok 1 - real browser: private actual cost, zero/clear, overrun, full backup and no copy into duplicate
+  ---
+  duration_ms: 7093.9003
+  type: 'test'
+  ...
+# Browser version: 159.0.4402.55 engine: chromium platform: win32 channel: unspecified
+# Installability (browser diagnostics): [{"errorId":"in-incognito","errorArguments":[]}]
+# Subtest: real app: demo, customer/project, order-to-receipt, navigation, backup, offline and mobile
+ok 2 - real app: demo, customer/project, order-to-receipt, navigation, backup, offline and mobile
+  ---
+  duration_ms: 11646.0995
+  type: 'test'
+  ...
+# Subtest: browser: edit approval target, overdue prioritization, monthly totals, reload, backup and restore
+ok 3 - browser: edit approval target, overdue prioritization, monthly totals, reload, backup and restore
+  ---
+  duration_ms: 7183.8671
+  type: 'test'
+  ...
+# Subtest: catalog CSV UI: offline preview, cancel, merge, export and currency/conflict rejection
+ok 4 - catalog CSV UI: offline preview, cancel, merge, export and currency/conflict rejection
+  ---
+  duration_ms: 5030.5659
+  type: 'test'
+  ...
+# Subtest: cost catalog: create, copy and edit snapshot, update and remove offline, restore full backup
+ok 5 - cost catalog: create, copy and edit snapshot, update and remove offline, restore full backup
+  ---
+  duration_ms: 7241.1195
+  type: 'test'
+  ...
+# Subtest: workflows: first job, real draft recovery, mobile and keyboard access across all screens
+ok 6 - workflows: first job, real draft recovery, mobile and keyboard access across all screens
+  ---
+  duration_ms: 9598.1636
+  type: 'test'
+  ...
+# Subtest: real browser: ledger adjusts by keyboard, blocks paid reversal, reopens billing and persists append-only history
+ok 7 - real browser: ledger adjusts by keyboard, blocks paid reversal, reopens billing and persists append-only history
+  ---
+  duration_ms: 5856.7036
+  type: 'test'
+  ...
+# Subtest: optional project contract value is separate from budget, filters scope and survives full backup
+ok 8 - optional project contract value is separate from budget, filters scope and survives full backup
+  ---
+  duration_ms: 7404.0193
+  type: 'test'
+  ...
+# Subtest: real 1.1.0 browser workspace and .pcobak independently migrate to 1.1.1
+ok 9 - real 1.1.0 browser workspace and .pcobak independently migrate to 1.1.1 # SKIP
+  ---
+  duration_ms: 1.4137
+  type: 'test'
+  ...
+# PDF verified: Change Order Report
+# PDF verified: Project Summary
+# PDF verified: Approved Extras
+# PDF verified: Unbilled Services
+# PDF verified: Financial Summary
+# PDF verified: Customer History
+# 60 stored Blob photographs: 12 selectively loaded and printed across multiple pages.
+# Company branding, logo removal, scoped photo selection and two embedded PDF images verified.
+# Native print control, 96-row report (9 pages), repeated headings, filters, HTML escaping and 360px layout verified. Browser 159.0.4402.55
+# Subtest: C:\\PrismaDigital\\QA\\Work\\prisma-digital-lf\\products\\changeorder\\tests\\reports.e2e.cjs
+ok 10 - C:\\PrismaDigital\\QA\\Work\\prisma-digital-lf\\products\\changeorder\\tests\\reports.e2e.cjs
+  ---
+  duration_ms: 15481.0176
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 84289.1304
+
