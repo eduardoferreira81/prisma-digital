@@ -191,7 +191,13 @@ async function startServer() {
     const long=pdfText(longfile);
     assert(pages>1);
     assert(long.includes('LOAD-001')&&long.includes('LOAD-096'));
-    assert((long.match(/Order date/g)||[]).length>=pages,'headers repeat on every populated page');
+    const extractedPages=long.split('\f');
+    if(extractedPages.at(-1)==='')extractedPages.pop();
+    assert.equal(extractedPages.length,pages);
+    assert(extractedPages.every(p=>p.trim()),'no blank page in the paginated report');
+    for(const p of extractedPages.filter(p=>/LOAD-\d{3}/.test(p)))
+      assert(p.includes('Order date'),'header must repeat on each page containing order rows');
+    assert.deepEqual(long.match(/LOAD-\d{3}/g),Array.from({length:96},(_,i)=>'LOAD-'+String(i+1).padStart(3,'0')),'all 96 order rows appear once and in sequence');
     await page.setViewportSize({width:360,height:780});
     await r.getByRole('heading',{name:'Financial Summary'}).waitFor();
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),360);
