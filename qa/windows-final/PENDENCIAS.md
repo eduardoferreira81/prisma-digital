@@ -1,6 +1,7 @@
 # Pendências abertas
 
 [Roteiro e hashes da rodada 2](RODADA-2-2026-12-16.md).
+[Roteiro e hashes da rodada 3 do FieldOps](RODADA-3-2026-12-16.md).
 
 Registro operacional do ramo QA. Veja [como validar e registrar](README.md).
 Feche um ID só quando a evidência correspondente estiver no
