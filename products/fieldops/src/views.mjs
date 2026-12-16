@@ -258,7 +258,7 @@ function schedule(s,u,today){
  dispatchPager(['agenda'],agenda,'Appointments')+table(['Appointment','Work order','Professional','Status','Actions'],agenda.items.map(r=>[text(ztime(s,r.start)),text(name(s,'jobs',r.jobId)),r.teamId?text(name(s,'team',r.teamId)):badge('unassigned'),badge(get(s,'jobs',r.jobId)?.status??r.status),act(r.status==='scheduled'&&button('form:visit-move','Move / assign',r.id),r.status==='scheduled'&&button('form:visit-complete','Complete visit',r.id),r.status==='scheduled'&&button('form:visit-cancel','Cancel',r.id))]),'No visits match this selection.');
  return intro('Schedule & dispatch','Plan visits in '+s.settings.zone+'. Drag in the timeline or open a visit to reschedule using the keyboard.',
   add('visit','Schedule visit')+add('visit-series','Recurring visits'))+
-  line('<div class="toolbar">'+inputFilter('date',day)+select('calendar',[['day','Day'],['week','Week'],['month','Month'],['agenda','Agenda · 31 days']],mode)+select('teamFilter',options(s,'team'),tech,'All professionals')+select('jobFilter',[['draft','Draft'],['scheduled','Scheduled'],['assigned','Assigned'],['in_progress','In progress'],['on_hold','On hold']],u.jobFilter,'All job states')+button('calendar-print','Daily dispatch report')+'</div>'+grid,'Calendar')+
+  line('<div class="toolbar">'+inputFilter('date',day)+select('calendar',[['day','Day'],['week','Week'],['month','Month'],['agenda','Agenda · 31 days']],mode)+select('teamFilter',options(s,'team'),tech,'All professionals')+select('jobFilter',[['draft','Draft'],['scheduled','Scheduled'],['assigned','Assigned'],['in_progress','In progress'],['on_hold','On hold']],u.jobFilter,'All job states')+button('calendar-print','Daily dispatch PDF')+button('calendar-printer','Print dispatch…')+'</div>'+grid,'Calendar')+
   line(dispatchPager(['unassigned'],unassigned,'Unassigned visits')+table(['Visit','Work order','Actions'],unassigned.items.map(r=>[text(ztime(s,r.start)),text(name(s,'jobs',r.jobId)),act(button('form:visit-move','Assign',r.id),button('form:visit-cancel','Cancel',r.id))]),'No unassigned visits in this view.'),'Unassigned visits')+
   line(dispatchPager(['unscheduled'],pending,'Unscheduled jobs')+table(['Work order','Customer','State','Action'],pending.items.map(r=>[text(r.title),text(name(s,'customers',r.customerId)),badge(r.status),button('form:visit','Schedule',r.id)]),'Every active job has a visit.'),'Unscheduled work');
 }
@@ -308,7 +308,7 @@ function reports(s,u){
   has('from')&&('<label>From '+inputFilter('from',u.from)+'</label>'),
   has('to')&&('<label>Through '+inputFilter('to',u.to)+'</label>')
  ].filter(Boolean).join('');
- return intro('Reports','Filter business reports or produce customer-facing summaries. Internal costs stay out of customer reports.',button('report-csv','Export CSV')+button('report-pdf','PDF / print'))+
+ return intro('Reports','Filter business reports or produce customer-facing summaries. Internal costs stay out of customer reports.',button('report-csv','Export CSV')+button('report-pdf','Export PDF')+button('report-print','Print…'))+
   line('<div class="toolbar">'+controls+'</div>')+(key==='builder'?renderBuilderPanel(s,u):'')+
   line('<div class="helper">'+head+'</div>'+body,reportKeys[key]??'Custom report')+
   note('Screen preview shows up to 250 rows. Exports retain the report scope; CSV monetary columns use exact integer minor units, marked in the header.');

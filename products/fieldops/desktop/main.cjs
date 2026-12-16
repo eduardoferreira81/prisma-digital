@@ -124,7 +124,7 @@ guarded('pdf',async(w,name)=>{
  const pdf=await w.webContents.printToPDF({printBackground:true,preferCSSPageSize:true});
  return saveDialog(w,pdf,ext(name,'pdf','Prisma-FieldOps-Report.pdf'),'pdf','PDF report');
 },{exclusive:true});
-guarded('print',(w)=>new Promise((resolve,reject)=>w.webContents.print({silent:false,printBackground:true},(ok,why)=>ok?resolve(true):why==='cancelled'?resolve(null):reject(new Error('Printing did not complete.')))),{exclusive:true});
+guarded('print',(w)=>new Promise((resolve,reject)=>w.webContents.print({silent:false,printBackground:true},(ok,why)=>ok?resolve(true):/^(?:print job )?cancell?ed$/i.test(why??'')?resolve(null):reject(new Error('Printing did not complete.')))),{exclusive:true});
 function makeWindow(partition) {
  win=new BrowserWindow({
   title:NAME,width:1440,height:920,minWidth:800,minHeight:520,show:false,autoHideMenuBar:true,

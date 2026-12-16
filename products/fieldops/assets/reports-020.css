@@ -8,13 +8,14 @@
   #print-area.report-wide { page: fieldops-wide; }
   #print-area.report-wide table { width: 100%; }
   #print-area.report-wide th,
-  #print-area.report-wide td { padding: 3pt; overflow-wrap: anywhere; }
+  #print-area.report-wide td { padding: 3pt; overflow-wrap: break-word; }
   #print-area.report-wide td { hyphens: none; }
   #print-area.report-wide td.amount { white-space: nowrap; text-align: right; }
   #print-area.report-wide th { text-align: left; }
 }
 @media print {
   #print-area table { width: 100%; }
+  #print-area th, #print-area td { overflow-wrap: break-word; word-break: normal; hyphens: none; }
   #print-area:not(.report-wide) th,
   #print-area:not(.report-wide) td { padding-block: 4.5pt; }
 }

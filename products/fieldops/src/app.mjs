@@ -321,12 +321,35 @@ function printDoc(rep,appendix=''){
  $('print-area').innerHTML='<header><img alt="Report logo" src="'+esc(logo)+'"><h1>'+esc(rep.title)+'</h1><p>'+esc(state.settings.company||'FieldOps workspace')+' · '+esc(rep.audience??'internal')+' · '+esc(state.settings.zone)+' · '+esc(rep.currency??state.settings.currency)+'</p></header>'+
   appendix+'<p>FieldOps operational document. Not a tax invoice or a regulatory certification.</p>'+table;
 }
-async function doPrint(rep,appendix='',browserTest=false){
- printDoc(rep,(rep.context?'<p>'+esc(rep.context)+'</p>':'')+(rep.note?'<p>'+esc(rep.note)+'</p>':'')+appendix);
- await Promise.all([...$('print-area').querySelectorAll('img')].map(img=>img.decode().catch(()=>{})));
- if(desktop){const res=await desktop.printPdf('FieldOps-'+rep.title.replace(/[^A-Za-z0-9]+/g,'-').slice(0,68)+'.pdf');if(res)message('PDF saved locally.');}
- else if(!browserTest) window.print();
+let reportOutputActive=false;
+async function doPrint(rep,appendix='',destination='pdf'){
+ if(reportOutputActive)return;
+ reportOutputActive=true;
+ try{
+  printDoc(rep,(rep.context?'<p>'+esc(rep.context)+'</p>':'')+(rep.note?'<p>'+esc(rep.note)+'</p>':'')+appendix);
+  await Promise.all([...$('print-area').querySelectorAll('img')].map(img=>img.decode().catch(()=>{})));
+  if(!desktop){window.print();return;}
+  if(destination==='printer'){
+   await desktop.print();
+   return;
+  }
+  const res=await desktop.printPdf('FieldOps-'+rep.title.replace(/[^A-Za-z0-9]+/g,'-').slice(0,68)+'.pdf');
+  if(res)message('PDF saved locally.');
+ } finally {reportOutputActive=false;}
 }
+function dailyDispatchReport(){
+ return report(state,'daily-dispatch',{from:ui.date||fmtDate(state.settings.zone),teamId:ui.teamFilter??''});
+}
+document.addEventListener('keydown',e=>{
+ if(!desktop||e.defaultPrevented||e.isComposing||!e.ctrlKey||e.altKey||e.shiftKey||e.metaKey||e.key.toLowerCase()!=='p')return;
+ e.preventDefault();
+ if(e.repeat||d.open||reportOutputActive)return;
+ Promise.resolve().then(()=>{
+  if(ui.page==='reports')return doPrint(makeReport(state,ui),'','printer');
+  if(ui.page==='schedule')return doPrint(dailyDispatchReport(),'','printer');
+  message('Open Reports or Schedule & dispatch to print.');
+ }).catch(error=>message(error.message,true));
+});
 function estimateReport(id){
  const e=record('estimates',id);if(!e)throw new Error('Estimate not found.');
  if(e.quote&&e.status==='draft')throw Error('Only an accepted option can be exported in this version.');
@@ -488,7 +511,9 @@ async function route(act,id,node){
  }
  if(act==='report-csv'){const rp=makeReport(state,ui);await exportText('FieldOps-Report.csv',reportCsv(rp));return;}
  if(act==='report-pdf'){await doPrint(makeReport(state,ui));return;}
- if(act==='calendar-print'){const rep=report(state,'daily-dispatch',{from:ui.date||fmtDate(state.settings.zone),teamId:ui.teamFilter??''});await doPrint(rep);return;}
+ if(act==='report-print'){await doPrint(makeReport(state,ui),'','printer');return;}
+ if(act==='calendar-print'){await doPrint(dailyDispatchReport());return;}
+ if(act==='calendar-printer'){await doPrint(dailyDispatchReport(),'','printer');return;}
  if(act==='print-quote-options'){modalClose();await quoteComparisonReport(id);return;}
  if(act==='print-estimate'){modalClose();await estimateReport(id);return;}
  if(act==='print-inspection'){
