@@ -72,7 +72,7 @@ async function pick(w,title,extensions) {
 let alertMode=null,modeEpoch=0;
 const notifyLocal=buildLocalAlertNotifier({Notification,loadWorkspace:mode=>store.load(mode),
  acceptsWindow:w=>w===win&&alertMode==='live',hasDue:(s,day)=>collectLocalAlerts(s,day,0).rows.length>0});
-const trayAlerts=buildTrayAlerts({Tray,Menu,iconPath:nativeImage.createFromBuffer(readFileSync(path.join(WEB,'assets','prisma-digital-original.png'))),notify:notifyLocal,quit:()=>app.quit()});
+const trayAlerts=buildTrayAlerts({Tray,Menu,iconPath:nativeImage.createFromBuffer(readFileSync(path.join(WEB,'assets','prisma-app-icon.png'))),notify:notifyLocal,quit:()=>app.quit()});
 guarded('load',async(w,mode)=>{
  const epoch=++modeEpoch;alertMode=null;trayAlerts.sync(w,null,null);
  const res=await store.load(mode);if(epoch===modeEpoch){alertMode=mode;trayAlerts.sync(w,mode,res?.state);}return res;
@@ -128,7 +128,7 @@ guarded('print',(w)=>new Promise((resolve,reject)=>w.webContents.print({silent:f
 function makeWindow(partition) {
  win=new BrowserWindow({
   title:NAME,width:1440,height:920,minWidth:800,minHeight:520,show:false,autoHideMenuBar:true,
-  backgroundColor:nativeTheme.shouldUseDarkColors?'#0a1220':'#edf3f7',icon:path.join(WEB,'assets','prisma-digital-original.png'),
+  backgroundColor:nativeTheme.shouldUseDarkColors?'#0a1220':'#edf3f7',icon:path.join(WEB,'assets','prisma-app-icon.png'),
   webPreferences:{session:partition,preload:path.join(__dirname,'preload.cjs'),contextIsolation:true,sandbox:true,nodeIntegration:false,webSecurity:true,devTools:false,webviewTag:false,spellcheck:false}
  });
  const w=win;

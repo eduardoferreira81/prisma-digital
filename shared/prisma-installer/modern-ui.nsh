@@ -30,7 +30,7 @@ ShowUninstDetails hide
 
 !define MUI_PAGE_HEADER_TEXT "Remove ${PRISMA_PRODUCT}"
 !define MUI_PAGE_HEADER_SUBTEXT "Version ${APP_VERSION}"
-!define MUI_UNCONFIRMPAGE_TEXT_TOP "This removes the application and its shortcuts from your Windows account. The installer does not delete your workspace data."
+!define MUI_UNCONFIRMPAGE_TEXT_TOP "This removes the app and its shortcuts, not your workspace data.$\r$\n$\r$\nTo back up first, cancel, open the app, and export a verified backup from Settings. Save it outside the installation folder and note where you saved it."
 !insertmacro MUI_UNPAGE_CONFIRM
 !define MUI_PAGE_HEADER_TEXT "Removing ${PRISMA_PRODUCT}"
 !define MUI_PAGE_HEADER_SUBTEXT "Removing application files and shortcuts."

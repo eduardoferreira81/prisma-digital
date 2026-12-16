@@ -7,7 +7,8 @@ const vm = require('node:vm');
 
 test('desktop bootstrap resolves Electron nativeImage for the tray icon', () => {
   const source = fs.readFileSync(path.join(__dirname, '..', 'main.cjs'), 'utf8');
-  const png = Buffer.from('fixture');
+  const png = fs.readFileSync(path.resolve(__dirname, '../../assets/prisma-app-icon.png'));
+  assert.deepEqual([...png.subarray(0,8)], [137,80,78,71,13,10,26,10]);
   const image = {};
   let trayIcon;
   let quit = false;
@@ -21,7 +22,8 @@ test('desktop bootstrap resolves Electron nativeImage for the tray icon', () => 
   };
   const mocks = {
     electron, 'node:fs': {readFileSync(file) {
-      assert.equal(path.basename(file), 'prisma-digital-original.png');
+      assert.equal(path.basename(file), 'prisma-app-icon.png');
+      assert.deepEqual(fs.readFileSync(file), png);
       return png;
     }},
     './protocol.cjs': {}, './storage.cjs': {WorkspaceStore: class {}},

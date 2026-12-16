@@ -1,0 +1,23 @@
+# Primeiro portfólio · registro de prontidão (16/12/2026)
+
+Este registro está em curso. Não é liberação comercial nem parecer jurídico.
+Base QA: `ef753504e108306f333a2afa8951b53478540f39`, ramo da
+[rodada 3 do FieldOps](windows-final/RODADA-3-2026-12-16.md). Para o que não
+mudou, conserve os resultados da candidata à qual o relatório e o hash pertencem.
+Nenhuma conclusão de um binário anterior é transferida automaticamente.
+
+| Produto | Congelado / candidata rastreável | Evidências aceitas e separadas | Pendência que impede decisão |
+| --- | --- | --- | --- |
+| Maker Profit Kit | 1.0 congelada e publicada; par QA oficial no [manifesto](windows-final/SHA256-CANDIDATAS.txt) | 4/4 hashes congelados conferidos. Duas candidatas QA conferidas: Clean `f7e4a112…ee54e`, Demo `6bf7f8aa…8467`. G7 comunicou MAK-01 encerrado em Excel pt-BR; confirmar o hash nos autos antes de transferir aprovação a outro lote. A nova tentativa de recálculo/round-trip no Calc terminou código 137, sem saída. Não é defeito demonstrado no XLSX nem aprovação. | **Pendente:** matriz cruzada das quatro plataformas para o mesmo par QA, preços/calculadora auxiliar, regressão da jornada e internacionalização; não substituir 1.0 atual. |
+| ChangeOrder | 1.1.1 e QA de temas/ASAR, [manifesto](windows-final/SHA256-CANDIDATAS.txt) | Testes de integridade anteriores preservados. Novo recorte: 6 testes desktop e build de assistente NSIS com payload fictício (não é um Setup comercial). | **Pendente:** novo instalador, validação da restauração e processos, assistente/DPI/temas nativos, assinatura, idiomas. |
+| Billable | 0.3.0 e QA de temas/ASAR, [manifesto](windows-final/SHA256-CANDIDATAS.txt) | Testes de integridade anteriores preservados. Novo recorte: 5 testes desktop e compilação da interface NSIS com payload fictício. | **Pendente:** novo instalador, restauração e processo residual, assistente/DPI/temas nativos, assinatura, idiomas. |
+| FieldOps (interno) | 0.4.0 congelada e 0.4.1 QA [rodada 3](windows-final/RODADA-3-2026-12-16.md), fonte `409f70b` | Candidata anterior: 165 testes e hashes de Setup, EXE e ASAR. Nesta rodada: 16 testes desktop e compilação do assistente NSIS com payload fictício; regressão de nome do arquivo do ícone identificada e testada usando o ativo real. | **Pendente:** imprimir e selecionar impressora/visualizar no Windows, temas, remoção parcial, DPI, assinatura, marca e idiomas. |
+| Small Contractor’s Profit Handbook | 0.4.1 candidata congelada | 4/4 hashes públicos conferidos. Evidências anteriores dos XLSX exatos registram 644/644 resultados em Calc e Sheets; proteção de abas não se manteve na importação para Sheets. O teste não autoriza transferir aprovação a outro XLSX ou a qualquer Excel. | **Bloqueado para distribuição:** HB-02 revisão jurídica; correção interoperável da proteção e teste de ida e volta, Excel Desktop/Web e formatos/idiomas restantes. |
+| Small Service Business Playbook | [Planejamento](../planning/PORTFOLIO.md); sem manuscrito completo verificado | Não há edição final ou candidata de release comprovada. | **Bloqueado:** fechar edição e ferramentas antes de avaliar idioma, revisão, direitos e venda. |
+
+## Provas novas e próximas
+
+- Identidade: os ícones anteriores ocupavam proporções diferentes. Novo ativo derivado usa o bitmap aprovado, sem modificar o logo. ICO comum em dez dimensões, três PNG idênticos e uso no EXE/Setup, janela e tray FieldOps. SHA-256 do ICO `9557a2aaa62e055595d15d3f8ee85bfa2572a4c38d88b4730a60a4b489204987`, PNG `83b4a0c10a339ae0906a9023b208d05717859c309e0396222b1fc39c0ff1beb3`. Comprovado em código/arquivo; sem homologação nativa.
+- Preservação: o desinstalador passou a orientar cancelamento e backup antes da remoção; não foi introduzida exclusão de dados. Os 27 testes desktop passaram; os três assistentes foram compilados sem avisos usando NSIS e payload fictício, **não** são novas instalações QA. Nenhuma versão congelada ou candidata já distribuída foi alterada.
+- Próximos gates verificáveis: recompilar lotes isolados e registrar hashes; testar desktop e desinstalação no Dell descartável seguindo [pendências](windows-final/PENDENCIAS.md); comprovar importação/reexportação dos XLSX exatos em cada motor e cada locale; completar controles de preservação/idiomas/DS e validação editorial; revisão profissional e checklist comercial por mercado antes de qualquer lançamento.
+- Padrões: [ícones/DS](../branding/APP-ICON-STANDARD.md), [preservação](../documentation/DATA-PRESERVATION-GATE.md), [interoperabilidade](../documentation/SPREADSHEET-INTEROPERABILITY.md), [qualidade e riscos](../documentation/QUALITY-AND-LEGAL-POLICY.md).

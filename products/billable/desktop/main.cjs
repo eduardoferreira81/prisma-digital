@@ -57,7 +57,7 @@ function createWindow() {
     webviewTag: false
   };
   win = new BrowserWindow({
-    title: NAME, backgroundColor: '#081326', icon: path.join(WEB, 'assets', 'prisma-digital.png'),
+    title: NAME, backgroundColor: '#081326', icon: path.join(WEB, 'assets', 'prisma-app-icon.png'),
     width: 1440, height: 920, minWidth: 680, minHeight: 440, show: false, autoHideMenuBar: true,
     webPreferences: wcPreference
   });
