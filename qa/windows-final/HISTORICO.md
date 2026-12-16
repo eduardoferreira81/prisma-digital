@@ -9,3 +9,6 @@
 
 Registre os itens encerrados aqui, com ID, data, commit, hashes, ambiente,
 cenários e resultado, e retire-os da lista ativa no mesmo commit.
+
+- **MAK-01 / HB-01:** encerrados conforme evidências comunicadas pelo proprietário em 15/12. Maker validado em Excel pt-BR; verificação técnica do Handbook aprovada. Evidência no commit local de homologação `54dfc61`, não reproduzida aqui. HB-02 permanece aberto.
+- **SRC-01:** encerrado conforme reteste Windows CRLF comunicado pelo proprietário: 226 passaram, zero falhas, um ignorado. Correção `c21e1ff`; evidência no commit local `9993dc6`, não disponível no GitHub nesta rodada.
