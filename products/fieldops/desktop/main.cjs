@@ -2,7 +2,7 @@
 const path=require('node:path');
 const {readFileSync}=require('node:fs');
 const crypto=require('node:crypto');
-const {app,BrowserWindow,Menu,protocol,session,ipcMain,dialog,Notification,Tray,nativeTheme}=require('electron');
+const {app,BrowserWindow,Menu,protocol,session,ipcMain,dialog,Notification,Tray,nativeTheme,nativeImage}=require('electron');
 const {appURL,bundle,HOME,isAppDocument}=require('./protocol.cjs');
 const {WorkspaceStore,atomicWrite,readBounded,validateAttachment,filenames,mimeFor,MAX_BACKUP,MAX_ATTACHMENT}=require('./storage.cjs');
 const {buildLocalAlertNotifier,buildTrayAlerts}=require('./notifications-030.cjs');
