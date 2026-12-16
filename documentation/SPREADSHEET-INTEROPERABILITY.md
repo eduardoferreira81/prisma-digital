@@ -29,3 +29,14 @@ A tiny CSV→XLSX control succeeded with a fresh writable profile. The previous 
 For **each pass**, all 322 formula cells per variant had the same cached result as the original (numeric comparison with relative tolerance 1e-10 and absolute tolerance 1e-9; non-numeric values exact). All sheets kept their protected/unprotected flag, number of validation rules, number of conditional-format ranges and freeze panes. Locks on the populated non-formula cells matched (Clean 321, Demo 456). This test did not perform manual editing, compare the full validation/format definitions, verify the flag on every empty or formula cell, or test retail Calc. It does not negate the prior Sheets conversion loss or qualify Excel Web, Excel Desktop or Maker's separate QA workbooks.
 
 Repeat with `soffice -env:UserInstallation=file:///path/to/fresh/profile --headless --convert-to 'xlsx:Calc MS Excel 2007 XML' --outdir /path/to/new/out /path/to/input.xlsx` from a separate working folder; the input and output directories must differ. Hash both, then repeat with the first output as input and a new profile. Compare coordinate→cached value maps for all formula cells and capture the editing tests separately.
+
+## Maker Profit Kit 1.0 official QA: isolated Calc double save, 16 December 2026
+
+The Clean and Demo outputs from the official generator were opened and resaved as XLSX, then reopened and resaved again, each in an isolated writable LibreOfficeDev 26.8.0.0.alpha0 profile on Linux. The original hashes were verified before opening. The prior exit 137 did not recur in this run; its cause is unknown.
+
+| Variant | Official QA input SHA-256 | First save SHA-256 | Second save SHA-256 |
+| --- | --- | --- | --- |
+| Clean | `f7e4a11295048fafdeb195f6663e5b1e9c8ddfdcd44095e56b416f48c10ee54e` | `156c1903bbe223832d5480c983ed527ca7a959e2c5ad8959468f98b3edd60125` | `e0975d180ba4541a02651fca9f4d31529d9422cb0d59b1c820a20fa3159af920` |
+| Demo | `6bf7f8aa6da137308f2a9d27deea75aac2e56a05c21a8a93417bf16b022d8467` | `c6e02c00d006dd7a62857bc4539360aad04ecc252ccf374843a7c5718faf4202` | `3fd6de9a3ec1e7267da2295ba37229b637de35d6c100f02d17eb2f2556b30b35` |
+
+All 3,436 formula cached values per variant matched at each pass using the same numeric tolerances as the Handbook run. The five data-validation rules by count, six conditional-format range groups by count, freeze panes and lock flags on populated non-formula cells (104 Clean, 169 Demo) did not change. The original Maker sheets were **not sheet-protected**; cell flags do not demonstrate protection, and none was added. The test does not qualify validation enforcement or editing, check visual display including localized dates, compare every definition, or prove equivalence with Excel Web, Excel Desktop, Google Sheets or retail Calc. The exported copies are evidence only, not release replacements.
