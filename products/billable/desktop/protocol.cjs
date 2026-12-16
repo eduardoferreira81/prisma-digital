@@ -18,6 +18,7 @@ const ASSETS = Object.freeze({
   'app.mjs': 'text/javascript; charset=UTF-8',
   'manifest.webmanifest': 'application/manifest+json',
   'assets/prisma-digital.png': 'image/png',
+  'assets/prisma-app-icon.png': 'image/png',
   'assets/icon-192.png': 'image/png',
   'assets/icon-512.png': 'image/png',
   'lib/time.mjs': 'text/javascript; charset=UTF-8',

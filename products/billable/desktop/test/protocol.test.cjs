@@ -50,6 +50,17 @@ test('explicit routes, response types and renderer restrictions (synthetic fixtu
   assert.equal(await head.text(),'');
 });
 
+test('the real desktop icon is a pinned PNG route', async () => {
+  const root = path.resolve(__dirname, '../../web');
+  const key = 'assets/prisma-app-icon.png';
+  const bytes = await readFile(path.join(root,key));
+  assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+  const response = await makeBundleHandler(root)(new Request(HOME+key));
+  assert.equal(response.status,200);
+  assert.equal(response.headers.get('content-type'),'image/png');
+  assert.deepEqual(Buffer.from(await response.arrayBuffer()),bytes);
+});
+
 test('NSIS reads markers inside the expected program subdirectories, never the workspace', async () => {
   const source = await readFile(path.resolve(__dirname,'../installer/setup.nsi'),'utf8');
   const matches = source.split('\n').filter(line => /IfFileExists .*MARKER/.test(line));
