@@ -3,14 +3,15 @@
 ## Diretrizes informadas pelo titular
 
 - Vendedor pessoa física. Confirmar os dados legais exigidos no cadastro e na oferta.
-- Plataforma Hotmart. Mercados pretendidos EUA e Brasil quando houver versão
-  em português adequada ao comprador brasileiro.
+- Plataforma Hotmart. Lançamento planejado somente nos EUA. Brasil fica
+  adiado até existir versão pt-BR traduzida e validada.
 - Compra única, licença por usuário para até dois computadores próprios.
 - O comprador poderá obter as versões atualizadas do produto quando disponíveis.
   A forma de disponibilização pela Hotmart deve ser verificada antes da oferta.
 - Atendimento por e-mail. Manter canal monitorado para dúvidas, reclamações,
   cancelamentos e privacidade. Não prometer atendimento instantâneo.
-- Preços em USD e BRL. Valores ainda sujeitos à aprovação.
+- Preço de lançamento em USD, sujeito à aprovação. Valores em BRL ficam
+  como referência futura.
 
 ## Referências e propostas
 
@@ -47,7 +48,9 @@ exige revisão dos textos, fórmulas, exemplos, unidades e apresentação.
 
 Confirmar vendedor, contato, preços finais, condições de atualização e entrega,
 tributos e taxas aplicáveis, regras de reembolso, arquivos e acesso à área de
-membros. Validar o checkout em cada mercado e manter direitos legais aplicáveis.
+membros. Verificar a disponibilidade de restrição territorial na Hotmart e
+validar o checkout para os EUA antes de ativar a oferta. Não habilitar o Brasil
+por enquanto. Manter direitos legais aplicáveis.
 Não houve alteração de ofertas ou publicação.
 
 ## Referências
