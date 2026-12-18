@@ -10,12 +10,13 @@
   A forma de disponibilização pela Hotmart deve ser verificada antes da oferta.
 - Atendimento por e-mail. Manter canal monitorado para dúvidas, reclamações,
   cancelamentos e privacidade. Não prometer atendimento instantâneo.
-- Preço de lançamento em USD, sujeito à aprovação. Valores em BRL ficam
-  como referência futura.
+- Valores em USD recuperados de pesquisa anterior escolhidos pelo titular.
+  Billable e Maker ainda precisam de confirmação, pois eram sugestões novas.
+  Valores em BRL ficam como referência futura e não serão ofertados agora.
 
 ## Referências e propostas
 
-| Produto | USD encontrado | USD proposto se ausente | BRL proposto |
+| Produto | USD de pesquisa anterior | USD sugerido quando ausente | BRL futuro |
 |---|---|---|---|
 | FieldOps | 39,90, hipótese de benchmark | — | 199,90 |
 | ChangeOrder | 29,90, hipótese de benchmark | — | 149,90 |
@@ -23,8 +24,9 @@
 | Maker Profit Kit | Não localizado como preço aprovado | 14,90 | 79,90 |
 | Handbook avulso | 24,90, hipótese de benchmark | — | 119,90 |
 
-Os valores BRL e os dois novos valores USD são propostas comerciais, sem
-validação de demanda ou conversão cambial. Referências anteriores em
+Os valores BRL permanecem propostas futuras. Billable e Maker foram novas
+sugestões em USD, sem benchmark de preço próprio comprovado. A escolha não
+comprova demanda. Referências anteriores em
 `products/fieldops/docs/BENCHMARK.md`,
 `products/changeorder/docs/PRODUCT-EXCELLENCE-MARKET.md` e
 `products/profit-handbook/Benchmark/EDITORIAL-BENCHMARK.md`.
@@ -46,7 +48,7 @@ exige revisão dos textos, fórmulas, exemplos, unidades e apresentação.
 
 ## Antes de ativar ofertas
 
-Confirmar vendedor, contato, preços finais, condições de atualização e entrega,
+Confirmar vendedor, contato, condições de atualização e entrega,
 tributos e taxas aplicáveis, regras de reembolso, arquivos e acesso à área de
 membros. Verificar a disponibilidade de restrição territorial na Hotmart e
 validar o checkout para os EUA antes de ativar a oferta. Não habilitar o Brasil
