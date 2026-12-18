@@ -3,6 +3,8 @@
 [Relatório consolidado](qa/reports/CONSOLIDADO-2026-12-18.md) e
 [matriz de rastreabilidade](qa/reports/MATRIZ-RASTREABILIDADE-2026-12-18.md).
 
+[Rodada 21 — assistentes gráficos](qa/windows-final/RODADA-21-2026-12-18.md) repetiu a instalação e remoção dos três candidatos. A abertura opcional permaneceu desmarcada para preservar os perfis.
+
 Revalidação de 18/12/2026: [rodada 16](qa/windows-final/RODADA-16-2026-12-18.md),
 [triagem editorial](qa/windows-final/RODADA-17-2026-12-18.md) e
 [correspondência de fontes](qa/windows-final/RODADA-18-2026-12-18.md) e
@@ -50,3 +52,4 @@ Não repetir cenários aprovados sem mudança relevante de código ou pacote.
 Ao concluir um item, registrar ID, commit, ambiente, hashes, procedimento,
 resultado e referência de evidência sanitizada no histórico. Preservar versões
 congeladas e arquivos privados fora do Git.
+

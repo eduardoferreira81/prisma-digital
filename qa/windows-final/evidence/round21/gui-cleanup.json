@@ -1,0 +1,32 @@
+[
+  {
+    "product": "fieldops",
+    "setupSha256": "ee3a2df8dc4c7307c0960da7a47190c435db3417a4bf23db7a8d931f2730f8e9",
+    "exeSha256": "746CFE979931D88C5F4EF6523647A43C083B0C5C0915BAFD496768EA7A7D88C2",
+    "asarSha256": "4F39AAD80ED3F47AD42545CCC22A91A6B0AF01D05B875C198D2DA402CA306E27",
+    "uninstallExit": 0,
+    "directoryPresent": false,
+    "registryPresent": false,
+    "shortcutPresent": false
+  },
+  {
+    "product": "changeorder",
+    "setupSha256": "00bdfd159b4219321048ad918b4ec1b5605531677d880a49cf2f864c0903c20f",
+    "exeSha256": "CBB7629365B56EAF94017805A09C333F5ED58A27A35990C0A0754DEE2C209C0A",
+    "asarSha256": "084E93E46C0AD48D8E19EC8B210B47EF0900DFE282B651635279D2494D74C5CD",
+    "uninstallExit": 0,
+    "directoryPresent": false,
+    "registryPresent": false,
+    "shortcutPresent": false
+  },
+  {
+    "product": "billable",
+    "setupSha256": "37c5950480db9dc992ee4e8f0265824c40ad18f6f3f368fcf637d13879406f71",
+    "exeSha256": "163A9AB5B660CED61423F0B699CC3B14FE339DDDFF5895CE8FD0FFAB4E75ED48",
+    "asarSha256": "9A79EAA8BE791B0895CB60B562AD0D92CEF4C6E3057E1226D15A644B957D9C4B",
+    "uninstallExit": 0,
+    "directoryPresent": false,
+    "registryPresent": false,
+    "shortcutPresent": false
+  }
+]
