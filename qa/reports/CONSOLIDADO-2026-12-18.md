@@ -12,10 +12,10 @@ Nenhum produto foi publicado por esta validação.
 
 | Produto | Classificação técnica | Limitação para liberação |
 |---|---|---|
-| FieldOps 0.4.1 QA | Aprovado com ressalvas | Instalação gráfica e fluxos exercitados; bandeja, DPI do assistente e abertura opcional parciais. |
-| ChangeOrder 1.1.1 | Aprovado com ressalvas | Instalação e fluxos testados; abertura opcional do candidato atual em perfil isolado pendente. |
-| Billable 0.3.0 | Aprovado com ressalvas | Instalação e fluxos testados; abertura opcional do candidato atual em perfil isolado pendente. |
-| Handbook 0.4.1 | Aprovado com ressalvas técnicas | Integridade e testes editoriais disponíveis; revisão jurídica profissional e provas físicas pendentes. |
+| FieldOps 0.4.1 QA | Bloqueado para liberação | Instalação gráfica e fluxos exercitados; bandeja, DPI do assistente e abertura opcional parciais. |
+| ChangeOrder 1.1.1 | Bloqueado para liberação | Instalação e fluxos testados; abertura opcional do candidato atual em perfil isolado pendente. |
+| Billable 0.3.0 | Bloqueado para liberação | Instalação e fluxos testados; abertura opcional do candidato atual em perfil isolado pendente. |
+| Handbook 0.4.1 | Bloqueado para liberação | Integridade e testes editoriais disponíveis; revisão jurídica profissional e provas físicas pendentes. |
 | Maker 1.0.1-rc.1 | Aprovado com ressalvas | Arquivos corrigidos verificados em Excel pt-BR; en-US e Excel Web não testados. |
 
 Assinatura, parecer jurídico e decisão comercial permanecem no [backlog](../../BACKLOG.md).
