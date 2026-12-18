@@ -1,5 +1,15 @@
-# Preserve the exact bytes of editorial editions and workbook audit artifacts.
+# Binary archive formats, even when Git detects a fixture as text.
 *.pdf binary
 *.epub binary
 *.xlsx binary
 *.docx binary
+products/billable/tests/fixtures/*.pbak -text
+products/fieldops/qa/fixtures/*.pfbak -text
+
+# FieldOps verifies SHA-256 over the original bytes (not normalized text).
+products/fieldops/desktop/validators.cjs -text
+products/fieldops/desktop/validators.entry.mjs -text
+products/fieldops/src/domain/**/*.mjs -text
+
+# Evidence manifests hash the original bytes, including JSON line endings.
+qa/windows-final/evidence/** -text

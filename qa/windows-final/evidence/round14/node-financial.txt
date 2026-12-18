@@ -1,0 +1,17 @@
+✔ ISO date uses numeric date parts without localized format tokens (4.5667ms)
+✔ FieldOps: tax allocation, discount, unknown cost and zero boundaries (15.5028ms)
+✔ FieldOps: scenario fractional extensions and margin agree with reference (68.6851ms)
+✔ ChangeOrder: fractional line rounding, markup and margin against integer references (69.632ms)
+✔ Billable: time, rounding policies and fixed pricing against integer references (17.5605ms)
+✔ Billable: hourly quote ceiling and rate precedence (9.0838ms)
+✔ FieldOps estimate matches independent tax allocation across 100 scenarios (13.0977ms)
+✔ ChangeOrder markup, margin, ledger and realized result match references (4.6592ms)
+✔ Billable time rounding and quotes match independent reference amounts (3.6341ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1935.2828

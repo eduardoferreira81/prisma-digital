@@ -1,0 +1,3889 @@
+[
+  {
+    "path": "profit-handbook\\Releases\\0.4.1\\Prisma-Contractor-Toolkit-Clean.xlsx",
+    "size": 36899,
+    "sheets": [
+      {
+        "name": "Overhead",
+        "state": "visible",
+        "dimension": null,
+        "stored_cells": 250,
+        "formulas": 3,
+        "freeze": null,
+        "auto_filter": null
+      },
+      {
+        "name": "Labor",
+        "state": "visible",
+        "dimension": null,
+        "stored_cells": 250,
+        "formulas": 8,
+        "freeze": null,
+        "auto_filter": null
+      },
+      {
+        "name": "Pricing",
+        "state": "visible",
+        "dimension": null,
+        "stored_cells": 200,
+        "formulas": 5,
+        "freeze": null,
+        "auto_filter": null
+      },
+      {
+        "name": "Estimate",
+        "state": "visible",
+        "dimension": null,
+        "stored_cells": 300,
+        "formulas": 11,
+        "freeze": null,
+        "auto_filter": null
+      },
+      {
+        "name": "Actuals",
+        "state": "visible",
+        "dimension": null,
+        "stored_cells": 350,
+        "formulas": 14,
+        "freeze": null,
+        "auto_filter": null
+      },
+      {
+        "name": "Changes",
+        "state": "visible",
+        "dimension": null,
+        "stored_cells": 612,
+        "formulas": 97,
+        "freeze": {
+          "ySplit": "8",
+          "topLeftCell": "A9",
+          "activePane": "bottomLeft",
+          "state": "frozen"
+        },
+        "auto_filter": null
+      },
+      {
+        "name": "Cash",
+        "state": "visible",
+        "dimension": null,
+        "stored_cells": 400,
+        "formulas": 42,
+        "freeze": null,
+        "auto_filter": null
+      },
+      {
+        "name": "Weekly",
+        "state": "visible",
+        "dimension": null,
+        "stored_cells": 300,
+        "formulas": 1,
+        "freeze": null,
+        "auto_filter": null
+      },
+      {
+        "name": "Customers",
+        "state": "visible",
+        "dimension": null,
+        "stored_cells": 550,
+        "formulas": 110,
+        "freeze": {
+          "ySplit": "8",
+          "topLeftCell": "A9",
+          "activePane": "bottomLeft",
+          "state": "frozen"
+        },
+        "auto_filter": null
+      },
+      {
+        "name": "30 Days",
+        "state": "visible",
+        "dimension": null,
+        "stored_cells": 456,
+        "formulas": 31,
+        "freeze": {
+          "ySplit": "8",
+          "topLeftCell": "A9",
+          "activePane": "bottomLeft",
+          "state": "frozen"
+        },
+        "auto_filter": null
+      }
+    ],
+    "formula_count": 322,
+    "formula_preview": [
+      {
+        "sheet": "Overhead",
+        "cell": "C17",
+        "formula": "IF(OR(COUNT(C8:C15)=0,COUNT(C8:C15)<>COUNTA(C8:C15),MIN(C8:C15)<0),\"\",SUM(C8:C15))",
+        "cached": null
+      },
+      {
+        "sheet": "Overhead",
+        "cell": "C20",
+        "formula": "IF(OR(COUNT(C17,C19)<2,C19<=0),\"\",C17/C19)",
+        "cached": null
+      },
+      {
+        "sheet": "Overhead",
+        "cell": "C23",
+        "formula": "IF(OR(COUNT(C17,C22)<2,C22<=0,C22>1),\"\",C17/C22)",
+        "cached": null
+      },
+      {
+        "sheet": "Labor",
+        "cell": "C13",
+        "formula": "IF(C17<>\"Ready\",\"\",C8*C10+C11)",
+        "cached": null
+      },
+      {
+        "sheet": "Labor",
+        "cell": "D13",
+        "formula": "IF(D17<>\"Ready\",\"\",D8*D10+D11)",
+        "cached": null
+      },
+      {
+        "sheet": "Labor",
+        "cell": "C14",
+        "formula": "IF(C17<>\"Ready\",\"\",IFERROR(C9/C8,\"n.a.\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Labor",
+        "cell": "D14",
+        "formula": "IF(D17<>\"Ready\",\"\",IFERROR(D9/D8,\"n.a.\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Labor",
+        "cell": "C15",
+        "formula": "IF(C17<>\"Ready\",\"\",C13/C9)",
+        "cached": null
+      },
+      {
+        "sheet": "Labor",
+        "cell": "D15",
+        "formula": "IF(D17<>\"Ready\",\"\",D13/D9)",
+        "cached": null
+      },
+      {
+        "sheet": "Labor",
+        "cell": "C17",
+        "formula": "IF(COUNT(C8:C11)<4,\"Inputs needed\",IF(OR(C8<=0,C9<=0,C9>C8,MIN(C10:C11)<0),\"Review inputs\",\"Ready\"))",
+        "cached": "Inputs needed"
+      },
+      {
+        "sheet": "Labor",
+        "cell": "D17",
+        "formula": "IF(COUNT(D8:D11)<4,\"Inputs needed\",IF(OR(D8<=0,D9<=0,D9>D8,MIN(D10:D11)<0),\"Review inputs\",\"Ready\"))",
+        "cached": "Inputs needed"
+      },
+      {
+        "sheet": "Pricing",
+        "cell": "C10",
+        "formula": "IF(OR(COUNT(C8:C9)<2,C8<=0,C9<0),\"\",ROUND(C8*(1+C9),2))",
+        "cached": null
+      },
+      {
+        "sheet": "Pricing",
+        "cell": "C11",
+        "formula": "IF(COUNT(C10)=0,\"\",C10-C8)",
+        "cached": null
+      },
+      {
+        "sheet": "Pricing",
+        "cell": "C12",
+        "formula": "IF(COUNT(C10)=0,\"\",IFERROR(C11/C10,\"n.a.\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Pricing",
+        "cell": "C14",
+        "formula": "IF(OR(COUNT(C8,C13)<2,C8<=0,C13<0,C13>=1),\"\",ROUNDUP(C8/(IF(AND(C13<=0.999999,C13=ROUND(C13,12)),ROUND(1-C13,12),1-C13)),2))",
+        "cached": null
+      },
+      {
+        "sheet": "Pricing",
+        "cell": "C15",
+        "formula": "IF(COUNT(C14)=0,\"\",IFERROR(C13/(1-C13),\"n.a.\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Estimate",
+        "cell": "E9",
+        "formula": "IF(OR(COUNT(C9:D9)<2,MIN(C9:D9)<0),\"\",ROUND(C9*D9,2))",
+        "cached": null
+      },
+      {
+        "sheet": "Estimate",
+        "cell": "E10",
+        "formula": "IF(OR(COUNT(C10:D10)<2,MIN(C10:D10)<0),\"\",ROUND(C10*D10,2))",
+        "cached": null
+      },
+      {
+        "sheet": "Estimate",
+        "cell": "E11",
+        "formula": "IF(OR(COUNT(C11:D11)<2,MIN(C11:D11)<0),\"\",ROUND(C11*D11,2))",
+        "cached": null
+      },
+      {
+        "sheet": "Estimate",
+        "cell": "E12",
+        "formula": "IF(OR(COUNT(C12:D12)<2,MIN(C12:D12)<0),\"\",ROUND(C12*D12,2))",
+        "cached": null
+      },
+      {
+        "sheet": "Estimate",
+        "cell": "E13",
+        "formula": "IF(OR(COUNT(C13:D13)<2,MIN(C13:D13)<0),\"\",ROUND(C13*D13,2))",
+        "cached": null
+      },
+      {
+        "sheet": "Estimate",
+        "cell": "E14",
+        "formula": "IF(OR(COUNT(C14:D14)<2,MIN(C14:D14)<0),\"\",ROUND(C14*D14,2))",
+        "cached": null
+      },
+      {
+        "sheet": "Estimate",
+        "cell": "E15",
+        "formula": "IF(OR(COUNT(C15:D15)<2,MIN(C15:D15)<0),\"\",ROUND(C15*D15,2))",
+        "cached": null
+      },
+      {
+        "sheet": "Estimate",
+        "cell": "E16",
+        "formula": "IF(OR(COUNT(E9:E15)=0,COUNTA(C9:D15)<>2*COUNT(E9:E15)),\"\",SUM(E9:E15))",
+        "cached": null
+      },
+      {
+        "sheet": "Estimate",
+        "cell": "E20",
+        "formula": "IF(OR(COUNT(E16:E18)<3,MIN(E16:E18)<0),\"\",SUM(E16:E18))",
+        "cached": null
+      },
+      {
+        "sheet": "Estimate",
+        "cell": "E21",
+        "formula": "IF(OR(COUNT(E19:E20)<2,E20<=0,E19<0,E19>=1,COUNTA(C9:D15)<>2*COUNT(E9:E15)),\"\",ROUNDUP(E20/(IF(AND(E19<=0.999999,E19=ROUND(E19,12)),ROUND(1-E19,12),1-E19)),2))",
+        "cached": null
+      },
+      {
+        "sheet": "Estimate",
+        "cell": "E22",
+        "formula": "IF(COUNT(E21)=0,\"\",E21-E20)",
+        "cached": null
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "F9",
+        "formula": "IF(OR(COUNT(D9:E9)<2,MIN(D9:E9)<0),\"\",SUM(D9:E9))",
+        "cached": null
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "F10",
+        "formula": "IF(OR(COUNT(D10:E10)<2,MIN(D10:E10)<0),\"\",SUM(D10:E10))",
+        "cached": null
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "F11",
+        "formula": "IF(OR(COUNT(D11:E11)<2,MIN(D11:E11)<0),\"\",SUM(D11:E11))",
+        "cached": null
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "F12",
+        "formula": "IF(OR(COUNT(D12:E12)<2,MIN(D12:E12)<0),\"\",SUM(D12:E12))",
+        "cached": null
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "F13",
+        "formula": "IF(OR(COUNT(D13:E13)<2,MIN(D13:E13)<0),\"\",SUM(D13:E13))",
+        "cached": null
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "C15",
+        "formula": "IF(OR(COUNT(C9:C13)<>ROWS(B9:B13),MIN(C9:C13)<0),\"\",SUM(C9:C13))",
+        "cached": null
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "D15",
+        "formula": "IF(OR(COUNT(D9:D13)<>ROWS(B9:B13),MIN(D9:D13)<0),\"\",SUM(D9:D13))",
+        "cached": null
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "E15",
+        "formula": "IF(OR(COUNT(E9:E13)<>ROWS(B9:B13),MIN(E9:E13)<0),\"\",SUM(E9:E13))",
+        "cached": null
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "F15",
+        "formula": "IF(OR(COUNT(F9:F13)<>ROWS(B9:B13),MIN(F9:F13)<0),\"\",SUM(F9:F13))",
+        "cached": null
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "C17",
+        "formula": "IF(OR(COUNT(C6,C15)<2,C6<0),\"\",C6-C15)",
+        "cached": null
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "F17",
+        "formula": "IF(OR(COUNT(C6,F15)<2,C6<0),\"\",C6-F15)",
+        "cached": null
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "C18",
+        "formula": "IF(COUNT(C17)=0,\"\",IFERROR(C17/C6,\"n.a.\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "F18",
+        "formula": "IF(COUNT(F17)=0,\"\",IFERROR(F17/C6,\"n.a.\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "F19",
+        "formula": "IF(COUNT(C15,F15)<2,\"\",F15-C15)",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J9",
+        "formula": "IF(OR(K9=\"Review billing\",K9=\"Follow up\",K9=\"No cash due\"),F9-H9,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K9",
+        "formula": "IF(B9=\"\",IF(COUNTA(C9:I9)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D9=\"\",COUNT(E9:I9)<5),\"Complete row\",IF(AND(D9<>\"Requested\",D9<>\"Pending\",D9<>\"Approved\",D9<>\"Declined\"),\"Review approval\",IF(OR(MIN(E9:I9)<0,I9>H9,H9>F9,AND(D9<>\"Approved\",F9>0)),\"Reconcile stages\",IF(D9<>\"Approved\",IF(G9>0,\"Cost at risk\",IF(D9=\"Declined\",\"Close record\",\"Seek approval\")),IF(F9>H9,\"Review billing\",IF(H9>I9,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L9",
+        "formula": "IF(OR(K9=\"Review billing\",K9=\"Follow up\",K9=\"No cash due\"),H9-I9,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J10",
+        "formula": "IF(OR(K10=\"Review billing\",K10=\"Follow up\",K10=\"No cash due\"),F10-H10,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K10",
+        "formula": "IF(B10=\"\",IF(COUNTA(C10:I10)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B10,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D10=\"\",COUNT(E10:I10)<5),\"Complete row\",IF(AND(D10<>\"Requested\",D10<>\"Pending\",D10<>\"Approved\",D10<>\"Declined\"),\"Review approval\",IF(OR(MIN(E10:I10)<0,I10>H10,H10>F10,AND(D10<>\"Approved\",F10>0)),\"Reconcile stages\",IF(D10<>\"Approved\",IF(G10>0,\"Cost at risk\",IF(D10=\"Declined\",\"Close record\",\"Seek approval\")),IF(F10>H10,\"Review billing\",IF(H10>I10,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L10",
+        "formula": "IF(OR(K10=\"Review billing\",K10=\"Follow up\",K10=\"No cash due\"),H10-I10,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J11",
+        "formula": "IF(OR(K11=\"Review billing\",K11=\"Follow up\",K11=\"No cash due\"),F11-H11,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K11",
+        "formula": "IF(B11=\"\",IF(COUNTA(C11:I11)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B11,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D11=\"\",COUNT(E11:I11)<5),\"Complete row\",IF(AND(D11<>\"Requested\",D11<>\"Pending\",D11<>\"Approved\",D11<>\"Declined\"),\"Review approval\",IF(OR(MIN(E11:I11)<0,I11>H11,H11>F11,AND(D11<>\"Approved\",F11>0)),\"Reconcile stages\",IF(D11<>\"Approved\",IF(G11>0,\"Cost at risk\",IF(D11=\"Declined\",\"Close record\",\"Seek approval\")),IF(F11>H11,\"Review billing\",IF(H11>I11,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L11",
+        "formula": "IF(OR(K11=\"Review billing\",K11=\"Follow up\",K11=\"No cash due\"),H11-I11,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J12",
+        "formula": "IF(OR(K12=\"Review billing\",K12=\"Follow up\",K12=\"No cash due\"),F12-H12,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K12",
+        "formula": "IF(B12=\"\",IF(COUNTA(C12:I12)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B12,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D12=\"\",COUNT(E12:I12)<5),\"Complete row\",IF(AND(D12<>\"Requested\",D12<>\"Pending\",D12<>\"Approved\",D12<>\"Declined\"),\"Review approval\",IF(OR(MIN(E12:I12)<0,I12>H12,H12>F12,AND(D12<>\"Approved\",F12>0)),\"Reconcile stages\",IF(D12<>\"Approved\",IF(G12>0,\"Cost at risk\",IF(D12=\"Declined\",\"Close record\",\"Seek approval\")),IF(F12>H12,\"Review billing\",IF(H12>I12,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L12",
+        "formula": "IF(OR(K12=\"Review billing\",K12=\"Follow up\",K12=\"No cash due\"),H12-I12,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J13",
+        "formula": "IF(OR(K13=\"Review billing\",K13=\"Follow up\",K13=\"No cash due\"),F13-H13,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K13",
+        "formula": "IF(B13=\"\",IF(COUNTA(C13:I13)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B13,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D13=\"\",COUNT(E13:I13)<5),\"Complete row\",IF(AND(D13<>\"Requested\",D13<>\"Pending\",D13<>\"Approved\",D13<>\"Declined\"),\"Review approval\",IF(OR(MIN(E13:I13)<0,I13>H13,H13>F13,AND(D13<>\"Approved\",F13>0)),\"Reconcile stages\",IF(D13<>\"Approved\",IF(G13>0,\"Cost at risk\",IF(D13=\"Declined\",\"Close record\",\"Seek approval\")),IF(F13>H13,\"Review billing\",IF(H13>I13,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L13",
+        "formula": "IF(OR(K13=\"Review billing\",K13=\"Follow up\",K13=\"No cash due\"),H13-I13,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J14",
+        "formula": "IF(OR(K14=\"Review billing\",K14=\"Follow up\",K14=\"No cash due\"),F14-H14,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K14",
+        "formula": "IF(B14=\"\",IF(COUNTA(C14:I14)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B14,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D14=\"\",COUNT(E14:I14)<5),\"Complete row\",IF(AND(D14<>\"Requested\",D14<>\"Pending\",D14<>\"Approved\",D14<>\"Declined\"),\"Review approval\",IF(OR(MIN(E14:I14)<0,I14>H14,H14>F14,AND(D14<>\"Approved\",F14>0)),\"Reconcile stages\",IF(D14<>\"Approved\",IF(G14>0,\"Cost at risk\",IF(D14=\"Declined\",\"Close record\",\"Seek approval\")),IF(F14>H14,\"Review billing\",IF(H14>I14,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L14",
+        "formula": "IF(OR(K14=\"Review billing\",K14=\"Follow up\",K14=\"No cash due\"),H14-I14,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J15",
+        "formula": "IF(OR(K15=\"Review billing\",K15=\"Follow up\",K15=\"No cash due\"),F15-H15,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K15",
+        "formula": "IF(B15=\"\",IF(COUNTA(C15:I15)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B15,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D15=\"\",COUNT(E15:I15)<5),\"Complete row\",IF(AND(D15<>\"Requested\",D15<>\"Pending\",D15<>\"Approved\",D15<>\"Declined\"),\"Review approval\",IF(OR(MIN(E15:I15)<0,I15>H15,H15>F15,AND(D15<>\"Approved\",F15>0)),\"Reconcile stages\",IF(D15<>\"Approved\",IF(G15>0,\"Cost at risk\",IF(D15=\"Declined\",\"Close record\",\"Seek approval\")),IF(F15>H15,\"Review billing\",IF(H15>I15,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L15",
+        "formula": "IF(OR(K15=\"Review billing\",K15=\"Follow up\",K15=\"No cash due\"),H15-I15,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J16",
+        "formula": "IF(OR(K16=\"Review billing\",K16=\"Follow up\",K16=\"No cash due\"),F16-H16,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K16",
+        "formula": "IF(B16=\"\",IF(COUNTA(C16:I16)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B16,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D16=\"\",COUNT(E16:I16)<5),\"Complete row\",IF(AND(D16<>\"Requested\",D16<>\"Pending\",D16<>\"Approved\",D16<>\"Declined\"),\"Review approval\",IF(OR(MIN(E16:I16)<0,I16>H16,H16>F16,AND(D16<>\"Approved\",F16>0)),\"Reconcile stages\",IF(D16<>\"Approved\",IF(G16>0,\"Cost at risk\",IF(D16=\"Declined\",\"Close record\",\"Seek approval\")),IF(F16>H16,\"Review billing\",IF(H16>I16,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L16",
+        "formula": "IF(OR(K16=\"Review billing\",K16=\"Follow up\",K16=\"No cash due\"),H16-I16,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J17",
+        "formula": "IF(OR(K17=\"Review billing\",K17=\"Follow up\",K17=\"No cash due\"),F17-H17,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K17",
+        "formula": "IF(B17=\"\",IF(COUNTA(C17:I17)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B17,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D17=\"\",COUNT(E17:I17)<5),\"Complete row\",IF(AND(D17<>\"Requested\",D17<>\"Pending\",D17<>\"Approved\",D17<>\"Declined\"),\"Review approval\",IF(OR(MIN(E17:I17)<0,I17>H17,H17>F17,AND(D17<>\"Approved\",F17>0)),\"Reconcile stages\",IF(D17<>\"Approved\",IF(G17>0,\"Cost at risk\",IF(D17=\"Declined\",\"Close record\",\"Seek approval\")),IF(F17>H17,\"Review billing\",IF(H17>I17,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L17",
+        "formula": "IF(OR(K17=\"Review billing\",K17=\"Follow up\",K17=\"No cash due\"),H17-I17,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J18",
+        "formula": "IF(OR(K18=\"Review billing\",K18=\"Follow up\",K18=\"No cash due\"),F18-H18,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K18",
+        "formula": "IF(B18=\"\",IF(COUNTA(C18:I18)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B18,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D18=\"\",COUNT(E18:I18)<5),\"Complete row\",IF(AND(D18<>\"Requested\",D18<>\"Pending\",D18<>\"Approved\",D18<>\"Declined\"),\"Review approval\",IF(OR(MIN(E18:I18)<0,I18>H18,H18>F18,AND(D18<>\"Approved\",F18>0)),\"Reconcile stages\",IF(D18<>\"Approved\",IF(G18>0,\"Cost at risk\",IF(D18=\"Declined\",\"Close record\",\"Seek approval\")),IF(F18>H18,\"Review billing\",IF(H18>I18,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L18",
+        "formula": "IF(OR(K18=\"Review billing\",K18=\"Follow up\",K18=\"No cash due\"),H18-I18,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J19",
+        "formula": "IF(OR(K19=\"Review billing\",K19=\"Follow up\",K19=\"No cash due\"),F19-H19,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K19",
+        "formula": "IF(B19=\"\",IF(COUNTA(C19:I19)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B19,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D19=\"\",COUNT(E19:I19)<5),\"Complete row\",IF(AND(D19<>\"Requested\",D19<>\"Pending\",D19<>\"Approved\",D19<>\"Declined\"),\"Review approval\",IF(OR(MIN(E19:I19)<0,I19>H19,H19>F19,AND(D19<>\"Approved\",F19>0)),\"Reconcile stages\",IF(D19<>\"Approved\",IF(G19>0,\"Cost at risk\",IF(D19=\"Declined\",\"Close record\",\"Seek approval\")),IF(F19>H19,\"Review billing\",IF(H19>I19,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L19",
+        "formula": "IF(OR(K19=\"Review billing\",K19=\"Follow up\",K19=\"No cash due\"),H19-I19,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J20",
+        "formula": "IF(OR(K20=\"Review billing\",K20=\"Follow up\",K20=\"No cash due\"),F20-H20,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K20",
+        "formula": "IF(B20=\"\",IF(COUNTA(C20:I20)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B20,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D20=\"\",COUNT(E20:I20)<5),\"Complete row\",IF(AND(D20<>\"Requested\",D20<>\"Pending\",D20<>\"Approved\",D20<>\"Declined\"),\"Review approval\",IF(OR(MIN(E20:I20)<0,I20>H20,H20>F20,AND(D20<>\"Approved\",F20>0)),\"Reconcile stages\",IF(D20<>\"Approved\",IF(G20>0,\"Cost at risk\",IF(D20=\"Declined\",\"Close record\",\"Seek approval\")),IF(F20>H20,\"Review billing\",IF(H20>I20,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L20",
+        "formula": "IF(OR(K20=\"Review billing\",K20=\"Follow up\",K20=\"No cash due\"),H20-I20,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J21",
+        "formula": "IF(OR(K21=\"Review billing\",K21=\"Follow up\",K21=\"No cash due\"),F21-H21,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K21",
+        "formula": "IF(B21=\"\",IF(COUNTA(C21:I21)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B21,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D21=\"\",COUNT(E21:I21)<5),\"Complete row\",IF(AND(D21<>\"Requested\",D21<>\"Pending\",D21<>\"Approved\",D21<>\"Declined\"),\"Review approval\",IF(OR(MIN(E21:I21)<0,I21>H21,H21>F21,AND(D21<>\"Approved\",F21>0)),\"Reconcile stages\",IF(D21<>\"Approved\",IF(G21>0,\"Cost at risk\",IF(D21=\"Declined\",\"Close record\",\"Seek approval\")),IF(F21>H21,\"Review billing\",IF(H21>I21,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L21",
+        "formula": "IF(OR(K21=\"Review billing\",K21=\"Follow up\",K21=\"No cash due\"),H21-I21,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J22",
+        "formula": "IF(OR(K22=\"Review billing\",K22=\"Follow up\",K22=\"No cash due\"),F22-H22,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K22",
+        "formula": "IF(B22=\"\",IF(COUNTA(C22:I22)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B22,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D22=\"\",COUNT(E22:I22)<5),\"Complete row\",IF(AND(D22<>\"Requested\",D22<>\"Pending\",D22<>\"Approved\",D22<>\"Declined\"),\"Review approval\",IF(OR(MIN(E22:I22)<0,I22>H22,H22>F22,AND(D22<>\"Approved\",F22>0)),\"Reconcile stages\",IF(D22<>\"Approved\",IF(G22>0,\"Cost at risk\",IF(D22=\"Declined\",\"Close record\",\"Seek approval\")),IF(F22>H22,\"Review billing\",IF(H22>I22,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L22",
+        "formula": "IF(OR(K22=\"Review billing\",K22=\"Follow up\",K22=\"No cash due\"),H22-I22,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J23",
+        "formula": "IF(OR(K23=\"Review billing\",K23=\"Follow up\",K23=\"No cash due\"),F23-H23,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K23",
+        "formula": "IF(B23=\"\",IF(COUNTA(C23:I23)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B23,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D23=\"\",COUNT(E23:I23)<5),\"Complete row\",IF(AND(D23<>\"Requested\",D23<>\"Pending\",D23<>\"Approved\",D23<>\"Declined\"),\"Review approval\",IF(OR(MIN(E23:I23)<0,I23>H23,H23>F23,AND(D23<>\"Approved\",F23>0)),\"Reconcile stages\",IF(D23<>\"Approved\",IF(G23>0,\"Cost at risk\",IF(D23=\"Declined\",\"Close record\",\"Seek approval\")),IF(F23>H23,\"Review billing\",IF(H23>I23,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L23",
+        "formula": "IF(OR(K23=\"Review billing\",K23=\"Follow up\",K23=\"No cash due\"),H23-I23,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J24",
+        "formula": "IF(OR(K24=\"Review billing\",K24=\"Follow up\",K24=\"No cash due\"),F24-H24,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K24",
+        "formula": "IF(B24=\"\",IF(COUNTA(C24:I24)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B24,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D24=\"\",COUNT(E24:I24)<5),\"Complete row\",IF(AND(D24<>\"Requested\",D24<>\"Pending\",D24<>\"Approved\",D24<>\"Declined\"),\"Review approval\",IF(OR(MIN(E24:I24)<0,I24>H24,H24>F24,AND(D24<>\"Approved\",F24>0)),\"Reconcile stages\",IF(D24<>\"Approved\",IF(G24>0,\"Cost at risk\",IF(D24=\"Declined\",\"Close record\",\"Seek approval\")),IF(F24>H24,\"Review billing\",IF(H24>I24,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L24",
+        "formula": "IF(OR(K24=\"Review billing\",K24=\"Follow up\",K24=\"No cash due\"),H24-I24,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J25",
+        "formula": "IF(OR(K25=\"Review billing\",K25=\"Follow up\",K25=\"No cash due\"),F25-H25,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K25",
+        "formula": "IF(B25=\"\",IF(COUNTA(C25:I25)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B25,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D25=\"\",COUNT(E25:I25)<5),\"Complete row\",IF(AND(D25<>\"Requested\",D25<>\"Pending\",D25<>\"Approved\",D25<>\"Declined\"),\"Review approval\",IF(OR(MIN(E25:I25)<0,I25>H25,H25>F25,AND(D25<>\"Approved\",F25>0)),\"Reconcile stages\",IF(D25<>\"Approved\",IF(G25>0,\"Cost at risk\",IF(D25=\"Declined\",\"Close record\",\"Seek approval\")),IF(F25>H25,\"Review billing\",IF(H25>I25,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L25",
+        "formula": "IF(OR(K25=\"Review billing\",K25=\"Follow up\",K25=\"No cash due\"),H25-I25,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J26",
+        "formula": "IF(OR(K26=\"Review billing\",K26=\"Follow up\",K26=\"No cash due\"),F26-H26,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K26",
+        "formula": "IF(B26=\"\",IF(COUNTA(C26:I26)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B26,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D26=\"\",COUNT(E26:I26)<5),\"Complete row\",IF(AND(D26<>\"Requested\",D26<>\"Pending\",D26<>\"Approved\",D26<>\"Declined\"),\"Review approval\",IF(OR(MIN(E26:I26)<0,I26>H26,H26>F26,AND(D26<>\"Approved\",F26>0)),\"Reconcile stages\",IF(D26<>\"Approved\",IF(G26>0,\"Cost at risk\",IF(D26=\"Declined\",\"Close record\",\"Seek approval\")),IF(F26>H26,\"Review billing\",IF(H26>I26,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L26",
+        "formula": "IF(OR(K26=\"Review billing\",K26=\"Follow up\",K26=\"No cash due\"),H26-I26,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J27",
+        "formula": "IF(OR(K27=\"Review billing\",K27=\"Follow up\",K27=\"No cash due\"),F27-H27,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K27",
+        "formula": "IF(B27=\"\",IF(COUNTA(C27:I27)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B27,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D27=\"\",COUNT(E27:I27)<5),\"Complete row\",IF(AND(D27<>\"Requested\",D27<>\"Pending\",D27<>\"Approved\",D27<>\"Declined\"),\"Review approval\",IF(OR(MIN(E27:I27)<0,I27>H27,H27>F27,AND(D27<>\"Approved\",F27>0)),\"Reconcile stages\",IF(D27<>\"Approved\",IF(G27>0,\"Cost at risk\",IF(D27=\"Declined\",\"Close record\",\"Seek approval\")),IF(F27>H27,\"Review billing\",IF(H27>I27,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L27",
+        "formula": "IF(OR(K27=\"Review billing\",K27=\"Follow up\",K27=\"No cash due\"),H27-I27,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J28",
+        "formula": "IF(OR(K28=\"Review billing\",K28=\"Follow up\",K28=\"No cash due\"),F28-H28,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K28",
+        "formula": "IF(B28=\"\",IF(COUNTA(C28:I28)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B28,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D28=\"\",COUNT(E28:I28)<5),\"Complete row\",IF(AND(D28<>\"Requested\",D28<>\"Pending\",D28<>\"Approved\",D28<>\"Declined\"),\"Review approval\",IF(OR(MIN(E28:I28)<0,I28>H28,H28>F28,AND(D28<>\"Approved\",F28>0)),\"Reconcile stages\",IF(D28<>\"Approved\",IF(G28>0,\"Cost at risk\",IF(D28=\"Declined\",\"Close record\",\"Seek approval\")),IF(F28>H28,\"Review billing\",IF(H28>I28,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      }
+    ],
+    "formula_error_cells": [],
+    "blank_cached_formulas_count": 317,
+    "blank_cached_formulas_preview": [
+      {
+        "sheet": "Overhead",
+        "cell": "C17",
+        "formula": "IF(OR(COUNT(C8:C15)=0,COUNT(C8:C15)<>COUNTA(C8:C15),MIN(C8:C15)<0),\"\",SUM(C8:C15))",
+        "cached": null
+      },
+      {
+        "sheet": "Overhead",
+        "cell": "C20",
+        "formula": "IF(OR(COUNT(C17,C19)<2,C19<=0),\"\",C17/C19)",
+        "cached": null
+      },
+      {
+        "sheet": "Overhead",
+        "cell": "C23",
+        "formula": "IF(OR(COUNT(C17,C22)<2,C22<=0,C22>1),\"\",C17/C22)",
+        "cached": null
+      },
+      {
+        "sheet": "Labor",
+        "cell": "C13",
+        "formula": "IF(C17<>\"Ready\",\"\",C8*C10+C11)",
+        "cached": null
+      },
+      {
+        "sheet": "Labor",
+        "cell": "D13",
+        "formula": "IF(D17<>\"Ready\",\"\",D8*D10+D11)",
+        "cached": null
+      },
+      {
+        "sheet": "Labor",
+        "cell": "C14",
+        "formula": "IF(C17<>\"Ready\",\"\",IFERROR(C9/C8,\"n.a.\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Labor",
+        "cell": "D14",
+        "formula": "IF(D17<>\"Ready\",\"\",IFERROR(D9/D8,\"n.a.\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Labor",
+        "cell": "C15",
+        "formula": "IF(C17<>\"Ready\",\"\",C13/C9)",
+        "cached": null
+      },
+      {
+        "sheet": "Labor",
+        "cell": "D15",
+        "formula": "IF(D17<>\"Ready\",\"\",D13/D9)",
+        "cached": null
+      },
+      {
+        "sheet": "Pricing",
+        "cell": "C10",
+        "formula": "IF(OR(COUNT(C8:C9)<2,C8<=0,C9<0),\"\",ROUND(C8*(1+C9),2))",
+        "cached": null
+      },
+      {
+        "sheet": "Pricing",
+        "cell": "C11",
+        "formula": "IF(COUNT(C10)=0,\"\",C10-C8)",
+        "cached": null
+      },
+      {
+        "sheet": "Pricing",
+        "cell": "C12",
+        "formula": "IF(COUNT(C10)=0,\"\",IFERROR(C11/C10,\"n.a.\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Pricing",
+        "cell": "C14",
+        "formula": "IF(OR(COUNT(C8,C13)<2,C8<=0,C13<0,C13>=1),\"\",ROUNDUP(C8/(IF(AND(C13<=0.999999,C13=ROUND(C13,12)),ROUND(1-C13,12),1-C13)),2))",
+        "cached": null
+      },
+      {
+        "sheet": "Pricing",
+        "cell": "C15",
+        "formula": "IF(COUNT(C14)=0,\"\",IFERROR(C13/(1-C13),\"n.a.\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Estimate",
+        "cell": "E9",
+        "formula": "IF(OR(COUNT(C9:D9)<2,MIN(C9:D9)<0),\"\",ROUND(C9*D9,2))",
+        "cached": null
+      },
+      {
+        "sheet": "Estimate",
+        "cell": "E10",
+        "formula": "IF(OR(COUNT(C10:D10)<2,MIN(C10:D10)<0),\"\",ROUND(C10*D10,2))",
+        "cached": null
+      },
+      {
+        "sheet": "Estimate",
+        "cell": "E11",
+        "formula": "IF(OR(COUNT(C11:D11)<2,MIN(C11:D11)<0),\"\",ROUND(C11*D11,2))",
+        "cached": null
+      },
+      {
+        "sheet": "Estimate",
+        "cell": "E12",
+        "formula": "IF(OR(COUNT(C12:D12)<2,MIN(C12:D12)<0),\"\",ROUND(C12*D12,2))",
+        "cached": null
+      },
+      {
+        "sheet": "Estimate",
+        "cell": "E13",
+        "formula": "IF(OR(COUNT(C13:D13)<2,MIN(C13:D13)<0),\"\",ROUND(C13*D13,2))",
+        "cached": null
+      },
+      {
+        "sheet": "Estimate",
+        "cell": "E14",
+        "formula": "IF(OR(COUNT(C14:D14)<2,MIN(C14:D14)<0),\"\",ROUND(C14*D14,2))",
+        "cached": null
+      },
+      {
+        "sheet": "Estimate",
+        "cell": "E15",
+        "formula": "IF(OR(COUNT(C15:D15)<2,MIN(C15:D15)<0),\"\",ROUND(C15*D15,2))",
+        "cached": null
+      },
+      {
+        "sheet": "Estimate",
+        "cell": "E16",
+        "formula": "IF(OR(COUNT(E9:E15)=0,COUNTA(C9:D15)<>2*COUNT(E9:E15)),\"\",SUM(E9:E15))",
+        "cached": null
+      },
+      {
+        "sheet": "Estimate",
+        "cell": "E20",
+        "formula": "IF(OR(COUNT(E16:E18)<3,MIN(E16:E18)<0),\"\",SUM(E16:E18))",
+        "cached": null
+      },
+      {
+        "sheet": "Estimate",
+        "cell": "E21",
+        "formula": "IF(OR(COUNT(E19:E20)<2,E20<=0,E19<0,E19>=1,COUNTA(C9:D15)<>2*COUNT(E9:E15)),\"\",ROUNDUP(E20/(IF(AND(E19<=0.999999,E19=ROUND(E19,12)),ROUND(1-E19,12),1-E19)),2))",
+        "cached": null
+      },
+      {
+        "sheet": "Estimate",
+        "cell": "E22",
+        "formula": "IF(COUNT(E21)=0,\"\",E21-E20)",
+        "cached": null
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "F9",
+        "formula": "IF(OR(COUNT(D9:E9)<2,MIN(D9:E9)<0),\"\",SUM(D9:E9))",
+        "cached": null
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "F10",
+        "formula": "IF(OR(COUNT(D10:E10)<2,MIN(D10:E10)<0),\"\",SUM(D10:E10))",
+        "cached": null
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "F11",
+        "formula": "IF(OR(COUNT(D11:E11)<2,MIN(D11:E11)<0),\"\",SUM(D11:E11))",
+        "cached": null
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "F12",
+        "formula": "IF(OR(COUNT(D12:E12)<2,MIN(D12:E12)<0),\"\",SUM(D12:E12))",
+        "cached": null
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "F13",
+        "formula": "IF(OR(COUNT(D13:E13)<2,MIN(D13:E13)<0),\"\",SUM(D13:E13))",
+        "cached": null
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "C15",
+        "formula": "IF(OR(COUNT(C9:C13)<>ROWS(B9:B13),MIN(C9:C13)<0),\"\",SUM(C9:C13))",
+        "cached": null
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "D15",
+        "formula": "IF(OR(COUNT(D9:D13)<>ROWS(B9:B13),MIN(D9:D13)<0),\"\",SUM(D9:D13))",
+        "cached": null
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "E15",
+        "formula": "IF(OR(COUNT(E9:E13)<>ROWS(B9:B13),MIN(E9:E13)<0),\"\",SUM(E9:E13))",
+        "cached": null
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "F15",
+        "formula": "IF(OR(COUNT(F9:F13)<>ROWS(B9:B13),MIN(F9:F13)<0),\"\",SUM(F9:F13))",
+        "cached": null
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "C17",
+        "formula": "IF(OR(COUNT(C6,C15)<2,C6<0),\"\",C6-C15)",
+        "cached": null
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "F17",
+        "formula": "IF(OR(COUNT(C6,F15)<2,C6<0),\"\",C6-F15)",
+        "cached": null
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "C18",
+        "formula": "IF(COUNT(C17)=0,\"\",IFERROR(C17/C6,\"n.a.\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "F18",
+        "formula": "IF(COUNT(F17)=0,\"\",IFERROR(F17/C6,\"n.a.\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "F19",
+        "formula": "IF(COUNT(C15,F15)<2,\"\",F15-C15)",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J9",
+        "formula": "IF(OR(K9=\"Review billing\",K9=\"Follow up\",K9=\"No cash due\"),F9-H9,\"\")",
+        "cached": null
+      }
+    ],
+    "hidden_sheets": [],
+    "hidden_rows": [],
+    "hidden_columns": [],
+    "external_links": [],
+    "macro_files": [],
+    "defined_names": [],
+    "data_validations": 467,
+    "has_vba": false
+  },
+  {
+    "path": "profit-handbook\\Releases\\0.4.1\\Prisma-Contractor-Toolkit-Demo.xlsx",
+    "size": 38136,
+    "sheets": [
+      {
+        "name": "Overhead",
+        "state": "visible",
+        "dimension": null,
+        "stored_cells": 250,
+        "formulas": 3,
+        "freeze": null,
+        "auto_filter": null
+      },
+      {
+        "name": "Labor",
+        "state": "visible",
+        "dimension": null,
+        "stored_cells": 250,
+        "formulas": 8,
+        "freeze": null,
+        "auto_filter": null
+      },
+      {
+        "name": "Pricing",
+        "state": "visible",
+        "dimension": null,
+        "stored_cells": 200,
+        "formulas": 5,
+        "freeze": null,
+        "auto_filter": null
+      },
+      {
+        "name": "Estimate",
+        "state": "visible",
+        "dimension": null,
+        "stored_cells": 300,
+        "formulas": 11,
+        "freeze": null,
+        "auto_filter": null
+      },
+      {
+        "name": "Actuals",
+        "state": "visible",
+        "dimension": null,
+        "stored_cells": 350,
+        "formulas": 14,
+        "freeze": null,
+        "auto_filter": null
+      },
+      {
+        "name": "Changes",
+        "state": "visible",
+        "dimension": null,
+        "stored_cells": 612,
+        "formulas": 97,
+        "freeze": {
+          "ySplit": "8",
+          "topLeftCell": "A9",
+          "activePane": "bottomLeft",
+          "state": "frozen"
+        },
+        "auto_filter": null
+      },
+      {
+        "name": "Cash",
+        "state": "visible",
+        "dimension": null,
+        "stored_cells": 400,
+        "formulas": 42,
+        "freeze": null,
+        "auto_filter": null
+      },
+      {
+        "name": "Weekly",
+        "state": "visible",
+        "dimension": null,
+        "stored_cells": 300,
+        "formulas": 1,
+        "freeze": null,
+        "auto_filter": null
+      },
+      {
+        "name": "Customers",
+        "state": "visible",
+        "dimension": null,
+        "stored_cells": 550,
+        "formulas": 110,
+        "freeze": {
+          "ySplit": "8",
+          "topLeftCell": "A9",
+          "activePane": "bottomLeft",
+          "state": "frozen"
+        },
+        "auto_filter": null
+      },
+      {
+        "name": "30 Days",
+        "state": "visible",
+        "dimension": null,
+        "stored_cells": 456,
+        "formulas": 31,
+        "freeze": {
+          "ySplit": "8",
+          "topLeftCell": "A9",
+          "activePane": "bottomLeft",
+          "state": "frozen"
+        },
+        "auto_filter": null
+      }
+    ],
+    "formula_count": 322,
+    "formula_preview": [
+      {
+        "sheet": "Overhead",
+        "cell": "C17",
+        "formula": "IF(OR(COUNT(C8:C15)=0,COUNT(C8:C15)<>COUNTA(C8:C15),MIN(C8:C15)<0),\"\",SUM(C8:C15))",
+        "cached": "6000"
+      },
+      {
+        "sheet": "Overhead",
+        "cell": "C20",
+        "formula": "IF(OR(COUNT(C17,C19)<2,C19<=0),\"\",C17/C19)",
+        "cached": "30"
+      },
+      {
+        "sheet": "Overhead",
+        "cell": "C23",
+        "formula": "IF(OR(COUNT(C17,C22)<2,C22<=0,C22>1),\"\",C17/C22)",
+        "cached": "15000"
+      },
+      {
+        "sheet": "Labor",
+        "cell": "C13",
+        "formula": "IF(C17<>\"Ready\",\"\",C8*C10+C11)",
+        "cached": "64000"
+      },
+      {
+        "sheet": "Labor",
+        "cell": "D13",
+        "formula": "IF(D17<>\"Ready\",\"\",D8*D10+D11)",
+        "cached": "64000"
+      },
+      {
+        "sheet": "Labor",
+        "cell": "C14",
+        "formula": "IF(C17<>\"Ready\",\"\",IFERROR(C9/C8,\"n.a.\"))",
+        "cached": "0.8"
+      },
+      {
+        "sheet": "Labor",
+        "cell": "D14",
+        "formula": "IF(D17<>\"Ready\",\"\",IFERROR(D9/D8,\"n.a.\"))",
+        "cached": "0.64"
+      },
+      {
+        "sheet": "Labor",
+        "cell": "C15",
+        "formula": "IF(C17<>\"Ready\",\"\",C13/C9)",
+        "cached": "40"
+      },
+      {
+        "sheet": "Labor",
+        "cell": "D15",
+        "formula": "IF(D17<>\"Ready\",\"\",D13/D9)",
+        "cached": "50"
+      },
+      {
+        "sheet": "Labor",
+        "cell": "C17",
+        "formula": "IF(COUNT(C8:C11)<4,\"Inputs needed\",IF(OR(C8<=0,C9<=0,C9>C8,MIN(C10:C11)<0),\"Review inputs\",\"Ready\"))",
+        "cached": "Ready"
+      },
+      {
+        "sheet": "Labor",
+        "cell": "D17",
+        "formula": "IF(COUNT(D8:D11)<4,\"Inputs needed\",IF(OR(D8<=0,D9<=0,D9>D8,MIN(D10:D11)<0),\"Review inputs\",\"Ready\"))",
+        "cached": "Ready"
+      },
+      {
+        "sheet": "Pricing",
+        "cell": "C10",
+        "formula": "IF(OR(COUNT(C8:C9)<2,C8<=0,C9<0),\"\",ROUND(C8*(1+C9),2))",
+        "cached": "10000"
+      },
+      {
+        "sheet": "Pricing",
+        "cell": "C11",
+        "formula": "IF(COUNT(C10)=0,\"\",C10-C8)",
+        "cached": "2000"
+      },
+      {
+        "sheet": "Pricing",
+        "cell": "C12",
+        "formula": "IF(COUNT(C10)=0,\"\",IFERROR(C11/C10,\"n.a.\"))",
+        "cached": "0.2"
+      },
+      {
+        "sheet": "Pricing",
+        "cell": "C14",
+        "formula": "IF(OR(COUNT(C8,C13)<2,C8<=0,C13<0,C13>=1),\"\",ROUNDUP(C8/(IF(AND(C13<=0.999999,C13=ROUND(C13,12)),ROUND(1-C13,12),1-C13)),2))",
+        "cached": "10666.67"
+      },
+      {
+        "sheet": "Pricing",
+        "cell": "C15",
+        "formula": "IF(COUNT(C14)=0,\"\",IFERROR(C13/(1-C13),\"n.a.\"))",
+        "cached": "0.3333333333333333"
+      },
+      {
+        "sheet": "Estimate",
+        "cell": "E9",
+        "formula": "IF(OR(COUNT(C9:D9)<2,MIN(C9:D9)<0),\"\",ROUND(C9*D9,2))",
+        "cached": "3200"
+      },
+      {
+        "sheet": "Estimate",
+        "cell": "E10",
+        "formula": "IF(OR(COUNT(C10:D10)<2,MIN(C10:D10)<0),\"\",ROUND(C10*D10,2))",
+        "cached": "5250"
+      },
+      {
+        "sheet": "Estimate",
+        "cell": "E11",
+        "formula": "IF(OR(COUNT(C11:D11)<2,MIN(C11:D11)<0),\"\",ROUND(C11*D11,2))",
+        "cached": "850"
+      },
+      {
+        "sheet": "Estimate",
+        "cell": "E12",
+        "formula": "IF(OR(COUNT(C12:D12)<2,MIN(C12:D12)<0),\"\",ROUND(C12*D12,2))",
+        "cached": "3000"
+      },
+      {
+        "sheet": "Estimate",
+        "cell": "E13",
+        "formula": "IF(OR(COUNT(C13:D13)<2,MIN(C13:D13)<0),\"\",ROUND(C13*D13,2))",
+        "cached": "700"
+      },
+      {
+        "sheet": "Estimate",
+        "cell": "E14",
+        "formula": "IF(OR(COUNT(C14:D14)<2,MIN(C14:D14)<0),\"\",ROUND(C14*D14,2))",
+        "cached": "100"
+      },
+      {
+        "sheet": "Estimate",
+        "cell": "E15",
+        "formula": "IF(OR(COUNT(C15:D15)<2,MIN(C15:D15)<0),\"\",ROUND(C15*D15,2))",
+        "cached": null
+      },
+      {
+        "sheet": "Estimate",
+        "cell": "E16",
+        "formula": "IF(OR(COUNT(E9:E15)=0,COUNTA(C9:D15)<>2*COUNT(E9:E15)),\"\",SUM(E9:E15))",
+        "cached": "13100"
+      },
+      {
+        "sheet": "Estimate",
+        "cell": "E20",
+        "formula": "IF(OR(COUNT(E16:E18)<3,MIN(E16:E18)<0),\"\",SUM(E16:E18))",
+        "cached": "15600"
+      },
+      {
+        "sheet": "Estimate",
+        "cell": "E21",
+        "formula": "IF(OR(COUNT(E19:E20)<2,E20<=0,E19<0,E19>=1,COUNTA(C9:D15)<>2*COUNT(E9:E15)),\"\",ROUNDUP(E20/(IF(AND(E19<=0.999999,E19=ROUND(E19,12)),ROUND(1-E19,12),1-E19)),2))",
+        "cached": "18909.1"
+      },
+      {
+        "sheet": "Estimate",
+        "cell": "E22",
+        "formula": "IF(COUNT(E21)=0,\"\",E21-E20)",
+        "cached": "3309.0999999999985"
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "F9",
+        "formula": "IF(OR(COUNT(D9:E9)<2,MIN(D9:E9)<0),\"\",SUM(D9:E9))",
+        "cached": "8300"
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "F10",
+        "formula": "IF(OR(COUNT(D10:E10)<2,MIN(D10:E10)<0),\"\",SUM(D10:E10))",
+        "cached": "5600"
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "F11",
+        "formula": "IF(OR(COUNT(D11:E11)<2,MIN(D11:E11)<0),\"\",SUM(D11:E11))",
+        "cached": "700"
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "F12",
+        "formula": "IF(OR(COUNT(D12:E12)<2,MIN(D12:E12)<0),\"\",SUM(D12:E12))",
+        "cached": "2000"
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "F13",
+        "formula": "IF(OR(COUNT(D13:E13)<2,MIN(D13:E13)<0),\"\",SUM(D13:E13))",
+        "cached": "400"
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "C15",
+        "formula": "IF(OR(COUNT(C9:C13)<>ROWS(B9:B13),MIN(C9:C13)<0),\"\",SUM(C9:C13))",
+        "cached": "14000"
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "D15",
+        "formula": "IF(OR(COUNT(D9:D13)<>ROWS(B9:B13),MIN(D9:D13)<0),\"\",SUM(D9:D13))",
+        "cached": "17000"
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "E15",
+        "formula": "IF(OR(COUNT(E9:E13)<>ROWS(B9:B13),MIN(E9:E13)<0),\"\",SUM(E9:E13))",
+        "cached": "0"
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "F15",
+        "formula": "IF(OR(COUNT(F9:F13)<>ROWS(B9:B13),MIN(F9:F13)<0),\"\",SUM(F9:F13))",
+        "cached": "17000"
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "C17",
+        "formula": "IF(OR(COUNT(C6,C15)<2,C6<0),\"\",C6-C15)",
+        "cached": "6000"
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "F17",
+        "formula": "IF(OR(COUNT(C6,F15)<2,C6<0),\"\",C6-F15)",
+        "cached": "3000"
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "C18",
+        "formula": "IF(COUNT(C17)=0,\"\",IFERROR(C17/C6,\"n.a.\"))",
+        "cached": "0.3"
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "F18",
+        "formula": "IF(COUNT(F17)=0,\"\",IFERROR(F17/C6,\"n.a.\"))",
+        "cached": "0.15"
+      },
+      {
+        "sheet": "Actuals",
+        "cell": "F19",
+        "formula": "IF(COUNT(C15,F15)<2,\"\",F15-C15)",
+        "cached": "3000"
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J9",
+        "formula": "IF(OR(K9=\"Review billing\",K9=\"Follow up\",K9=\"No cash due\"),F9-H9,\"\")",
+        "cached": "2400"
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K9",
+        "formula": "IF(B9=\"\",IF(COUNTA(C9:I9)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D9=\"\",COUNT(E9:I9)<5),\"Complete row\",IF(AND(D9<>\"Requested\",D9<>\"Pending\",D9<>\"Approved\",D9<>\"Declined\"),\"Review approval\",IF(OR(MIN(E9:I9)<0,I9>H9,H9>F9,AND(D9<>\"Approved\",F9>0)),\"Reconcile stages\",IF(D9<>\"Approved\",IF(G9>0,\"Cost at risk\",IF(D9=\"Declined\",\"Close record\",\"Seek approval\")),IF(F9>H9,\"Review billing\",IF(H9>I9,\"Follow up\",\"No cash due\"))))))))",
+        "cached": "Review billing"
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L9",
+        "formula": "IF(OR(K9=\"Review billing\",K9=\"Follow up\",K9=\"No cash due\"),H9-I9,\"\")",
+        "cached": "0"
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J10",
+        "formula": "IF(OR(K10=\"Review billing\",K10=\"Follow up\",K10=\"No cash due\"),F10-H10,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K10",
+        "formula": "IF(B10=\"\",IF(COUNTA(C10:I10)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B10,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D10=\"\",COUNT(E10:I10)<5),\"Complete row\",IF(AND(D10<>\"Requested\",D10<>\"Pending\",D10<>\"Approved\",D10<>\"Declined\"),\"Review approval\",IF(OR(MIN(E10:I10)<0,I10>H10,H10>F10,AND(D10<>\"Approved\",F10>0)),\"Reconcile stages\",IF(D10<>\"Approved\",IF(G10>0,\"Cost at risk\",IF(D10=\"Declined\",\"Close record\",\"Seek approval\")),IF(F10>H10,\"Review billing\",IF(H10>I10,\"Follow up\",\"No cash due\"))))))))",
+        "cached": "Cost at risk"
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L10",
+        "formula": "IF(OR(K10=\"Review billing\",K10=\"Follow up\",K10=\"No cash due\"),H10-I10,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J11",
+        "formula": "IF(OR(K11=\"Review billing\",K11=\"Follow up\",K11=\"No cash due\"),F11-H11,\"\")",
+        "cached": "0"
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K11",
+        "formula": "IF(B11=\"\",IF(COUNTA(C11:I11)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B11,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D11=\"\",COUNT(E11:I11)<5),\"Complete row\",IF(AND(D11<>\"Requested\",D11<>\"Pending\",D11<>\"Approved\",D11<>\"Declined\"),\"Review approval\",IF(OR(MIN(E11:I11)<0,I11>H11,H11>F11,AND(D11<>\"Approved\",F11>0)),\"Reconcile stages\",IF(D11<>\"Approved\",IF(G11>0,\"Cost at risk\",IF(D11=\"Declined\",\"Close record\",\"Seek approval\")),IF(F11>H11,\"Review billing\",IF(H11>I11,\"Follow up\",\"No cash due\"))))))))",
+        "cached": "Follow up"
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L11",
+        "formula": "IF(OR(K11=\"Review billing\",K11=\"Follow up\",K11=\"No cash due\"),H11-I11,\"\")",
+        "cached": "400"
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J12",
+        "formula": "IF(OR(K12=\"Review billing\",K12=\"Follow up\",K12=\"No cash due\"),F12-H12,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K12",
+        "formula": "IF(B12=\"\",IF(COUNTA(C12:I12)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B12,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D12=\"\",COUNT(E12:I12)<5),\"Complete row\",IF(AND(D12<>\"Requested\",D12<>\"Pending\",D12<>\"Approved\",D12<>\"Declined\"),\"Review approval\",IF(OR(MIN(E12:I12)<0,I12>H12,H12>F12,AND(D12<>\"Approved\",F12>0)),\"Reconcile stages\",IF(D12<>\"Approved\",IF(G12>0,\"Cost at risk\",IF(D12=\"Declined\",\"Close record\",\"Seek approval\")),IF(F12>H12,\"Review billing\",IF(H12>I12,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L12",
+        "formula": "IF(OR(K12=\"Review billing\",K12=\"Follow up\",K12=\"No cash due\"),H12-I12,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J13",
+        "formula": "IF(OR(K13=\"Review billing\",K13=\"Follow up\",K13=\"No cash due\"),F13-H13,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K13",
+        "formula": "IF(B13=\"\",IF(COUNTA(C13:I13)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B13,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D13=\"\",COUNT(E13:I13)<5),\"Complete row\",IF(AND(D13<>\"Requested\",D13<>\"Pending\",D13<>\"Approved\",D13<>\"Declined\"),\"Review approval\",IF(OR(MIN(E13:I13)<0,I13>H13,H13>F13,AND(D13<>\"Approved\",F13>0)),\"Reconcile stages\",IF(D13<>\"Approved\",IF(G13>0,\"Cost at risk\",IF(D13=\"Declined\",\"Close record\",\"Seek approval\")),IF(F13>H13,\"Review billing\",IF(H13>I13,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L13",
+        "formula": "IF(OR(K13=\"Review billing\",K13=\"Follow up\",K13=\"No cash due\"),H13-I13,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J14",
+        "formula": "IF(OR(K14=\"Review billing\",K14=\"Follow up\",K14=\"No cash due\"),F14-H14,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K14",
+        "formula": "IF(B14=\"\",IF(COUNTA(C14:I14)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B14,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D14=\"\",COUNT(E14:I14)<5),\"Complete row\",IF(AND(D14<>\"Requested\",D14<>\"Pending\",D14<>\"Approved\",D14<>\"Declined\"),\"Review approval\",IF(OR(MIN(E14:I14)<0,I14>H14,H14>F14,AND(D14<>\"Approved\",F14>0)),\"Reconcile stages\",IF(D14<>\"Approved\",IF(G14>0,\"Cost at risk\",IF(D14=\"Declined\",\"Close record\",\"Seek approval\")),IF(F14>H14,\"Review billing\",IF(H14>I14,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L14",
+        "formula": "IF(OR(K14=\"Review billing\",K14=\"Follow up\",K14=\"No cash due\"),H14-I14,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J15",
+        "formula": "IF(OR(K15=\"Review billing\",K15=\"Follow up\",K15=\"No cash due\"),F15-H15,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K15",
+        "formula": "IF(B15=\"\",IF(COUNTA(C15:I15)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B15,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D15=\"\",COUNT(E15:I15)<5),\"Complete row\",IF(AND(D15<>\"Requested\",D15<>\"Pending\",D15<>\"Approved\",D15<>\"Declined\"),\"Review approval\",IF(OR(MIN(E15:I15)<0,I15>H15,H15>F15,AND(D15<>\"Approved\",F15>0)),\"Reconcile stages\",IF(D15<>\"Approved\",IF(G15>0,\"Cost at risk\",IF(D15=\"Declined\",\"Close record\",\"Seek approval\")),IF(F15>H15,\"Review billing\",IF(H15>I15,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L15",
+        "formula": "IF(OR(K15=\"Review billing\",K15=\"Follow up\",K15=\"No cash due\"),H15-I15,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J16",
+        "formula": "IF(OR(K16=\"Review billing\",K16=\"Follow up\",K16=\"No cash due\"),F16-H16,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K16",
+        "formula": "IF(B16=\"\",IF(COUNTA(C16:I16)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B16,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D16=\"\",COUNT(E16:I16)<5),\"Complete row\",IF(AND(D16<>\"Requested\",D16<>\"Pending\",D16<>\"Approved\",D16<>\"Declined\"),\"Review approval\",IF(OR(MIN(E16:I16)<0,I16>H16,H16>F16,AND(D16<>\"Approved\",F16>0)),\"Reconcile stages\",IF(D16<>\"Approved\",IF(G16>0,\"Cost at risk\",IF(D16=\"Declined\",\"Close record\",\"Seek approval\")),IF(F16>H16,\"Review billing\",IF(H16>I16,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L16",
+        "formula": "IF(OR(K16=\"Review billing\",K16=\"Follow up\",K16=\"No cash due\"),H16-I16,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J17",
+        "formula": "IF(OR(K17=\"Review billing\",K17=\"Follow up\",K17=\"No cash due\"),F17-H17,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K17",
+        "formula": "IF(B17=\"\",IF(COUNTA(C17:I17)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B17,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D17=\"\",COUNT(E17:I17)<5),\"Complete row\",IF(AND(D17<>\"Requested\",D17<>\"Pending\",D17<>\"Approved\",D17<>\"Declined\"),\"Review approval\",IF(OR(MIN(E17:I17)<0,I17>H17,H17>F17,AND(D17<>\"Approved\",F17>0)),\"Reconcile stages\",IF(D17<>\"Approved\",IF(G17>0,\"Cost at risk\",IF(D17=\"Declined\",\"Close record\",\"Seek approval\")),IF(F17>H17,\"Review billing\",IF(H17>I17,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L17",
+        "formula": "IF(OR(K17=\"Review billing\",K17=\"Follow up\",K17=\"No cash due\"),H17-I17,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J18",
+        "formula": "IF(OR(K18=\"Review billing\",K18=\"Follow up\",K18=\"No cash due\"),F18-H18,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K18",
+        "formula": "IF(B18=\"\",IF(COUNTA(C18:I18)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B18,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D18=\"\",COUNT(E18:I18)<5),\"Complete row\",IF(AND(D18<>\"Requested\",D18<>\"Pending\",D18<>\"Approved\",D18<>\"Declined\"),\"Review approval\",IF(OR(MIN(E18:I18)<0,I18>H18,H18>F18,AND(D18<>\"Approved\",F18>0)),\"Reconcile stages\",IF(D18<>\"Approved\",IF(G18>0,\"Cost at risk\",IF(D18=\"Declined\",\"Close record\",\"Seek approval\")),IF(F18>H18,\"Review billing\",IF(H18>I18,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L18",
+        "formula": "IF(OR(K18=\"Review billing\",K18=\"Follow up\",K18=\"No cash due\"),H18-I18,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J19",
+        "formula": "IF(OR(K19=\"Review billing\",K19=\"Follow up\",K19=\"No cash due\"),F19-H19,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K19",
+        "formula": "IF(B19=\"\",IF(COUNTA(C19:I19)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B19,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D19=\"\",COUNT(E19:I19)<5),\"Complete row\",IF(AND(D19<>\"Requested\",D19<>\"Pending\",D19<>\"Approved\",D19<>\"Declined\"),\"Review approval\",IF(OR(MIN(E19:I19)<0,I19>H19,H19>F19,AND(D19<>\"Approved\",F19>0)),\"Reconcile stages\",IF(D19<>\"Approved\",IF(G19>0,\"Cost at risk\",IF(D19=\"Declined\",\"Close record\",\"Seek approval\")),IF(F19>H19,\"Review billing\",IF(H19>I19,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L19",
+        "formula": "IF(OR(K19=\"Review billing\",K19=\"Follow up\",K19=\"No cash due\"),H19-I19,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J20",
+        "formula": "IF(OR(K20=\"Review billing\",K20=\"Follow up\",K20=\"No cash due\"),F20-H20,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K20",
+        "formula": "IF(B20=\"\",IF(COUNTA(C20:I20)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B20,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D20=\"\",COUNT(E20:I20)<5),\"Complete row\",IF(AND(D20<>\"Requested\",D20<>\"Pending\",D20<>\"Approved\",D20<>\"Declined\"),\"Review approval\",IF(OR(MIN(E20:I20)<0,I20>H20,H20>F20,AND(D20<>\"Approved\",F20>0)),\"Reconcile stages\",IF(D20<>\"Approved\",IF(G20>0,\"Cost at risk\",IF(D20=\"Declined\",\"Close record\",\"Seek approval\")),IF(F20>H20,\"Review billing\",IF(H20>I20,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L20",
+        "formula": "IF(OR(K20=\"Review billing\",K20=\"Follow up\",K20=\"No cash due\"),H20-I20,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J21",
+        "formula": "IF(OR(K21=\"Review billing\",K21=\"Follow up\",K21=\"No cash due\"),F21-H21,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K21",
+        "formula": "IF(B21=\"\",IF(COUNTA(C21:I21)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B21,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D21=\"\",COUNT(E21:I21)<5),\"Complete row\",IF(AND(D21<>\"Requested\",D21<>\"Pending\",D21<>\"Approved\",D21<>\"Declined\"),\"Review approval\",IF(OR(MIN(E21:I21)<0,I21>H21,H21>F21,AND(D21<>\"Approved\",F21>0)),\"Reconcile stages\",IF(D21<>\"Approved\",IF(G21>0,\"Cost at risk\",IF(D21=\"Declined\",\"Close record\",\"Seek approval\")),IF(F21>H21,\"Review billing\",IF(H21>I21,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L21",
+        "formula": "IF(OR(K21=\"Review billing\",K21=\"Follow up\",K21=\"No cash due\"),H21-I21,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J22",
+        "formula": "IF(OR(K22=\"Review billing\",K22=\"Follow up\",K22=\"No cash due\"),F22-H22,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K22",
+        "formula": "IF(B22=\"\",IF(COUNTA(C22:I22)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B22,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D22=\"\",COUNT(E22:I22)<5),\"Complete row\",IF(AND(D22<>\"Requested\",D22<>\"Pending\",D22<>\"Approved\",D22<>\"Declined\"),\"Review approval\",IF(OR(MIN(E22:I22)<0,I22>H22,H22>F22,AND(D22<>\"Approved\",F22>0)),\"Reconcile stages\",IF(D22<>\"Approved\",IF(G22>0,\"Cost at risk\",IF(D22=\"Declined\",\"Close record\",\"Seek approval\")),IF(F22>H22,\"Review billing\",IF(H22>I22,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L22",
+        "formula": "IF(OR(K22=\"Review billing\",K22=\"Follow up\",K22=\"No cash due\"),H22-I22,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J23",
+        "formula": "IF(OR(K23=\"Review billing\",K23=\"Follow up\",K23=\"No cash due\"),F23-H23,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K23",
+        "formula": "IF(B23=\"\",IF(COUNTA(C23:I23)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B23,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D23=\"\",COUNT(E23:I23)<5),\"Complete row\",IF(AND(D23<>\"Requested\",D23<>\"Pending\",D23<>\"Approved\",D23<>\"Declined\"),\"Review approval\",IF(OR(MIN(E23:I23)<0,I23>H23,H23>F23,AND(D23<>\"Approved\",F23>0)),\"Reconcile stages\",IF(D23<>\"Approved\",IF(G23>0,\"Cost at risk\",IF(D23=\"Declined\",\"Close record\",\"Seek approval\")),IF(F23>H23,\"Review billing\",IF(H23>I23,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L23",
+        "formula": "IF(OR(K23=\"Review billing\",K23=\"Follow up\",K23=\"No cash due\"),H23-I23,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J24",
+        "formula": "IF(OR(K24=\"Review billing\",K24=\"Follow up\",K24=\"No cash due\"),F24-H24,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K24",
+        "formula": "IF(B24=\"\",IF(COUNTA(C24:I24)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B24,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D24=\"\",COUNT(E24:I24)<5),\"Complete row\",IF(AND(D24<>\"Requested\",D24<>\"Pending\",D24<>\"Approved\",D24<>\"Declined\"),\"Review approval\",IF(OR(MIN(E24:I24)<0,I24>H24,H24>F24,AND(D24<>\"Approved\",F24>0)),\"Reconcile stages\",IF(D24<>\"Approved\",IF(G24>0,\"Cost at risk\",IF(D24=\"Declined\",\"Close record\",\"Seek approval\")),IF(F24>H24,\"Review billing\",IF(H24>I24,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L24",
+        "formula": "IF(OR(K24=\"Review billing\",K24=\"Follow up\",K24=\"No cash due\"),H24-I24,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J25",
+        "formula": "IF(OR(K25=\"Review billing\",K25=\"Follow up\",K25=\"No cash due\"),F25-H25,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K25",
+        "formula": "IF(B25=\"\",IF(COUNTA(C25:I25)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B25,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D25=\"\",COUNT(E25:I25)<5),\"Complete row\",IF(AND(D25<>\"Requested\",D25<>\"Pending\",D25<>\"Approved\",D25<>\"Declined\"),\"Review approval\",IF(OR(MIN(E25:I25)<0,I25>H25,H25>F25,AND(D25<>\"Approved\",F25>0)),\"Reconcile stages\",IF(D25<>\"Approved\",IF(G25>0,\"Cost at risk\",IF(D25=\"Declined\",\"Close record\",\"Seek approval\")),IF(F25>H25,\"Review billing\",IF(H25>I25,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L25",
+        "formula": "IF(OR(K25=\"Review billing\",K25=\"Follow up\",K25=\"No cash due\"),H25-I25,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J26",
+        "formula": "IF(OR(K26=\"Review billing\",K26=\"Follow up\",K26=\"No cash due\"),F26-H26,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K26",
+        "formula": "IF(B26=\"\",IF(COUNTA(C26:I26)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B26,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D26=\"\",COUNT(E26:I26)<5),\"Complete row\",IF(AND(D26<>\"Requested\",D26<>\"Pending\",D26<>\"Approved\",D26<>\"Declined\"),\"Review approval\",IF(OR(MIN(E26:I26)<0,I26>H26,H26>F26,AND(D26<>\"Approved\",F26>0)),\"Reconcile stages\",IF(D26<>\"Approved\",IF(G26>0,\"Cost at risk\",IF(D26=\"Declined\",\"Close record\",\"Seek approval\")),IF(F26>H26,\"Review billing\",IF(H26>I26,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L26",
+        "formula": "IF(OR(K26=\"Review billing\",K26=\"Follow up\",K26=\"No cash due\"),H26-I26,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J27",
+        "formula": "IF(OR(K27=\"Review billing\",K27=\"Follow up\",K27=\"No cash due\"),F27-H27,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K27",
+        "formula": "IF(B27=\"\",IF(COUNTA(C27:I27)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B27,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D27=\"\",COUNT(E27:I27)<5),\"Complete row\",IF(AND(D27<>\"Requested\",D27<>\"Pending\",D27<>\"Approved\",D27<>\"Declined\"),\"Review approval\",IF(OR(MIN(E27:I27)<0,I27>H27,H27>F27,AND(D27<>\"Approved\",F27>0)),\"Reconcile stages\",IF(D27<>\"Approved\",IF(G27>0,\"Cost at risk\",IF(D27=\"Declined\",\"Close record\",\"Seek approval\")),IF(F27>H27,\"Review billing\",IF(H27>I27,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L27",
+        "formula": "IF(OR(K27=\"Review billing\",K27=\"Follow up\",K27=\"No cash due\"),H27-I27,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J28",
+        "formula": "IF(OR(K28=\"Review billing\",K28=\"Follow up\",K28=\"No cash due\"),F28-H28,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K28",
+        "formula": "IF(B28=\"\",IF(COUNTA(C28:I28)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B28,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D28=\"\",COUNT(E28:I28)<5),\"Complete row\",IF(AND(D28<>\"Requested\",D28<>\"Pending\",D28<>\"Approved\",D28<>\"Declined\"),\"Review approval\",IF(OR(MIN(E28:I28)<0,I28>H28,H28>F28,AND(D28<>\"Approved\",F28>0)),\"Reconcile stages\",IF(D28<>\"Approved\",IF(G28>0,\"Cost at risk\",IF(D28=\"Declined\",\"Close record\",\"Seek approval\")),IF(F28>H28,\"Review billing\",IF(H28>I28,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      }
+    ],
+    "formula_error_cells": [],
+    "blank_cached_formulas_count": 200,
+    "blank_cached_formulas_preview": [
+      {
+        "sheet": "Estimate",
+        "cell": "E15",
+        "formula": "IF(OR(COUNT(C15:D15)<2,MIN(C15:D15)<0),\"\",ROUND(C15*D15,2))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J10",
+        "formula": "IF(OR(K10=\"Review billing\",K10=\"Follow up\",K10=\"No cash due\"),F10-H10,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L10",
+        "formula": "IF(OR(K10=\"Review billing\",K10=\"Follow up\",K10=\"No cash due\"),H10-I10,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J12",
+        "formula": "IF(OR(K12=\"Review billing\",K12=\"Follow up\",K12=\"No cash due\"),F12-H12,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K12",
+        "formula": "IF(B12=\"\",IF(COUNTA(C12:I12)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B12,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D12=\"\",COUNT(E12:I12)<5),\"Complete row\",IF(AND(D12<>\"Requested\",D12<>\"Pending\",D12<>\"Approved\",D12<>\"Declined\"),\"Review approval\",IF(OR(MIN(E12:I12)<0,I12>H12,H12>F12,AND(D12<>\"Approved\",F12>0)),\"Reconcile stages\",IF(D12<>\"Approved\",IF(G12>0,\"Cost at risk\",IF(D12=\"Declined\",\"Close record\",\"Seek approval\")),IF(F12>H12,\"Review billing\",IF(H12>I12,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L12",
+        "formula": "IF(OR(K12=\"Review billing\",K12=\"Follow up\",K12=\"No cash due\"),H12-I12,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J13",
+        "formula": "IF(OR(K13=\"Review billing\",K13=\"Follow up\",K13=\"No cash due\"),F13-H13,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K13",
+        "formula": "IF(B13=\"\",IF(COUNTA(C13:I13)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B13,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D13=\"\",COUNT(E13:I13)<5),\"Complete row\",IF(AND(D13<>\"Requested\",D13<>\"Pending\",D13<>\"Approved\",D13<>\"Declined\"),\"Review approval\",IF(OR(MIN(E13:I13)<0,I13>H13,H13>F13,AND(D13<>\"Approved\",F13>0)),\"Reconcile stages\",IF(D13<>\"Approved\",IF(G13>0,\"Cost at risk\",IF(D13=\"Declined\",\"Close record\",\"Seek approval\")),IF(F13>H13,\"Review billing\",IF(H13>I13,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L13",
+        "formula": "IF(OR(K13=\"Review billing\",K13=\"Follow up\",K13=\"No cash due\"),H13-I13,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J14",
+        "formula": "IF(OR(K14=\"Review billing\",K14=\"Follow up\",K14=\"No cash due\"),F14-H14,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K14",
+        "formula": "IF(B14=\"\",IF(COUNTA(C14:I14)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B14,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D14=\"\",COUNT(E14:I14)<5),\"Complete row\",IF(AND(D14<>\"Requested\",D14<>\"Pending\",D14<>\"Approved\",D14<>\"Declined\"),\"Review approval\",IF(OR(MIN(E14:I14)<0,I14>H14,H14>F14,AND(D14<>\"Approved\",F14>0)),\"Reconcile stages\",IF(D14<>\"Approved\",IF(G14>0,\"Cost at risk\",IF(D14=\"Declined\",\"Close record\",\"Seek approval\")),IF(F14>H14,\"Review billing\",IF(H14>I14,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L14",
+        "formula": "IF(OR(K14=\"Review billing\",K14=\"Follow up\",K14=\"No cash due\"),H14-I14,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J15",
+        "formula": "IF(OR(K15=\"Review billing\",K15=\"Follow up\",K15=\"No cash due\"),F15-H15,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K15",
+        "formula": "IF(B15=\"\",IF(COUNTA(C15:I15)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B15,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D15=\"\",COUNT(E15:I15)<5),\"Complete row\",IF(AND(D15<>\"Requested\",D15<>\"Pending\",D15<>\"Approved\",D15<>\"Declined\"),\"Review approval\",IF(OR(MIN(E15:I15)<0,I15>H15,H15>F15,AND(D15<>\"Approved\",F15>0)),\"Reconcile stages\",IF(D15<>\"Approved\",IF(G15>0,\"Cost at risk\",IF(D15=\"Declined\",\"Close record\",\"Seek approval\")),IF(F15>H15,\"Review billing\",IF(H15>I15,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L15",
+        "formula": "IF(OR(K15=\"Review billing\",K15=\"Follow up\",K15=\"No cash due\"),H15-I15,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J16",
+        "formula": "IF(OR(K16=\"Review billing\",K16=\"Follow up\",K16=\"No cash due\"),F16-H16,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K16",
+        "formula": "IF(B16=\"\",IF(COUNTA(C16:I16)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B16,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D16=\"\",COUNT(E16:I16)<5),\"Complete row\",IF(AND(D16<>\"Requested\",D16<>\"Pending\",D16<>\"Approved\",D16<>\"Declined\"),\"Review approval\",IF(OR(MIN(E16:I16)<0,I16>H16,H16>F16,AND(D16<>\"Approved\",F16>0)),\"Reconcile stages\",IF(D16<>\"Approved\",IF(G16>0,\"Cost at risk\",IF(D16=\"Declined\",\"Close record\",\"Seek approval\")),IF(F16>H16,\"Review billing\",IF(H16>I16,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L16",
+        "formula": "IF(OR(K16=\"Review billing\",K16=\"Follow up\",K16=\"No cash due\"),H16-I16,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J17",
+        "formula": "IF(OR(K17=\"Review billing\",K17=\"Follow up\",K17=\"No cash due\"),F17-H17,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K17",
+        "formula": "IF(B17=\"\",IF(COUNTA(C17:I17)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B17,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D17=\"\",COUNT(E17:I17)<5),\"Complete row\",IF(AND(D17<>\"Requested\",D17<>\"Pending\",D17<>\"Approved\",D17<>\"Declined\"),\"Review approval\",IF(OR(MIN(E17:I17)<0,I17>H17,H17>F17,AND(D17<>\"Approved\",F17>0)),\"Reconcile stages\",IF(D17<>\"Approved\",IF(G17>0,\"Cost at risk\",IF(D17=\"Declined\",\"Close record\",\"Seek approval\")),IF(F17>H17,\"Review billing\",IF(H17>I17,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L17",
+        "formula": "IF(OR(K17=\"Review billing\",K17=\"Follow up\",K17=\"No cash due\"),H17-I17,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J18",
+        "formula": "IF(OR(K18=\"Review billing\",K18=\"Follow up\",K18=\"No cash due\"),F18-H18,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K18",
+        "formula": "IF(B18=\"\",IF(COUNTA(C18:I18)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B18,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D18=\"\",COUNT(E18:I18)<5),\"Complete row\",IF(AND(D18<>\"Requested\",D18<>\"Pending\",D18<>\"Approved\",D18<>\"Declined\"),\"Review approval\",IF(OR(MIN(E18:I18)<0,I18>H18,H18>F18,AND(D18<>\"Approved\",F18>0)),\"Reconcile stages\",IF(D18<>\"Approved\",IF(G18>0,\"Cost at risk\",IF(D18=\"Declined\",\"Close record\",\"Seek approval\")),IF(F18>H18,\"Review billing\",IF(H18>I18,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L18",
+        "formula": "IF(OR(K18=\"Review billing\",K18=\"Follow up\",K18=\"No cash due\"),H18-I18,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J19",
+        "formula": "IF(OR(K19=\"Review billing\",K19=\"Follow up\",K19=\"No cash due\"),F19-H19,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K19",
+        "formula": "IF(B19=\"\",IF(COUNTA(C19:I19)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B19,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D19=\"\",COUNT(E19:I19)<5),\"Complete row\",IF(AND(D19<>\"Requested\",D19<>\"Pending\",D19<>\"Approved\",D19<>\"Declined\"),\"Review approval\",IF(OR(MIN(E19:I19)<0,I19>H19,H19>F19,AND(D19<>\"Approved\",F19>0)),\"Reconcile stages\",IF(D19<>\"Approved\",IF(G19>0,\"Cost at risk\",IF(D19=\"Declined\",\"Close record\",\"Seek approval\")),IF(F19>H19,\"Review billing\",IF(H19>I19,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L19",
+        "formula": "IF(OR(K19=\"Review billing\",K19=\"Follow up\",K19=\"No cash due\"),H19-I19,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J20",
+        "formula": "IF(OR(K20=\"Review billing\",K20=\"Follow up\",K20=\"No cash due\"),F20-H20,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K20",
+        "formula": "IF(B20=\"\",IF(COUNTA(C20:I20)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B20,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D20=\"\",COUNT(E20:I20)<5),\"Complete row\",IF(AND(D20<>\"Requested\",D20<>\"Pending\",D20<>\"Approved\",D20<>\"Declined\"),\"Review approval\",IF(OR(MIN(E20:I20)<0,I20>H20,H20>F20,AND(D20<>\"Approved\",F20>0)),\"Reconcile stages\",IF(D20<>\"Approved\",IF(G20>0,\"Cost at risk\",IF(D20=\"Declined\",\"Close record\",\"Seek approval\")),IF(F20>H20,\"Review billing\",IF(H20>I20,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L20",
+        "formula": "IF(OR(K20=\"Review billing\",K20=\"Follow up\",K20=\"No cash due\"),H20-I20,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J21",
+        "formula": "IF(OR(K21=\"Review billing\",K21=\"Follow up\",K21=\"No cash due\"),F21-H21,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K21",
+        "formula": "IF(B21=\"\",IF(COUNTA(C21:I21)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B21,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D21=\"\",COUNT(E21:I21)<5),\"Complete row\",IF(AND(D21<>\"Requested\",D21<>\"Pending\",D21<>\"Approved\",D21<>\"Declined\"),\"Review approval\",IF(OR(MIN(E21:I21)<0,I21>H21,H21>F21,AND(D21<>\"Approved\",F21>0)),\"Reconcile stages\",IF(D21<>\"Approved\",IF(G21>0,\"Cost at risk\",IF(D21=\"Declined\",\"Close record\",\"Seek approval\")),IF(F21>H21,\"Review billing\",IF(H21>I21,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L21",
+        "formula": "IF(OR(K21=\"Review billing\",K21=\"Follow up\",K21=\"No cash due\"),H21-I21,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J22",
+        "formula": "IF(OR(K22=\"Review billing\",K22=\"Follow up\",K22=\"No cash due\"),F22-H22,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K22",
+        "formula": "IF(B22=\"\",IF(COUNTA(C22:I22)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B22,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D22=\"\",COUNT(E22:I22)<5),\"Complete row\",IF(AND(D22<>\"Requested\",D22<>\"Pending\",D22<>\"Approved\",D22<>\"Declined\"),\"Review approval\",IF(OR(MIN(E22:I22)<0,I22>H22,H22>F22,AND(D22<>\"Approved\",F22>0)),\"Reconcile stages\",IF(D22<>\"Approved\",IF(G22>0,\"Cost at risk\",IF(D22=\"Declined\",\"Close record\",\"Seek approval\")),IF(F22>H22,\"Review billing\",IF(H22>I22,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L22",
+        "formula": "IF(OR(K22=\"Review billing\",K22=\"Follow up\",K22=\"No cash due\"),H22-I22,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J23",
+        "formula": "IF(OR(K23=\"Review billing\",K23=\"Follow up\",K23=\"No cash due\"),F23-H23,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "K23",
+        "formula": "IF(B23=\"\",IF(COUNTA(C23:I23)>0,\"Add change ID\",\"\"),IF(COUNTIF($B$9:$B$38,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B23,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))>1,\"Duplicate ID\",IF(OR(D23=\"\",COUNT(E23:I23)<5),\"Complete row\",IF(AND(D23<>\"Requested\",D23<>\"Pending\",D23<>\"Approved\",D23<>\"Declined\"),\"Review approval\",IF(OR(MIN(E23:I23)<0,I23>H23,H23>F23,AND(D23<>\"Approved\",F23>0)),\"Reconcile stages\",IF(D23<>\"Approved\",IF(G23>0,\"Cost at risk\",IF(D23=\"Declined\",\"Close record\",\"Seek approval\")),IF(F23>H23,\"Review billing\",IF(H23>I23,\"Follow up\",\"No cash due\"))))))))",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "L23",
+        "formula": "IF(OR(K23=\"Review billing\",K23=\"Follow up\",K23=\"No cash due\"),H23-I23,\"\")",
+        "cached": null
+      },
+      {
+        "sheet": "Changes",
+        "cell": "J24",
+        "formula": "IF(OR(K24=\"Review billing\",K24=\"Follow up\",K24=\"No cash due\"),F24-H24,\"\")",
+        "cached": null
+      }
+    ],
+    "hidden_sheets": [],
+    "hidden_rows": [],
+    "hidden_columns": [],
+    "external_links": [],
+    "macro_files": [],
+    "defined_names": [],
+    "data_validations": 467,
+    "has_vba": false
+  },
+  {
+    "path": "maker-profit-kit\\releases\\1.0\\Prisma-Maker-Profit-Kit-Demo.xlsx",
+    "size": 156454,
+    "sheets": [
+      {
+        "name": "Start Here",
+        "state": "visible",
+        "dimension": null,
+        "stored_cells": 217,
+        "formulas": 1,
+        "freeze": null,
+        "auto_filter": null
+      },
+      {
+        "name": "Dashboard",
+        "state": "visible",
+        "dimension": null,
+        "stored_cells": 120,
+        "formulas": 35,
+        "freeze": null,
+        "auto_filter": null
+      },
+      {
+        "name": "Products",
+        "state": "visible",
+        "dimension": null,
+        "stored_cells": 1272,
+        "formulas": 400,
+        "freeze": {
+          "ySplit": "7",
+          "topLeftCell": "A8",
+          "activePane": "bottomLeft",
+          "state": "frozen"
+        },
+        "auto_filter": null
+      },
+      {
+        "name": "Activity",
+        "state": "visible",
+        "dimension": null,
+        "stored_cells": 7590,
+        "formulas": 2500,
+        "freeze": {
+          "ySplit": "7",
+          "topLeftCell": "A8",
+          "activePane": "bottomLeft",
+          "state": "frozen"
+        },
+        "auto_filter": null
+      },
+      {
+        "name": "Expenses",
+        "state": "visible",
+        "dimension": null,
+        "stored_cells": 3542,
+        "formulas": 500,
+        "freeze": {
+          "ySplit": "7",
+          "topLeftCell": "A8",
+          "activePane": "bottomLeft",
+          "state": "frozen"
+        },
+        "auto_filter": null
+      }
+    ],
+    "formula_count": 3436,
+    "formula_preview": [
+      {
+        "sheet": "Start Here",
+        "cell": "D10",
+        "formula": "IF(NOT(IFERROR(AND(LEN(D6)=3,CODE(UPPER(MID(D6,1,1)))>=65,CODE(UPPER(MID(D6,1,1)))<=90,CODE(UPPER(MID(D6,2,1)))>=65,CODE(UPPER(MID(D6,2,1)))<=90,CODE(UPPER(MID(D6,3,1)))>=65,CODE(UPPER(MID(D6,3,1)))<=90),FALSE)),\"Use a 3-letter currency code\",IF(OR(AND(D7<>\"\",NOT(AND(COUNT(D7)=1,D7>=DATE(2000,1,1),D7<=DATE(2099,12,31),IFERROR(D7=INT(D7),FALSE)))),AND(D8<>\"\",NOT(AND(COUNT(D8)=1,D8>=DATE(2000,1,1),D8<=DATE(2099,12,31),IFERROR(D8=INT(D8),FALSE))))),\"Use valid dates\",IF(AND(D7<>\"\",D8<>\"\",D7>D8),\"From is after Through\",\"OK\")))",
+        "cached": "OK"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "C5",
+        "formula": "'Start Here'!D6",
+        "cached": "USD"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "C6",
+        "formula": "IF('Start Here'!D9=\"\",\"All events\",'Start Here'!D9)",
+        "cached": "All events"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "C7",
+        "formula": "IF('Start Here'!D10<>\"OK\",\"Check Start Here\",IF('Start Here'!D7=\"\",\"Earliest\",TEXT('Start Here'!D7,\"yyyy-mm-dd\"))&\" to \"&IF('Start Here'!D8=\"\",\"Latest\",TEXT('Start Here'!D8,\"yyyy-mm-dd\")))",
+        "cached": "2026-12-05 to 2026-12-06"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "C9",
+        "formula": "IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$K$8:$K$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$K$8:$K$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+        "cached": "300"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "D9",
+        "formula": "IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$K$8:$K$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$K$8:$K$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+        "cached": "200"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "E9",
+        "formula": "IF(C9=\"\",\"\",SUM(C9:D9))",
+        "cached": "500"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "C10",
+        "formula": "IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$L$8:$L$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$L$8:$L$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+        "cached": "120"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "D10",
+        "formula": "IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$L$8:$L$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$L$8:$L$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+        "cached": "80"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "E10",
+        "formula": "IF(C10=\"\",\"\",SUM(C10:D10))",
+        "cached": "200"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "C11",
+        "formula": "IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$I$8:$I$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$I$8:$I$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+        "cached": "15"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "D11",
+        "formula": "IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$I$8:$I$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$I$8:$I$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+        "cached": "10"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "E11",
+        "formula": "IF(C11=\"\",\"\",SUM(C11:D11))",
+        "cached": "25"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "C12",
+        "formula": "IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$J$8:$J$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$J$8:$J$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+        "cached": "0"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "D12",
+        "formula": "IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$J$8:$J$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$J$8:$J$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+        "cached": "0"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "E12",
+        "formula": "IF(C12=\"\",\"\",SUM(C12:D12))",
+        "cached": "0"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "C13",
+        "formula": "IF(C9=\"\",\"\",C9-SUM(C10:C12))",
+        "cached": "165"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "D13",
+        "formula": "IF(D9=\"\",\"\",D9-SUM(D10:D12))",
+        "cached": "110"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "E13",
+        "formula": "IF(C13=\"\",\"\",SUM(C13:D13))",
+        "cached": "275"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "C14",
+        "formula": "IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Expenses!$F$8:$F$507,Expenses!$G$8:$G$507,\"OK\",Expenses!$C$8:$C$507,C$8,Expenses!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Expenses!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Expenses!$F$8:$F$507,Expenses!$G$8:$G$507,\"OK\",Expenses!$C$8:$C$507,C$8,Expenses!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Expenses!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Expenses!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+        "cached": "85"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "D14",
+        "formula": "IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Expenses!$F$8:$F$507,Expenses!$G$8:$G$507,\"OK\",Expenses!$C$8:$C$507,D$8,Expenses!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Expenses!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Expenses!$F$8:$F$507,Expenses!$G$8:$G$507,\"OK\",Expenses!$C$8:$C$507,D$8,Expenses!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Expenses!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Expenses!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+        "cached": "0"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "E14",
+        "formula": "IF(C14=\"\",\"\",SUM(C14:D14))",
+        "cached": "85"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "C15",
+        "formula": "IF(C13=\"\",\"\",C13-C14)",
+        "cached": "80"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "D15",
+        "formula": "IF(D13=\"\",\"\",D13-D14)",
+        "cached": "110"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "E15",
+        "formula": "IF(C15=\"\",\"\",SUM(C15:D15))",
+        "cached": "190"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "C16",
+        "formula": "IF(C9=\"\",\"\",IF(C9>0,IFERROR(C15/C9,\"n.a.\"),\"n.a.\"))",
+        "cached": "0.26666666666666666"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "D16",
+        "formula": "IF(D9=\"\",\"\",IF(D9>0,IFERROR(D15/D9,\"n.a.\"),\"n.a.\"))",
+        "cached": "0.55"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "E16",
+        "formula": "IF(E9=\"\",\"\",IF(E9>0,IFERROR(E15/E9,\"n.a.\"),\"n.a.\"))",
+        "cached": "0.38"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "C17",
+        "formula": "IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",-SUMIFS(Activity!$N$8:$N$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),-SUMIFS(Activity!$N$8:$N$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+        "cached": "15"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "D17",
+        "formula": "IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",-SUMIFS(Activity!$N$8:$N$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),-SUMIFS(Activity!$N$8:$N$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+        "cached": "10"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "E17",
+        "formula": "IF(C17=\"\",\"\",SUM(C17:D17))",
+        "cached": "25"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "E21",
+        "formula": "COUNTIF(Products!$L$8:$L$107,\"Fix*\")",
+        "cached": "0"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "E22",
+        "formula": "COUNTIF(Activity!$O$8:$O$507,\"Fix*\")",
+        "cached": "0"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "E23",
+        "formula": "COUNTIF(Expenses!$G$8:$G$507,\"Fix*\")",
+        "cached": "0"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "E24",
+        "formula": "COUNTIF(Products!$K$8:$K$107,\"Negative stock\")",
+        "cached": "0"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "B25",
+        "formula": "IF('Start Here'!D10<>\"OK\",\"Fix settings on Start Here to see totals.\",IF(SUM(E21:E23)>0,\"Totals exclude invalid rows. Check the highlighted records.\",\"Only valid rows are included.\"))",
+        "cached": "Only valid rows are included."
+      },
+      {
+        "sheet": "Products",
+        "cell": "I8",
+        "formula": "IF(L8<>\"OK\",\"\",SUM(E8:H8))",
+        "cached": "8"
+      },
+      {
+        "sheet": "Products",
+        "cell": "J8",
+        "formula": "IF(L8<>\"OK\",\"\",D8+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B8,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": "16"
+      },
+      {
+        "sheet": "Products",
+        "cell": "K8",
+        "formula": "IF(L8<>\"OK\",\"\",IF(J8<0,\"Negative stock\",IF(J8=0,\"Out of stock\",\"OK\")))",
+        "cached": "OK"
+      },
+      {
+        "sheet": "Products",
+        "cell": "L8",
+        "formula": "IF(COUNTA(B8:H8)=0,\"\",IF(OR(LEN(TRIM(B8))=0,COUNT(B8)>0,LEN(TRIM(C8))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B8,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D8)<>1,D8<0,NOT(IFERROR(D8=INT(D8),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E8:H8)<>4,MIN(E8:H8)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": "OK"
+      },
+      {
+        "sheet": "Products",
+        "cell": "I9",
+        "formula": "IF(L9<>\"OK\",\"\",SUM(E9:H9))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J9",
+        "formula": "IF(L9<>\"OK\",\"\",D9+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K9",
+        "formula": "IF(L9<>\"OK\",\"\",IF(J9<0,\"Negative stock\",IF(J9=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L9",
+        "formula": "IF(COUNTA(B9:H9)=0,\"\",IF(OR(LEN(TRIM(B9))=0,COUNT(B9)>0,LEN(TRIM(C9))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D9)<>1,D9<0,NOT(IFERROR(D9=INT(D9),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E9:H9)<>4,MIN(E9:H9)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I10",
+        "formula": "IF(L10<>\"OK\",\"\",SUM(E10:H10))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J10",
+        "formula": "IF(L10<>\"OK\",\"\",D10+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B10,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K10",
+        "formula": "IF(L10<>\"OK\",\"\",IF(J10<0,\"Negative stock\",IF(J10=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L10",
+        "formula": "IF(COUNTA(B10:H10)=0,\"\",IF(OR(LEN(TRIM(B10))=0,COUNT(B10)>0,LEN(TRIM(C10))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B10,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D10)<>1,D10<0,NOT(IFERROR(D10=INT(D10),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E10:H10)<>4,MIN(E10:H10)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I11",
+        "formula": "IF(L11<>\"OK\",\"\",SUM(E11:H11))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J11",
+        "formula": "IF(L11<>\"OK\",\"\",D11+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B11,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K11",
+        "formula": "IF(L11<>\"OK\",\"\",IF(J11<0,\"Negative stock\",IF(J11=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L11",
+        "formula": "IF(COUNTA(B11:H11)=0,\"\",IF(OR(LEN(TRIM(B11))=0,COUNT(B11)>0,LEN(TRIM(C11))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B11,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D11)<>1,D11<0,NOT(IFERROR(D11=INT(D11),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E11:H11)<>4,MIN(E11:H11)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I12",
+        "formula": "IF(L12<>\"OK\",\"\",SUM(E12:H12))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J12",
+        "formula": "IF(L12<>\"OK\",\"\",D12+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B12,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K12",
+        "formula": "IF(L12<>\"OK\",\"\",IF(J12<0,\"Negative stock\",IF(J12=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L12",
+        "formula": "IF(COUNTA(B12:H12)=0,\"\",IF(OR(LEN(TRIM(B12))=0,COUNT(B12)>0,LEN(TRIM(C12))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B12,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D12)<>1,D12<0,NOT(IFERROR(D12=INT(D12),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E12:H12)<>4,MIN(E12:H12)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I13",
+        "formula": "IF(L13<>\"OK\",\"\",SUM(E13:H13))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J13",
+        "formula": "IF(L13<>\"OK\",\"\",D13+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B13,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K13",
+        "formula": "IF(L13<>\"OK\",\"\",IF(J13<0,\"Negative stock\",IF(J13=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L13",
+        "formula": "IF(COUNTA(B13:H13)=0,\"\",IF(OR(LEN(TRIM(B13))=0,COUNT(B13)>0,LEN(TRIM(C13))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B13,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D13)<>1,D13<0,NOT(IFERROR(D13=INT(D13),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E13:H13)<>4,MIN(E13:H13)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I14",
+        "formula": "IF(L14<>\"OK\",\"\",SUM(E14:H14))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J14",
+        "formula": "IF(L14<>\"OK\",\"\",D14+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B14,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K14",
+        "formula": "IF(L14<>\"OK\",\"\",IF(J14<0,\"Negative stock\",IF(J14=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L14",
+        "formula": "IF(COUNTA(B14:H14)=0,\"\",IF(OR(LEN(TRIM(B14))=0,COUNT(B14)>0,LEN(TRIM(C14))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B14,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D14)<>1,D14<0,NOT(IFERROR(D14=INT(D14),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E14:H14)<>4,MIN(E14:H14)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I15",
+        "formula": "IF(L15<>\"OK\",\"\",SUM(E15:H15))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J15",
+        "formula": "IF(L15<>\"OK\",\"\",D15+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B15,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K15",
+        "formula": "IF(L15<>\"OK\",\"\",IF(J15<0,\"Negative stock\",IF(J15=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L15",
+        "formula": "IF(COUNTA(B15:H15)=0,\"\",IF(OR(LEN(TRIM(B15))=0,COUNT(B15)>0,LEN(TRIM(C15))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B15,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D15)<>1,D15<0,NOT(IFERROR(D15=INT(D15),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E15:H15)<>4,MIN(E15:H15)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I16",
+        "formula": "IF(L16<>\"OK\",\"\",SUM(E16:H16))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J16",
+        "formula": "IF(L16<>\"OK\",\"\",D16+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B16,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K16",
+        "formula": "IF(L16<>\"OK\",\"\",IF(J16<0,\"Negative stock\",IF(J16=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L16",
+        "formula": "IF(COUNTA(B16:H16)=0,\"\",IF(OR(LEN(TRIM(B16))=0,COUNT(B16)>0,LEN(TRIM(C16))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B16,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D16)<>1,D16<0,NOT(IFERROR(D16=INT(D16),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E16:H16)<>4,MIN(E16:H16)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I17",
+        "formula": "IF(L17<>\"OK\",\"\",SUM(E17:H17))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J17",
+        "formula": "IF(L17<>\"OK\",\"\",D17+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B17,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K17",
+        "formula": "IF(L17<>\"OK\",\"\",IF(J17<0,\"Negative stock\",IF(J17=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L17",
+        "formula": "IF(COUNTA(B17:H17)=0,\"\",IF(OR(LEN(TRIM(B17))=0,COUNT(B17)>0,LEN(TRIM(C17))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B17,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D17)<>1,D17<0,NOT(IFERROR(D17=INT(D17),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E17:H17)<>4,MIN(E17:H17)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I18",
+        "formula": "IF(L18<>\"OK\",\"\",SUM(E18:H18))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J18",
+        "formula": "IF(L18<>\"OK\",\"\",D18+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B18,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K18",
+        "formula": "IF(L18<>\"OK\",\"\",IF(J18<0,\"Negative stock\",IF(J18=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L18",
+        "formula": "IF(COUNTA(B18:H18)=0,\"\",IF(OR(LEN(TRIM(B18))=0,COUNT(B18)>0,LEN(TRIM(C18))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B18,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D18)<>1,D18<0,NOT(IFERROR(D18=INT(D18),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E18:H18)<>4,MIN(E18:H18)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I19",
+        "formula": "IF(L19<>\"OK\",\"\",SUM(E19:H19))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J19",
+        "formula": "IF(L19<>\"OK\",\"\",D19+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B19,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K19",
+        "formula": "IF(L19<>\"OK\",\"\",IF(J19<0,\"Negative stock\",IF(J19=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L19",
+        "formula": "IF(COUNTA(B19:H19)=0,\"\",IF(OR(LEN(TRIM(B19))=0,COUNT(B19)>0,LEN(TRIM(C19))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B19,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D19)<>1,D19<0,NOT(IFERROR(D19=INT(D19),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E19:H19)<>4,MIN(E19:H19)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I20",
+        "formula": "IF(L20<>\"OK\",\"\",SUM(E20:H20))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J20",
+        "formula": "IF(L20<>\"OK\",\"\",D20+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B20,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K20",
+        "formula": "IF(L20<>\"OK\",\"\",IF(J20<0,\"Negative stock\",IF(J20=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L20",
+        "formula": "IF(COUNTA(B20:H20)=0,\"\",IF(OR(LEN(TRIM(B20))=0,COUNT(B20)>0,LEN(TRIM(C20))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B20,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D20)<>1,D20<0,NOT(IFERROR(D20=INT(D20),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E20:H20)<>4,MIN(E20:H20)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I21",
+        "formula": "IF(L21<>\"OK\",\"\",SUM(E21:H21))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J21",
+        "formula": "IF(L21<>\"OK\",\"\",D21+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B21,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K21",
+        "formula": "IF(L21<>\"OK\",\"\",IF(J21<0,\"Negative stock\",IF(J21=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L21",
+        "formula": "IF(COUNTA(B21:H21)=0,\"\",IF(OR(LEN(TRIM(B21))=0,COUNT(B21)>0,LEN(TRIM(C21))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B21,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D21)<>1,D21<0,NOT(IFERROR(D21=INT(D21),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E21:H21)<>4,MIN(E21:H21)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I22",
+        "formula": "IF(L22<>\"OK\",\"\",SUM(E22:H22))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J22",
+        "formula": "IF(L22<>\"OK\",\"\",D22+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B22,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K22",
+        "formula": "IF(L22<>\"OK\",\"\",IF(J22<0,\"Negative stock\",IF(J22=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L22",
+        "formula": "IF(COUNTA(B22:H22)=0,\"\",IF(OR(LEN(TRIM(B22))=0,COUNT(B22)>0,LEN(TRIM(C22))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B22,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D22)<>1,D22<0,NOT(IFERROR(D22=INT(D22),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E22:H22)<>4,MIN(E22:H22)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I23",
+        "formula": "IF(L23<>\"OK\",\"\",SUM(E23:H23))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J23",
+        "formula": "IF(L23<>\"OK\",\"\",D23+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B23,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K23",
+        "formula": "IF(L23<>\"OK\",\"\",IF(J23<0,\"Negative stock\",IF(J23=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L23",
+        "formula": "IF(COUNTA(B23:H23)=0,\"\",IF(OR(LEN(TRIM(B23))=0,COUNT(B23)>0,LEN(TRIM(C23))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B23,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D23)<>1,D23<0,NOT(IFERROR(D23=INT(D23),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E23:H23)<>4,MIN(E23:H23)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      }
+    ],
+    "formula_error_cells": [],
+    "blank_cached_formulas_count": 3364,
+    "blank_cached_formulas_preview": [
+      {
+        "sheet": "Products",
+        "cell": "I9",
+        "formula": "IF(L9<>\"OK\",\"\",SUM(E9:H9))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J9",
+        "formula": "IF(L9<>\"OK\",\"\",D9+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K9",
+        "formula": "IF(L9<>\"OK\",\"\",IF(J9<0,\"Negative stock\",IF(J9=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L9",
+        "formula": "IF(COUNTA(B9:H9)=0,\"\",IF(OR(LEN(TRIM(B9))=0,COUNT(B9)>0,LEN(TRIM(C9))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D9)<>1,D9<0,NOT(IFERROR(D9=INT(D9),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E9:H9)<>4,MIN(E9:H9)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I10",
+        "formula": "IF(L10<>\"OK\",\"\",SUM(E10:H10))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J10",
+        "formula": "IF(L10<>\"OK\",\"\",D10+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B10,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K10",
+        "formula": "IF(L10<>\"OK\",\"\",IF(J10<0,\"Negative stock\",IF(J10=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L10",
+        "formula": "IF(COUNTA(B10:H10)=0,\"\",IF(OR(LEN(TRIM(B10))=0,COUNT(B10)>0,LEN(TRIM(C10))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B10,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D10)<>1,D10<0,NOT(IFERROR(D10=INT(D10),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E10:H10)<>4,MIN(E10:H10)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I11",
+        "formula": "IF(L11<>\"OK\",\"\",SUM(E11:H11))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J11",
+        "formula": "IF(L11<>\"OK\",\"\",D11+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B11,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K11",
+        "formula": "IF(L11<>\"OK\",\"\",IF(J11<0,\"Negative stock\",IF(J11=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L11",
+        "formula": "IF(COUNTA(B11:H11)=0,\"\",IF(OR(LEN(TRIM(B11))=0,COUNT(B11)>0,LEN(TRIM(C11))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B11,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D11)<>1,D11<0,NOT(IFERROR(D11=INT(D11),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E11:H11)<>4,MIN(E11:H11)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I12",
+        "formula": "IF(L12<>\"OK\",\"\",SUM(E12:H12))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J12",
+        "formula": "IF(L12<>\"OK\",\"\",D12+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B12,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K12",
+        "formula": "IF(L12<>\"OK\",\"\",IF(J12<0,\"Negative stock\",IF(J12=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L12",
+        "formula": "IF(COUNTA(B12:H12)=0,\"\",IF(OR(LEN(TRIM(B12))=0,COUNT(B12)>0,LEN(TRIM(C12))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B12,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D12)<>1,D12<0,NOT(IFERROR(D12=INT(D12),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E12:H12)<>4,MIN(E12:H12)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I13",
+        "formula": "IF(L13<>\"OK\",\"\",SUM(E13:H13))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J13",
+        "formula": "IF(L13<>\"OK\",\"\",D13+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B13,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K13",
+        "formula": "IF(L13<>\"OK\",\"\",IF(J13<0,\"Negative stock\",IF(J13=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L13",
+        "formula": "IF(COUNTA(B13:H13)=0,\"\",IF(OR(LEN(TRIM(B13))=0,COUNT(B13)>0,LEN(TRIM(C13))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B13,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D13)<>1,D13<0,NOT(IFERROR(D13=INT(D13),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E13:H13)<>4,MIN(E13:H13)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I14",
+        "formula": "IF(L14<>\"OK\",\"\",SUM(E14:H14))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J14",
+        "formula": "IF(L14<>\"OK\",\"\",D14+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B14,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K14",
+        "formula": "IF(L14<>\"OK\",\"\",IF(J14<0,\"Negative stock\",IF(J14=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L14",
+        "formula": "IF(COUNTA(B14:H14)=0,\"\",IF(OR(LEN(TRIM(B14))=0,COUNT(B14)>0,LEN(TRIM(C14))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B14,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D14)<>1,D14<0,NOT(IFERROR(D14=INT(D14),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E14:H14)<>4,MIN(E14:H14)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I15",
+        "formula": "IF(L15<>\"OK\",\"\",SUM(E15:H15))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J15",
+        "formula": "IF(L15<>\"OK\",\"\",D15+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B15,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K15",
+        "formula": "IF(L15<>\"OK\",\"\",IF(J15<0,\"Negative stock\",IF(J15=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L15",
+        "formula": "IF(COUNTA(B15:H15)=0,\"\",IF(OR(LEN(TRIM(B15))=0,COUNT(B15)>0,LEN(TRIM(C15))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B15,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D15)<>1,D15<0,NOT(IFERROR(D15=INT(D15),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E15:H15)<>4,MIN(E15:H15)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I16",
+        "formula": "IF(L16<>\"OK\",\"\",SUM(E16:H16))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J16",
+        "formula": "IF(L16<>\"OK\",\"\",D16+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B16,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K16",
+        "formula": "IF(L16<>\"OK\",\"\",IF(J16<0,\"Negative stock\",IF(J16=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L16",
+        "formula": "IF(COUNTA(B16:H16)=0,\"\",IF(OR(LEN(TRIM(B16))=0,COUNT(B16)>0,LEN(TRIM(C16))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B16,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D16)<>1,D16<0,NOT(IFERROR(D16=INT(D16),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E16:H16)<>4,MIN(E16:H16)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I17",
+        "formula": "IF(L17<>\"OK\",\"\",SUM(E17:H17))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J17",
+        "formula": "IF(L17<>\"OK\",\"\",D17+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B17,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K17",
+        "formula": "IF(L17<>\"OK\",\"\",IF(J17<0,\"Negative stock\",IF(J17=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L17",
+        "formula": "IF(COUNTA(B17:H17)=0,\"\",IF(OR(LEN(TRIM(B17))=0,COUNT(B17)>0,LEN(TRIM(C17))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B17,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D17)<>1,D17<0,NOT(IFERROR(D17=INT(D17),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E17:H17)<>4,MIN(E17:H17)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I18",
+        "formula": "IF(L18<>\"OK\",\"\",SUM(E18:H18))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J18",
+        "formula": "IF(L18<>\"OK\",\"\",D18+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B18,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K18",
+        "formula": "IF(L18<>\"OK\",\"\",IF(J18<0,\"Negative stock\",IF(J18=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L18",
+        "formula": "IF(COUNTA(B18:H18)=0,\"\",IF(OR(LEN(TRIM(B18))=0,COUNT(B18)>0,LEN(TRIM(C18))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B18,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D18)<>1,D18<0,NOT(IFERROR(D18=INT(D18),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E18:H18)<>4,MIN(E18:H18)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      }
+    ],
+    "hidden_sheets": [],
+    "hidden_rows": [],
+    "hidden_columns": [],
+    "external_links": [],
+    "macro_files": [],
+    "defined_names": [],
+    "data_validations": 5,
+    "has_vba": false
+  },
+  {
+    "path": "maker-profit-kit\\releases\\1.0\\Prisma-Maker-Profit-Kit.xlsx",
+    "size": 155765,
+    "sheets": [
+      {
+        "name": "Start Here",
+        "state": "visible",
+        "dimension": null,
+        "stored_cells": 217,
+        "formulas": 1,
+        "freeze": null,
+        "auto_filter": null
+      },
+      {
+        "name": "Dashboard",
+        "state": "visible",
+        "dimension": null,
+        "stored_cells": 120,
+        "formulas": 35,
+        "freeze": null,
+        "auto_filter": null
+      },
+      {
+        "name": "Products",
+        "state": "visible",
+        "dimension": null,
+        "stored_cells": 1272,
+        "formulas": 400,
+        "freeze": {
+          "ySplit": "7",
+          "topLeftCell": "A8",
+          "activePane": "bottomLeft",
+          "state": "frozen"
+        },
+        "auto_filter": null
+      },
+      {
+        "name": "Activity",
+        "state": "visible",
+        "dimension": null,
+        "stored_cells": 7590,
+        "formulas": 2500,
+        "freeze": {
+          "ySplit": "7",
+          "topLeftCell": "A8",
+          "activePane": "bottomLeft",
+          "state": "frozen"
+        },
+        "auto_filter": null
+      },
+      {
+        "name": "Expenses",
+        "state": "visible",
+        "dimension": null,
+        "stored_cells": 3542,
+        "formulas": 500,
+        "freeze": {
+          "ySplit": "7",
+          "topLeftCell": "A8",
+          "activePane": "bottomLeft",
+          "state": "frozen"
+        },
+        "auto_filter": null
+      }
+    ],
+    "formula_count": 3436,
+    "formula_preview": [
+      {
+        "sheet": "Start Here",
+        "cell": "D10",
+        "formula": "IF(NOT(IFERROR(AND(LEN(D6)=3,CODE(UPPER(MID(D6,1,1)))>=65,CODE(UPPER(MID(D6,1,1)))<=90,CODE(UPPER(MID(D6,2,1)))>=65,CODE(UPPER(MID(D6,2,1)))<=90,CODE(UPPER(MID(D6,3,1)))>=65,CODE(UPPER(MID(D6,3,1)))<=90),FALSE)),\"Use a 3-letter currency code\",IF(OR(AND(D7<>\"\",NOT(AND(COUNT(D7)=1,D7>=DATE(2000,1,1),D7<=DATE(2099,12,31),IFERROR(D7=INT(D7),FALSE)))),AND(D8<>\"\",NOT(AND(COUNT(D8)=1,D8>=DATE(2000,1,1),D8<=DATE(2099,12,31),IFERROR(D8=INT(D8),FALSE))))),\"Use valid dates\",IF(AND(D7<>\"\",D8<>\"\",D7>D8),\"From is after Through\",\"OK\")))",
+        "cached": "OK"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "C5",
+        "formula": "'Start Here'!D6",
+        "cached": "USD"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "C6",
+        "formula": "IF('Start Here'!D9=\"\",\"All events\",'Start Here'!D9)",
+        "cached": "All events"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "C7",
+        "formula": "IF('Start Here'!D10<>\"OK\",\"Check Start Here\",IF('Start Here'!D7=\"\",\"Earliest\",TEXT('Start Here'!D7,\"yyyy-mm-dd\"))&\" to \"&IF('Start Here'!D8=\"\",\"Latest\",TEXT('Start Here'!D8,\"yyyy-mm-dd\")))",
+        "cached": "Earliest to Latest"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "C9",
+        "formula": "IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$K$8:$K$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$K$8:$K$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+        "cached": "0"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "D9",
+        "formula": "IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$K$8:$K$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$K$8:$K$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+        "cached": "0"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "E9",
+        "formula": "IF(C9=\"\",\"\",SUM(C9:D9))",
+        "cached": "0"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "C10",
+        "formula": "IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$L$8:$L$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$L$8:$L$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+        "cached": "0"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "D10",
+        "formula": "IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$L$8:$L$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$L$8:$L$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+        "cached": "0"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "E10",
+        "formula": "IF(C10=\"\",\"\",SUM(C10:D10))",
+        "cached": "0"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "C11",
+        "formula": "IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$I$8:$I$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$I$8:$I$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+        "cached": "0"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "D11",
+        "formula": "IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$I$8:$I$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$I$8:$I$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+        "cached": "0"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "E11",
+        "formula": "IF(C11=\"\",\"\",SUM(C11:D11))",
+        "cached": "0"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "C12",
+        "formula": "IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$J$8:$J$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$J$8:$J$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+        "cached": "0"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "D12",
+        "formula": "IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Activity!$J$8:$J$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Activity!$J$8:$J$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+        "cached": "0"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "E12",
+        "formula": "IF(C12=\"\",\"\",SUM(C12:D12))",
+        "cached": "0"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "C13",
+        "formula": "IF(C9=\"\",\"\",C9-SUM(C10:C12))",
+        "cached": "0"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "D13",
+        "formula": "IF(D9=\"\",\"\",D9-SUM(D10:D12))",
+        "cached": "0"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "E13",
+        "formula": "IF(C13=\"\",\"\",SUM(C13:D13))",
+        "cached": "0"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "C14",
+        "formula": "IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Expenses!$F$8:$F$507,Expenses!$G$8:$G$507,\"OK\",Expenses!$C$8:$C$507,C$8,Expenses!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Expenses!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Expenses!$F$8:$F$507,Expenses!$G$8:$G$507,\"OK\",Expenses!$C$8:$C$507,C$8,Expenses!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Expenses!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Expenses!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+        "cached": "0"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "D14",
+        "formula": "IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",SUMIFS(Expenses!$F$8:$F$507,Expenses!$G$8:$G$507,\"OK\",Expenses!$C$8:$C$507,D$8,Expenses!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Expenses!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),SUMIFS(Expenses!$F$8:$F$507,Expenses!$G$8:$G$507,\"OK\",Expenses!$C$8:$C$507,D$8,Expenses!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Expenses!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Expenses!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+        "cached": "0"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "E14",
+        "formula": "IF(C14=\"\",\"\",SUM(C14:D14))",
+        "cached": "0"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "C15",
+        "formula": "IF(C13=\"\",\"\",C13-C14)",
+        "cached": "0"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "D15",
+        "formula": "IF(D13=\"\",\"\",D13-D14)",
+        "cached": "0"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "E15",
+        "formula": "IF(C15=\"\",\"\",SUM(C15:D15))",
+        "cached": "0"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "C16",
+        "formula": "IF(C9=\"\",\"\",IF(C9>0,IFERROR(C15/C9,\"n.a.\"),\"n.a.\"))",
+        "cached": "n.a."
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "D16",
+        "formula": "IF(D9=\"\",\"\",IF(D9>0,IFERROR(D15/D9,\"n.a.\"),\"n.a.\"))",
+        "cached": "n.a."
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "E16",
+        "formula": "IF(E9=\"\",\"\",IF(E9>0,IFERROR(E15/E9,\"n.a.\"),\"n.a.\"))",
+        "cached": "n.a."
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "C17",
+        "formula": "IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",-SUMIFS(Activity!$N$8:$N$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),-SUMIFS(Activity!$N$8:$N$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,C$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+        "cached": "0"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "D17",
+        "formula": "IF('Start Here'!$D$10<>\"OK\",\"\",IF('Start Here'!$D$9=\"\",-SUMIFS(Activity!$N$8:$N$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1)),-SUMIFS(Activity!$N$8:$N$507,Activity!$O$8:$O$507,\"OK\",Activity!$E$8:$E$507,D$8,Activity!$B$8:$B$507,\">=\"&IF('Start Here'!$D$7=\"\",0,'Start Here'!$D$7),Activity!$B$8:$B$507,\"<\"&IF('Start Here'!$D$8=\"\",2958466,'Start Here'!$D$8+1),Activity!$F$8:$F$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Start Here'!$D$9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))))",
+        "cached": "0"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "E17",
+        "formula": "IF(C17=\"\",\"\",SUM(C17:D17))",
+        "cached": "0"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "E21",
+        "formula": "COUNTIF(Products!$L$8:$L$107,\"Fix*\")",
+        "cached": "0"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "E22",
+        "formula": "COUNTIF(Activity!$O$8:$O$507,\"Fix*\")",
+        "cached": "0"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "E23",
+        "formula": "COUNTIF(Expenses!$G$8:$G$507,\"Fix*\")",
+        "cached": "0"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "E24",
+        "formula": "COUNTIF(Products!$K$8:$K$107,\"Negative stock\")",
+        "cached": "0"
+      },
+      {
+        "sheet": "Dashboard",
+        "cell": "B25",
+        "formula": "IF('Start Here'!D10<>\"OK\",\"Fix settings on Start Here to see totals.\",IF(SUM(E21:E23)>0,\"Totals exclude invalid rows. Check the highlighted records.\",\"Only valid rows are included.\"))",
+        "cached": "Only valid rows are included."
+      },
+      {
+        "sheet": "Products",
+        "cell": "I8",
+        "formula": "IF(L8<>\"OK\",\"\",SUM(E8:H8))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J8",
+        "formula": "IF(L8<>\"OK\",\"\",D8+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B8,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K8",
+        "formula": "IF(L8<>\"OK\",\"\",IF(J8<0,\"Negative stock\",IF(J8=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L8",
+        "formula": "IF(COUNTA(B8:H8)=0,\"\",IF(OR(LEN(TRIM(B8))=0,COUNT(B8)>0,LEN(TRIM(C8))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B8,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D8)<>1,D8<0,NOT(IFERROR(D8=INT(D8),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E8:H8)<>4,MIN(E8:H8)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I9",
+        "formula": "IF(L9<>\"OK\",\"\",SUM(E9:H9))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J9",
+        "formula": "IF(L9<>\"OK\",\"\",D9+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K9",
+        "formula": "IF(L9<>\"OK\",\"\",IF(J9<0,\"Negative stock\",IF(J9=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L9",
+        "formula": "IF(COUNTA(B9:H9)=0,\"\",IF(OR(LEN(TRIM(B9))=0,COUNT(B9)>0,LEN(TRIM(C9))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D9)<>1,D9<0,NOT(IFERROR(D9=INT(D9),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E9:H9)<>4,MIN(E9:H9)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I10",
+        "formula": "IF(L10<>\"OK\",\"\",SUM(E10:H10))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J10",
+        "formula": "IF(L10<>\"OK\",\"\",D10+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B10,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K10",
+        "formula": "IF(L10<>\"OK\",\"\",IF(J10<0,\"Negative stock\",IF(J10=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L10",
+        "formula": "IF(COUNTA(B10:H10)=0,\"\",IF(OR(LEN(TRIM(B10))=0,COUNT(B10)>0,LEN(TRIM(C10))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B10,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D10)<>1,D10<0,NOT(IFERROR(D10=INT(D10),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E10:H10)<>4,MIN(E10:H10)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I11",
+        "formula": "IF(L11<>\"OK\",\"\",SUM(E11:H11))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J11",
+        "formula": "IF(L11<>\"OK\",\"\",D11+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B11,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K11",
+        "formula": "IF(L11<>\"OK\",\"\",IF(J11<0,\"Negative stock\",IF(J11=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L11",
+        "formula": "IF(COUNTA(B11:H11)=0,\"\",IF(OR(LEN(TRIM(B11))=0,COUNT(B11)>0,LEN(TRIM(C11))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B11,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D11)<>1,D11<0,NOT(IFERROR(D11=INT(D11),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E11:H11)<>4,MIN(E11:H11)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I12",
+        "formula": "IF(L12<>\"OK\",\"\",SUM(E12:H12))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J12",
+        "formula": "IF(L12<>\"OK\",\"\",D12+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B12,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K12",
+        "formula": "IF(L12<>\"OK\",\"\",IF(J12<0,\"Negative stock\",IF(J12=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L12",
+        "formula": "IF(COUNTA(B12:H12)=0,\"\",IF(OR(LEN(TRIM(B12))=0,COUNT(B12)>0,LEN(TRIM(C12))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B12,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D12)<>1,D12<0,NOT(IFERROR(D12=INT(D12),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E12:H12)<>4,MIN(E12:H12)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I13",
+        "formula": "IF(L13<>\"OK\",\"\",SUM(E13:H13))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J13",
+        "formula": "IF(L13<>\"OK\",\"\",D13+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B13,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K13",
+        "formula": "IF(L13<>\"OK\",\"\",IF(J13<0,\"Negative stock\",IF(J13=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L13",
+        "formula": "IF(COUNTA(B13:H13)=0,\"\",IF(OR(LEN(TRIM(B13))=0,COUNT(B13)>0,LEN(TRIM(C13))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B13,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D13)<>1,D13<0,NOT(IFERROR(D13=INT(D13),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E13:H13)<>4,MIN(E13:H13)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I14",
+        "formula": "IF(L14<>\"OK\",\"\",SUM(E14:H14))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J14",
+        "formula": "IF(L14<>\"OK\",\"\",D14+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B14,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K14",
+        "formula": "IF(L14<>\"OK\",\"\",IF(J14<0,\"Negative stock\",IF(J14=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L14",
+        "formula": "IF(COUNTA(B14:H14)=0,\"\",IF(OR(LEN(TRIM(B14))=0,COUNT(B14)>0,LEN(TRIM(C14))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B14,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D14)<>1,D14<0,NOT(IFERROR(D14=INT(D14),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E14:H14)<>4,MIN(E14:H14)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I15",
+        "formula": "IF(L15<>\"OK\",\"\",SUM(E15:H15))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J15",
+        "formula": "IF(L15<>\"OK\",\"\",D15+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B15,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K15",
+        "formula": "IF(L15<>\"OK\",\"\",IF(J15<0,\"Negative stock\",IF(J15=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L15",
+        "formula": "IF(COUNTA(B15:H15)=0,\"\",IF(OR(LEN(TRIM(B15))=0,COUNT(B15)>0,LEN(TRIM(C15))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B15,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D15)<>1,D15<0,NOT(IFERROR(D15=INT(D15),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E15:H15)<>4,MIN(E15:H15)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I16",
+        "formula": "IF(L16<>\"OK\",\"\",SUM(E16:H16))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J16",
+        "formula": "IF(L16<>\"OK\",\"\",D16+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B16,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K16",
+        "formula": "IF(L16<>\"OK\",\"\",IF(J16<0,\"Negative stock\",IF(J16=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L16",
+        "formula": "IF(COUNTA(B16:H16)=0,\"\",IF(OR(LEN(TRIM(B16))=0,COUNT(B16)>0,LEN(TRIM(C16))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B16,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D16)<>1,D16<0,NOT(IFERROR(D16=INT(D16),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E16:H16)<>4,MIN(E16:H16)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I17",
+        "formula": "IF(L17<>\"OK\",\"\",SUM(E17:H17))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J17",
+        "formula": "IF(L17<>\"OK\",\"\",D17+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B17,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K17",
+        "formula": "IF(L17<>\"OK\",\"\",IF(J17<0,\"Negative stock\",IF(J17=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L17",
+        "formula": "IF(COUNTA(B17:H17)=0,\"\",IF(OR(LEN(TRIM(B17))=0,COUNT(B17)>0,LEN(TRIM(C17))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B17,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D17)<>1,D17<0,NOT(IFERROR(D17=INT(D17),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E17:H17)<>4,MIN(E17:H17)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I18",
+        "formula": "IF(L18<>\"OK\",\"\",SUM(E18:H18))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J18",
+        "formula": "IF(L18<>\"OK\",\"\",D18+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B18,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K18",
+        "formula": "IF(L18<>\"OK\",\"\",IF(J18<0,\"Negative stock\",IF(J18=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L18",
+        "formula": "IF(COUNTA(B18:H18)=0,\"\",IF(OR(LEN(TRIM(B18))=0,COUNT(B18)>0,LEN(TRIM(C18))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B18,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D18)<>1,D18<0,NOT(IFERROR(D18=INT(D18),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E18:H18)<>4,MIN(E18:H18)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I19",
+        "formula": "IF(L19<>\"OK\",\"\",SUM(E19:H19))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J19",
+        "formula": "IF(L19<>\"OK\",\"\",D19+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B19,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K19",
+        "formula": "IF(L19<>\"OK\",\"\",IF(J19<0,\"Negative stock\",IF(J19=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L19",
+        "formula": "IF(COUNTA(B19:H19)=0,\"\",IF(OR(LEN(TRIM(B19))=0,COUNT(B19)>0,LEN(TRIM(C19))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B19,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D19)<>1,D19<0,NOT(IFERROR(D19=INT(D19),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E19:H19)<>4,MIN(E19:H19)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I20",
+        "formula": "IF(L20<>\"OK\",\"\",SUM(E20:H20))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J20",
+        "formula": "IF(L20<>\"OK\",\"\",D20+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B20,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K20",
+        "formula": "IF(L20<>\"OK\",\"\",IF(J20<0,\"Negative stock\",IF(J20=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L20",
+        "formula": "IF(COUNTA(B20:H20)=0,\"\",IF(OR(LEN(TRIM(B20))=0,COUNT(B20)>0,LEN(TRIM(C20))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B20,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D20)<>1,D20<0,NOT(IFERROR(D20=INT(D20),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E20:H20)<>4,MIN(E20:H20)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I21",
+        "formula": "IF(L21<>\"OK\",\"\",SUM(E21:H21))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J21",
+        "formula": "IF(L21<>\"OK\",\"\",D21+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B21,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K21",
+        "formula": "IF(L21<>\"OK\",\"\",IF(J21<0,\"Negative stock\",IF(J21=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L21",
+        "formula": "IF(COUNTA(B21:H21)=0,\"\",IF(OR(LEN(TRIM(B21))=0,COUNT(B21)>0,LEN(TRIM(C21))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B21,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D21)<>1,D21<0,NOT(IFERROR(D21=INT(D21),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E21:H21)<>4,MIN(E21:H21)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I22",
+        "formula": "IF(L22<>\"OK\",\"\",SUM(E22:H22))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J22",
+        "formula": "IF(L22<>\"OK\",\"\",D22+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B22,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K22",
+        "formula": "IF(L22<>\"OK\",\"\",IF(J22<0,\"Negative stock\",IF(J22=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L22",
+        "formula": "IF(COUNTA(B22:H22)=0,\"\",IF(OR(LEN(TRIM(B22))=0,COUNT(B22)>0,LEN(TRIM(C22))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B22,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D22)<>1,D22<0,NOT(IFERROR(D22=INT(D22),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E22:H22)<>4,MIN(E22:H22)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I23",
+        "formula": "IF(L23<>\"OK\",\"\",SUM(E23:H23))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J23",
+        "formula": "IF(L23<>\"OK\",\"\",D23+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B23,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K23",
+        "formula": "IF(L23<>\"OK\",\"\",IF(J23<0,\"Negative stock\",IF(J23=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L23",
+        "formula": "IF(COUNTA(B23:H23)=0,\"\",IF(OR(LEN(TRIM(B23))=0,COUNT(B23)>0,LEN(TRIM(C23))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B23,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D23)<>1,D23<0,NOT(IFERROR(D23=INT(D23),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E23:H23)<>4,MIN(E23:H23)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      }
+    ],
+    "formula_error_cells": [],
+    "blank_cached_formulas_count": 3400,
+    "blank_cached_formulas_preview": [
+      {
+        "sheet": "Products",
+        "cell": "I8",
+        "formula": "IF(L8<>\"OK\",\"\",SUM(E8:H8))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J8",
+        "formula": "IF(L8<>\"OK\",\"\",D8+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B8,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K8",
+        "formula": "IF(L8<>\"OK\",\"\",IF(J8<0,\"Negative stock\",IF(J8=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L8",
+        "formula": "IF(COUNTA(B8:H8)=0,\"\",IF(OR(LEN(TRIM(B8))=0,COUNT(B8)>0,LEN(TRIM(C8))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B8,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D8)<>1,D8<0,NOT(IFERROR(D8=INT(D8),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E8:H8)<>4,MIN(E8:H8)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I9",
+        "formula": "IF(L9<>\"OK\",\"\",SUM(E9:H9))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J9",
+        "formula": "IF(L9<>\"OK\",\"\",D9+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K9",
+        "formula": "IF(L9<>\"OK\",\"\",IF(J9<0,\"Negative stock\",IF(J9=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L9",
+        "formula": "IF(COUNTA(B9:H9)=0,\"\",IF(OR(LEN(TRIM(B9))=0,COUNT(B9)>0,LEN(TRIM(C9))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B9,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D9)<>1,D9<0,NOT(IFERROR(D9=INT(D9),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E9:H9)<>4,MIN(E9:H9)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I10",
+        "formula": "IF(L10<>\"OK\",\"\",SUM(E10:H10))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J10",
+        "formula": "IF(L10<>\"OK\",\"\",D10+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B10,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K10",
+        "formula": "IF(L10<>\"OK\",\"\",IF(J10<0,\"Negative stock\",IF(J10=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L10",
+        "formula": "IF(COUNTA(B10:H10)=0,\"\",IF(OR(LEN(TRIM(B10))=0,COUNT(B10)>0,LEN(TRIM(C10))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B10,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D10)<>1,D10<0,NOT(IFERROR(D10=INT(D10),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E10:H10)<>4,MIN(E10:H10)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I11",
+        "formula": "IF(L11<>\"OK\",\"\",SUM(E11:H11))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J11",
+        "formula": "IF(L11<>\"OK\",\"\",D11+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B11,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K11",
+        "formula": "IF(L11<>\"OK\",\"\",IF(J11<0,\"Negative stock\",IF(J11=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L11",
+        "formula": "IF(COUNTA(B11:H11)=0,\"\",IF(OR(LEN(TRIM(B11))=0,COUNT(B11)>0,LEN(TRIM(C11))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B11,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D11)<>1,D11<0,NOT(IFERROR(D11=INT(D11),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E11:H11)<>4,MIN(E11:H11)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I12",
+        "formula": "IF(L12<>\"OK\",\"\",SUM(E12:H12))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J12",
+        "formula": "IF(L12<>\"OK\",\"\",D12+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B12,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K12",
+        "formula": "IF(L12<>\"OK\",\"\",IF(J12<0,\"Negative stock\",IF(J12=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L12",
+        "formula": "IF(COUNTA(B12:H12)=0,\"\",IF(OR(LEN(TRIM(B12))=0,COUNT(B12)>0,LEN(TRIM(C12))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B12,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D12)<>1,D12<0,NOT(IFERROR(D12=INT(D12),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E12:H12)<>4,MIN(E12:H12)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I13",
+        "formula": "IF(L13<>\"OK\",\"\",SUM(E13:H13))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J13",
+        "formula": "IF(L13<>\"OK\",\"\",D13+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B13,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K13",
+        "formula": "IF(L13<>\"OK\",\"\",IF(J13<0,\"Negative stock\",IF(J13=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L13",
+        "formula": "IF(COUNTA(B13:H13)=0,\"\",IF(OR(LEN(TRIM(B13))=0,COUNT(B13)>0,LEN(TRIM(C13))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B13,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D13)<>1,D13<0,NOT(IFERROR(D13=INT(D13),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E13:H13)<>4,MIN(E13:H13)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I14",
+        "formula": "IF(L14<>\"OK\",\"\",SUM(E14:H14))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J14",
+        "formula": "IF(L14<>\"OK\",\"\",D14+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B14,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K14",
+        "formula": "IF(L14<>\"OK\",\"\",IF(J14<0,\"Negative stock\",IF(J14=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L14",
+        "formula": "IF(COUNTA(B14:H14)=0,\"\",IF(OR(LEN(TRIM(B14))=0,COUNT(B14)>0,LEN(TRIM(C14))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B14,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D14)<>1,D14<0,NOT(IFERROR(D14=INT(D14),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E14:H14)<>4,MIN(E14:H14)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I15",
+        "formula": "IF(L15<>\"OK\",\"\",SUM(E15:H15))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J15",
+        "formula": "IF(L15<>\"OK\",\"\",D15+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B15,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K15",
+        "formula": "IF(L15<>\"OK\",\"\",IF(J15<0,\"Negative stock\",IF(J15=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L15",
+        "formula": "IF(COUNTA(B15:H15)=0,\"\",IF(OR(LEN(TRIM(B15))=0,COUNT(B15)>0,LEN(TRIM(C15))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B15,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D15)<>1,D15<0,NOT(IFERROR(D15=INT(D15),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E15:H15)<>4,MIN(E15:H15)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I16",
+        "formula": "IF(L16<>\"OK\",\"\",SUM(E16:H16))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J16",
+        "formula": "IF(L16<>\"OK\",\"\",D16+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B16,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K16",
+        "formula": "IF(L16<>\"OK\",\"\",IF(J16<0,\"Negative stock\",IF(J16=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L16",
+        "formula": "IF(COUNTA(B16:H16)=0,\"\",IF(OR(LEN(TRIM(B16))=0,COUNT(B16)>0,LEN(TRIM(C16))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B16,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D16)<>1,D16<0,NOT(IFERROR(D16=INT(D16),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E16:H16)<>4,MIN(E16:H16)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "I17",
+        "formula": "IF(L17<>\"OK\",\"\",SUM(E17:H17))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "J17",
+        "formula": "IF(L17<>\"OK\",\"\",D17+SUMIFS(Activity!$N$8:$N$507,Activity!$D$8:$D$507,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B17,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"),Activity!$O$8:$O$507,\"OK\"))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "K17",
+        "formula": "IF(L17<>\"OK\",\"\",IF(J17<0,\"Negative stock\",IF(J17=0,\"Out of stock\",\"OK\")))",
+        "cached": null
+      },
+      {
+        "sheet": "Products",
+        "cell": "L17",
+        "formula": "IF(COUNTA(B17:H17)=0,\"\",IF(OR(LEN(TRIM(B17))=0,COUNT(B17)>0,LEN(TRIM(C17))=0),\"Fix SKU or name\",IF(COUNTIF($B$8:$B$107,\"=\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B17,\"~\",\"~~\"),\"*\",\"~*\"),\"?\",\"~?\"))<>1,\"Fix duplicate SKU\",IF(OR(COUNT(D17)<>1,D17<0,NOT(IFERROR(D17=INT(D17),FALSE))),\"Fix opening qty\",IF(OR(COUNT(E17:H17)<>4,MIN(E17:H17)<0),\"Fix unit costs\",\"OK\")))))",
+        "cached": null
+      }
+    ],
+    "hidden_sheets": [],
+    "hidden_rows": [],
+    "hidden_columns": [],
+    "external_links": [],
+    "macro_files": [],
+    "defined_names": [],
+    "data_validations": 5,
+    "has_vba": false
+  },
+  {
+    "path": "maker-profit-kit\\releases\\1.0\\Prisma-Pricing-and-Break-Even.xlsx",
+    "size": 5627,
+    "sheets": [
+      {
+        "name": "Channel comparison",
+        "state": "visible",
+        "dimension": null,
+        "stored_cells": 180,
+        "formulas": 14,
+        "freeze": null,
+        "auto_filter": null
+      }
+    ],
+    "formula_count": 14,
+    "formula_preview": [
+      {
+        "sheet": "Channel comparison",
+        "cell": "C20",
+        "formula": "IF(COUNT(C9:C17)<>9,\"Check inputs\",IF(OR(C9<=0,MIN(C10:C17)<0,C14>=1,C17<>INT(C17)),\"Check inputs\",\"Ready\"))",
+        "cached": "Ready"
+      },
+      {
+        "sheet": "Channel comparison",
+        "cell": "D20",
+        "formula": "IF(COUNT(D9:D17)<>9,\"Check inputs\",IF(OR(D9<=0,MIN(D10:D17)<0,D14>=1,D17<>INT(D17)),\"Check inputs\",\"Ready\"))",
+        "cached": "Ready"
+      },
+      {
+        "sheet": "Channel comparison",
+        "cell": "C21",
+        "formula": "IF(C20=\"Ready\",SUM(C10:C13),\"\")",
+        "cached": "8"
+      },
+      {
+        "sheet": "Channel comparison",
+        "cell": "D21",
+        "formula": "IF(D20=\"Ready\",SUM(D10:D13),\"\")",
+        "cached": "8"
+      },
+      {
+        "sheet": "Channel comparison",
+        "cell": "C22",
+        "formula": "IF(C20=\"Ready\",C9*C14+C15,\"\")",
+        "cached": "1"
+      },
+      {
+        "sheet": "Channel comparison",
+        "cell": "D22",
+        "formula": "IF(D20=\"Ready\",D9*D14+D15,\"\")",
+        "cached": "1"
+      },
+      {
+        "sheet": "Channel comparison",
+        "cell": "C23",
+        "formula": "IF(C20=\"Ready\",C9-C21-C22,\"\")",
+        "cached": "11"
+      },
+      {
+        "sheet": "Channel comparison",
+        "cell": "D23",
+        "formula": "IF(D20=\"Ready\",D9-D21-D22,\"\")",
+        "cached": "11"
+      },
+      {
+        "sheet": "Channel comparison",
+        "cell": "C24",
+        "formula": "IF(C20<>\"Ready\",\"\",IF(C23<=0,\"Not reachable\",ROUNDUP(C16/C23,0)))",
+        "cached": "8"
+      },
+      {
+        "sheet": "Channel comparison",
+        "cell": "D24",
+        "formula": "IF(D20<>\"Ready\",\"\",IF(D23<=0,\"Not reachable\",ROUNDUP(D16/D23,0)))",
+        "cached": "0"
+      },
+      {
+        "sheet": "Channel comparison",
+        "cell": "C25",
+        "formula": "IF(C20=\"Ready\",C23*C17-C16,\"\")",
+        "cached": "80"
+      },
+      {
+        "sheet": "Channel comparison",
+        "cell": "D25",
+        "formula": "IF(D20=\"Ready\",D23*D17-D16,\"\")",
+        "cached": "110"
+      },
+      {
+        "sheet": "Channel comparison",
+        "cell": "C26",
+        "formula": "IF(C20=\"Ready\",IFERROR(C23/C9,\"n.a.\"),\"n.a.\")",
+        "cached": "0.55"
+      },
+      {
+        "sheet": "Channel comparison",
+        "cell": "D26",
+        "formula": "IF(D20=\"Ready\",IFERROR(D23/D9,\"n.a.\"),\"n.a.\")",
+        "cached": "0.55"
+      }
+    ],
+    "formula_error_cells": [],
+    "blank_cached_formulas_count": 0,
+    "blank_cached_formulas_preview": [],
+    "hidden_sheets": [],
+    "hidden_rows": [],
+    "hidden_columns": [],
+    "external_links": [],
+    "macro_files": [],
+    "defined_names": [],
+    "data_validations": 0,
+    "has_vba": false
+  }
+]

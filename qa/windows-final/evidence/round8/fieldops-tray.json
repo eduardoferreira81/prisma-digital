@@ -1,0 +1,19 @@
+{
+  "electron": "45.8.1",
+  "realWindow": true,
+  "realTray": true,
+  "bounds": {
+    "x": 1665,
+    "y": 1040,
+    "width": 24,
+    "height": 40
+  },
+  "menuShown": true,
+  "menuLabels": [
+    "Open Prisma FieldOps",
+    "Quit Prisma FieldOps"
+  ],
+  "restore": true,
+  "quitCallback": true,
+  "visualShellInspection": false
+}

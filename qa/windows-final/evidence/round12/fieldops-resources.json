@@ -1,0 +1,353 @@
+{
+  "product": "fieldops",
+  "electron": "45.8.1",
+  "asarSha256": "4f39aad80ed3f47ad42545ccc22a91a6b0af01d05b875c198d2da402ca306e27",
+  "startupMs": 1698,
+  "workload": {
+    "iterations": 40,
+    "records": 6,
+    "revision": 40,
+    "elapsedMs": 4304
+  },
+  "peak": {
+    "cpuPercent": 28.5578030873747,
+    "workingSetKiB": 515172,
+    "processes": 4
+  },
+  "profileDisk": {
+    "bytes": 5484242,
+    "files": 38
+  },
+  "samples": [
+    {
+      "ms": 355,
+      "cpuPercent": 0,
+      "workingSetKiB": 204884,
+      "processes": 2
+    },
+    {
+      "ms": 458,
+      "cpuPercent": 14.08433097829241,
+      "workingSetKiB": 212724,
+      "processes": 2
+    },
+    {
+      "ms": 563,
+      "cpuPercent": 4.499350344304365,
+      "workingSetKiB": 316600,
+      "processes": 3
+    },
+    {
+      "ms": 665,
+      "cpuPercent": 11.868912566308772,
+      "workingSetKiB": 435180,
+      "processes": 4
+    },
+    {
+      "ms": 775,
+      "cpuPercent": 9.913658079264856,
+      "workingSetKiB": 439480,
+      "processes": 4
+    },
+    {
+      "ms": 884,
+      "cpuPercent": 8.497049354541122,
+      "workingSetKiB": 440376,
+      "processes": 4
+    },
+    {
+      "ms": 997,
+      "cpuPercent": 8.299890855415546,
+      "workingSetKiB": 440380,
+      "processes": 4
+    },
+    {
+      "ms": 1104,
+      "cpuPercent": 8.549559305462147,
+      "workingSetKiB": 440964,
+      "processes": 4
+    },
+    {
+      "ms": 1213,
+      "cpuPercent": 8.535256856487289,
+      "workingSetKiB": 440992,
+      "processes": 4
+    },
+    {
+      "ms": 1322,
+      "cpuPercent": 8.498185323490937,
+      "workingSetKiB": 441000,
+      "processes": 4
+    },
+    {
+      "ms": 1430,
+      "cpuPercent": 8.460099221543906,
+      "workingSetKiB": 441396,
+      "processes": 4
+    },
+    {
+      "ms": 1539,
+      "cpuPercent": 8.520452166034207,
+      "workingSetKiB": 441400,
+      "processes": 4
+    },
+    {
+      "ms": 1656,
+      "cpuPercent": 13.771046864011707,
+      "workingSetKiB": 459044,
+      "processes": 4
+    },
+    {
+      "ms": 1698,
+      "cpuPercent": 28.5578030873747,
+      "workingSetKiB": 465212,
+      "processes": 4
+    },
+    {
+      "ms": 1761,
+      "cpuPercent": 20.085423575143995,
+      "workingSetKiB": 473368,
+      "processes": 4
+    },
+    {
+      "ms": 1864,
+      "cpuPercent": 9.026402428533384,
+      "workingSetKiB": 475684,
+      "processes": 4
+    },
+    {
+      "ms": 1975,
+      "cpuPercent": 8.62162523879391,
+      "workingSetKiB": 476548,
+      "processes": 4
+    },
+    {
+      "ms": 2085,
+      "cpuPercent": 8.558146221130317,
+      "workingSetKiB": 478224,
+      "processes": 4
+    },
+    {
+      "ms": 2194,
+      "cpuPercent": 8.614194813448256,
+      "workingSetKiB": 478240,
+      "processes": 4
+    },
+    {
+      "ms": 2301,
+      "cpuPercent": 8.580893053195478,
+      "workingSetKiB": 478244,
+      "processes": 4
+    },
+    {
+      "ms": 2411,
+      "cpuPercent": 8.39056428270879,
+      "workingSetKiB": 478264,
+      "processes": 4
+    },
+    {
+      "ms": 2519,
+      "cpuPercent": 8.559718850246549,
+      "workingSetKiB": 478276,
+      "processes": 4
+    },
+    {
+      "ms": 2628,
+      "cpuPercent": 8.602908586319373,
+      "workingSetKiB": 478292,
+      "processes": 4
+    },
+    {
+      "ms": 2738,
+      "cpuPercent": 8.577396158571114,
+      "workingSetKiB": 478676,
+      "processes": 4
+    },
+    {
+      "ms": 2846,
+      "cpuPercent": 8.60756525449136,
+      "workingSetKiB": 478772,
+      "processes": 4
+    },
+    {
+      "ms": 2955,
+      "cpuPercent": 8.589755725049432,
+      "workingSetKiB": 478776,
+      "processes": 4
+    },
+    {
+      "ms": 3065,
+      "cpuPercent": 8.569094167155273,
+      "workingSetKiB": 478800,
+      "processes": 4
+    },
+    {
+      "ms": 3177,
+      "cpuPercent": 8.596515426008205,
+      "workingSetKiB": 478812,
+      "processes": 4
+    },
+    {
+      "ms": 3286,
+      "cpuPercent": 8.566559982666146,
+      "workingSetKiB": 478816,
+      "processes": 4
+    },
+    {
+      "ms": 3395,
+      "cpuPercent": 8.610827262458951,
+      "workingSetKiB": 478848,
+      "processes": 4
+    },
+    {
+      "ms": 3505,
+      "cpuPercent": 7.860868084095634,
+      "workingSetKiB": 479144,
+      "processes": 4
+    },
+    {
+      "ms": 3614,
+      "cpuPercent": 8.523266275364819,
+      "workingSetKiB": 479156,
+      "processes": 4
+    },
+    {
+      "ms": 3721,
+      "cpuPercent": 8.586218306083978,
+      "workingSetKiB": 479196,
+      "processes": 4
+    },
+    {
+      "ms": 3829,
+      "cpuPercent": 8.583191191208178,
+      "workingSetKiB": 483552,
+      "processes": 4
+    },
+    {
+      "ms": 3937,
+      "cpuPercent": 8.58788719197372,
+      "workingSetKiB": 483564,
+      "processes": 4
+    },
+    {
+      "ms": 4047,
+      "cpuPercent": 8.59581638846504,
+      "workingSetKiB": 483572,
+      "processes": 4
+    },
+    {
+      "ms": 4155,
+      "cpuPercent": 8.559494981900185,
+      "workingSetKiB": 483876,
+      "processes": 4
+    },
+    {
+      "ms": 4264,
+      "cpuPercent": 8.621957381499785,
+      "workingSetKiB": 483908,
+      "processes": 4
+    },
+    {
+      "ms": 4372,
+      "cpuPercent": 8.559666352242589,
+      "workingSetKiB": 483912,
+      "processes": 4
+    },
+    {
+      "ms": 4483,
+      "cpuPercent": 8.57820584462939,
+      "workingSetKiB": 483920,
+      "processes": 4
+    },
+    {
+      "ms": 4590,
+      "cpuPercent": 8.720568030555468,
+      "workingSetKiB": 483984,
+      "processes": 4
+    },
+    {
+      "ms": 4699,
+      "cpuPercent": 8.609600797793986,
+      "workingSetKiB": 484016,
+      "processes": 4
+    },
+    {
+      "ms": 4807,
+      "cpuPercent": 8.52621487796901,
+      "workingSetKiB": 484032,
+      "processes": 4
+    },
+    {
+      "ms": 4915,
+      "cpuPercent": 8.519641844290032,
+      "workingSetKiB": 484448,
+      "processes": 4
+    },
+    {
+      "ms": 5023,
+      "cpuPercent": 8.563170902658104,
+      "workingSetKiB": 485452,
+      "processes": 4
+    },
+    {
+      "ms": 5133,
+      "cpuPercent": 8.550276379788588,
+      "workingSetKiB": 485464,
+      "processes": 4
+    },
+    {
+      "ms": 5242,
+      "cpuPercent": 8.787655637577682,
+      "workingSetKiB": 485712,
+      "processes": 4
+    },
+    {
+      "ms": 5351,
+      "cpuPercent": 8.808096655120236,
+      "workingSetKiB": 486224,
+      "processes": 4
+    },
+    {
+      "ms": 5459,
+      "cpuPercent": 8.754055932804288,
+      "workingSetKiB": 487064,
+      "processes": 4
+    },
+    {
+      "ms": 5559,
+      "cpuPercent": 20.88098102240148,
+      "workingSetKiB": 508516,
+      "processes": 4
+    },
+    {
+      "ms": 5659,
+      "cpuPercent": 19.086383363515345,
+      "workingSetKiB": 510836,
+      "processes": 4
+    },
+    {
+      "ms": 5759,
+      "cpuPercent": 7.430950471725744,
+      "workingSetKiB": 511712,
+      "processes": 4
+    },
+    {
+      "ms": 5859,
+      "cpuPercent": 7.798533633282153,
+      "workingSetKiB": 513068,
+      "processes": 4
+    },
+    {
+      "ms": 5959,
+      "cpuPercent": 7.1323913817477305,
+      "workingSetKiB": 514896,
+      "processes": 4
+    },
+    {
+      "ms": 6004,
+      "cpuPercent": 7.465352021789381,
+      "workingSetKiB": 515172,
+      "processes": 4
+    }
+  ]
+}

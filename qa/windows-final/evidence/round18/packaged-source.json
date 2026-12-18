@@ -1,0 +1,24 @@
+[
+  {
+    "product": "fieldops",
+    "asarSha256": "4f39aad80ed3f47ad42545ccc22a91a6b0af01d05b875c198d2da402ca306e27",
+    "matchedSourceFiles": 49,
+    "matchesAfterNewlineNormalization": [
+      "build/web/src/views.mjs"
+    ]
+  },
+  {
+    "product": "changeorder",
+    "asarSha256": "084e93e46c0ad48d8e19ec8b210b47ef0900dfe282b651635279d2494d74c5cd",
+    "matchedSourceFiles": 20,
+    "matchesAfterNewlineNormalization": []
+  },
+  {
+    "product": "billable",
+    "asarSha256": "9a79eaa8be791b0895cb60b562ad0d92cef4c6e3057e1226d15a644b957d9c4b",
+    "matchedSourceFiles": 22,
+    "matchesAfterNewlineNormalization": [
+      "web/lib/calendar.mjs"
+    ]
+  }
+]

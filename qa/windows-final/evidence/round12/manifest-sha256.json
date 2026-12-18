@@ -1,0 +1,18 @@
+[
+  {
+    "file": "billable-resources.json",
+    "sha256": "ea04642146302299f48b6af2bbab51e0bb48f1b3d0f18718e5c29a3e4f5b88c4"
+  },
+  {
+    "file": "changeorder-resources.json",
+    "sha256": "e589ad8ea7b91b133575197405096bb2767c0e1cc22acfcb8444b3739f6c5b79"
+  },
+  {
+    "file": "fieldops-resources.json",
+    "sha256": "637abe91e4d4112f4924f1d3154c2dcda0ad67df8dd733b920998a58db6d7d41"
+  },
+  {
+    "file": "package-disk.json",
+    "sha256": "6526f2f324a7b881e076db45bea20641e602fe01d33a32d05fbf38ac5ab37a2b"
+  }
+]

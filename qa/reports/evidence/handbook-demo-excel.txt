@@ -1,0 +1,5 @@
+Evidence ID: XLSX-EXCEL-01
+Application: Microsoft Excel 2016 (16.0.13628.20274), Windows x64, display 1920x1080, Excel zoom 100%.
+Workbook: isolated copy of Prisma Contractor Toolkit Demo, Handbook 0.4.1, opened from C:\PrismaDigital\QA\Work\WorkbookTests\Handbook-Demo.xlsx; original release SHA-256 verified separately.
+Visible screen: fictional overhead worksheet. Excel displayed monthly overhead $6,000, 200 productive hours, $30/hour, 40% contribution margin, $15,000 monthly break-even revenue. Source cells/formulas independently inspected in OOXML audit.
+Redaction: account name/avatar masked in the top title bar; sheet remains a genuine unmodified workbook view. Screenshot captured at raw 1920x1080, masked copy retained as evidence.

@@ -1,0 +1,16 @@
+✔ backup round-trips a fixture and rejects conflicting format, version, checksum and unsafe keys (29.1564ms)
+✔ validated photo and text cannot be replaced by content with a false MIME type (13.4579ms)
+✔ maximum-size legacy JSON remains readable, with precise timestamp accounting (22308.4995ms)
+✔ raw attachment size rejects 5 MiB + 1 even when the encoded length is unchanged (171.3171ms)
+✔ non-JSON and unsafe workspace values cannot be accepted for future export (8.5746ms)
+✔ CSV escapes quotation, multiline fields and spreadsheet formulas (1.39ms)
+✔ real-browser IndexedDB reload, conflict, simultaneous writes and clean-profile attachment restore (9747.0146ms)
+✔ scalable backup rejects a changed attachment, truncated file, trailing bytes, malformed header and accepts legacy JSON (14.6279ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 32656.4193

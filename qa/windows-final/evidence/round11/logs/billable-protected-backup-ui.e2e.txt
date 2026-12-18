@@ -1,0 +1,10 @@
+✔ Password backup UI creates a protected file, verifies it offline and restores only after a successful transaction (14458.4993ms)
+ℹ Chromium 159.0.4402.55: protected download and restore worked offline; incorrect password and simulated storage quota kept the prior revision.
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15582.0042

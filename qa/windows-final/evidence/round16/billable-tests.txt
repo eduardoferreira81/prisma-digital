@@ -1,0 +1,17 @@
+
+> prisma-billable-desktop@0.3.0 test
+> node --test test/*.test.cjs
+
+✔ NSIS inputs and outputs are anchored to the desktop project root (3.3883ms)
+✔ guided installer uses existing current-user scope and offers opt-in launch (3.9233ms)
+✔ only the independent Billable origin can navigate or offer a blob download (5.4033ms)
+✔ explicit routes, response types and renderer restrictions (synthetic fixtures) (287.3868ms)
+✔ NSIS reads markers inside the expected program subdirectories, never the workspace (3.0318ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 726.9223

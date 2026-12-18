@@ -1,0 +1,496 @@
+[
+  {
+    "product": "fieldops",
+    "test": "analytics-030.browser.cjs",
+    "initialExit": 1,
+    "finalExit": 0,
+    "log": "logs/fieldops-analytics-030.browser.txt",
+    "id": "R11-01",
+    "procedure": "node --test products/fieldops/tests/analytics-030.browser.cjs",
+    "expected": "All assertions pass without failures, cancellations or skips",
+    "observed": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "classification": "approved",
+    "defectSeverity": "none in tested scenario"
+  },
+  {
+    "product": "fieldops",
+    "test": "appearance.browser.cjs",
+    "initialExit": 0,
+    "finalExit": 0,
+    "log": "logs/fieldops-appearance.browser.txt",
+    "id": "R11-02",
+    "procedure": "node --test products/fieldops/tests/appearance.browser.cjs",
+    "expected": "All assertions pass without failures, cancellations or skips",
+    "observed": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "classification": "approved",
+    "defectSeverity": "none in tested scenario"
+  },
+  {
+    "product": "fieldops",
+    "test": "dashboard-020.browser.cjs",
+    "initialExit": 0,
+    "finalExit": 0,
+    "log": "logs/fieldops-dashboard-020.browser.txt",
+    "id": "R11-03",
+    "procedure": "node --test products/fieldops/tests/dashboard-020.browser.cjs",
+    "expected": "All assertions pass without failures, cancellations or skips",
+    "observed": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "classification": "approved",
+    "defectSeverity": "none in tested scenario"
+  },
+  {
+    "product": "fieldops",
+    "test": "forecast-040.browser.cjs",
+    "initialExit": 0,
+    "finalExit": 0,
+    "log": "logs/fieldops-forecast-040.browser.txt",
+    "id": "R11-04",
+    "procedure": "node --test products/fieldops/tests/forecast-040.browser.cjs",
+    "expected": "All assertions pass without failures, cancellations or skips",
+    "observed": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "classification": "approved",
+    "defectSeverity": "none in tested scenario"
+  },
+  {
+    "product": "fieldops",
+    "test": "print-round3.browser.cjs",
+    "initialExit": 1,
+    "finalExit": 0,
+    "log": "logs/fieldops-print-round3.browser.txt",
+    "id": "R11-05",
+    "procedure": "node --test products/fieldops/tests/print-round3.browser.cjs",
+    "expected": "All assertions pass without failures, cancellations or skips",
+    "observed": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "classification": "approved",
+    "defectSeverity": "none in tested scenario"
+  },
+  {
+    "product": "fieldops",
+    "test": "record-edits-qa.browser.cjs",
+    "initialExit": 0,
+    "finalExit": 0,
+    "log": "logs/fieldops-record-edits-qa.browser.txt",
+    "id": "R11-06",
+    "procedure": "node --test products/fieldops/tests/record-edits-qa.browser.cjs",
+    "expected": "All assertions pass without failures, cancellations or skips",
+    "observed": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "classification": "approved",
+    "defectSeverity": "none in tested scenario"
+  },
+  {
+    "product": "fieldops",
+    "test": "schedule-020.browser.cjs",
+    "initialExit": 0,
+    "finalExit": 0,
+    "log": "logs/fieldops-schedule-020.browser.txt",
+    "id": "R11-07",
+    "procedure": "node --test products/fieldops/tests/schedule-020.browser.cjs",
+    "expected": "All assertions pass without failures, cancellations or skips",
+    "observed": {
+      "tests": 3,
+      "passed": 3,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "classification": "approved",
+    "defectSeverity": "none in tested scenario"
+  },
+  {
+    "product": "changeorder",
+    "test": "actual-cost.e2e.cjs",
+    "initialExit": 0,
+    "finalExit": 0,
+    "log": "logs/changeorder-actual-cost.e2e.txt",
+    "id": "R11-08",
+    "procedure": "node --test products/changeorder/tests/actual-cost.e2e.cjs",
+    "expected": "All assertions pass without failures, cancellations or skips",
+    "observed": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "classification": "approved",
+    "defectSeverity": "none in tested scenario"
+  },
+  {
+    "product": "changeorder",
+    "test": "app.e2e.cjs",
+    "initialExit": 0,
+    "finalExit": 0,
+    "log": "logs/changeorder-app.e2e.txt",
+    "id": "R11-09",
+    "procedure": "node --test products/changeorder/tests/app.e2e.cjs",
+    "expected": "All assertions pass without failures, cancellations or skips",
+    "observed": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "classification": "approved",
+    "defectSeverity": "none in tested scenario"
+  },
+  {
+    "product": "changeorder",
+    "test": "audit-adjustments.e2e.cjs",
+    "initialExit": 0,
+    "finalExit": 0,
+    "log": "logs/changeorder-audit-adjustments.e2e.txt",
+    "id": "R11-10",
+    "procedure": "node --test products/changeorder/tests/audit-adjustments.e2e.cjs",
+    "expected": "All assertions pass without failures, cancellations or skips",
+    "observed": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "classification": "approved",
+    "defectSeverity": "none in tested scenario"
+  },
+  {
+    "product": "changeorder",
+    "test": "catalog-csv.e2e.cjs",
+    "initialExit": 0,
+    "finalExit": 0,
+    "log": "logs/changeorder-catalog-csv.e2e.txt",
+    "id": "R11-11",
+    "procedure": "node --test products/changeorder/tests/catalog-csv.e2e.cjs",
+    "expected": "All assertions pass without failures, cancellations or skips",
+    "observed": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "classification": "approved",
+    "defectSeverity": "none in tested scenario"
+  },
+  {
+    "product": "changeorder",
+    "test": "catalog.e2e.cjs",
+    "initialExit": 0,
+    "finalExit": 0,
+    "log": "logs/changeorder-catalog.e2e.txt",
+    "id": "R11-12",
+    "procedure": "node --test products/changeorder/tests/catalog.e2e.cjs",
+    "expected": "All assertions pass without failures, cancellations or skips",
+    "observed": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "classification": "approved",
+    "defectSeverity": "none in tested scenario"
+  },
+  {
+    "product": "changeorder",
+    "test": "excellence-ux.e2e.cjs",
+    "initialExit": 0,
+    "finalExit": 0,
+    "log": "logs/changeorder-excellence-ux.e2e.txt",
+    "id": "R11-13",
+    "procedure": "node --test products/changeorder/tests/excellence-ux.e2e.cjs",
+    "expected": "All assertions pass without failures, cancellations or skips",
+    "observed": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "classification": "approved",
+    "defectSeverity": "none in tested scenario"
+  },
+  {
+    "product": "changeorder",
+    "test": "ledger.e2e.cjs",
+    "initialExit": 0,
+    "finalExit": 0,
+    "log": "logs/changeorder-ledger.e2e.txt",
+    "id": "R11-14",
+    "procedure": "node --test products/changeorder/tests/ledger.e2e.cjs",
+    "expected": "All assertions pass without failures, cancellations or skips",
+    "observed": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "classification": "approved",
+    "defectSeverity": "none in tested scenario"
+  },
+  {
+    "product": "changeorder",
+    "test": "project-contract.e2e.cjs",
+    "initialExit": 0,
+    "finalExit": 0,
+    "log": "logs/changeorder-project-contract.e2e.txt",
+    "id": "R11-15",
+    "procedure": "node --test products/changeorder/tests/project-contract.e2e.cjs",
+    "expected": "All assertions pass without failures, cancellations or skips",
+    "observed": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "classification": "approved",
+    "defectSeverity": "none in tested scenario"
+  },
+  {
+    "product": "changeorder",
+    "test": "reports.e2e.cjs",
+    "initialExit": 1,
+    "finalExit": 0,
+    "log": "logs/changeorder-reports.e2e.txt",
+    "id": "R11-16",
+    "procedure": "node --test products/changeorder/tests/reports.e2e.cjs",
+    "expected": "All assertions pass without failures, cancellations or skips",
+    "observed": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "classification": "approved",
+    "defectSeverity": "none in tested scenario"
+  },
+  {
+    "product": "changeorder",
+    "test": "theme.e2e.cjs",
+    "initialExit": 0,
+    "finalExit": 0,
+    "log": "logs/changeorder-theme.e2e.txt",
+    "id": "R11-17",
+    "procedure": "node --test products/changeorder/tests/theme.e2e.cjs",
+    "expected": "All assertions pass without failures, cancellations or skips",
+    "observed": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "classification": "approved",
+    "defectSeverity": "none in tested scenario"
+  },
+  {
+    "product": "billable",
+    "test": "billable-app.e2e.cjs",
+    "initialExit": 1,
+    "finalExit": 0,
+    "log": "logs/billable-billable-app.e2e.txt",
+    "id": "R11-18",
+    "procedure": "node --test products/billable/tests/billable-app.e2e.cjs",
+    "expected": "All assertions pass without failures, cancellations or skips",
+    "observed": {
+      "tests": 3,
+      "passed": 3,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "classification": "approved",
+    "defectSeverity": "none in tested scenario"
+  },
+  {
+    "product": "billable",
+    "test": "calendar-ui.e2e.cjs",
+    "initialExit": 0,
+    "finalExit": 0,
+    "log": "logs/billable-calendar-ui.e2e.txt",
+    "id": "R11-19",
+    "procedure": "node --test products/billable/tests/calendar-ui.e2e.cjs",
+    "expected": "All assertions pass without failures, cancellations or skips",
+    "observed": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "classification": "approved",
+    "defectSeverity": "none in tested scenario"
+  },
+  {
+    "product": "billable",
+    "test": "excellence-ui.e2e.cjs",
+    "initialExit": 0,
+    "finalExit": 0,
+    "log": "logs/billable-excellence-ui.e2e.txt",
+    "id": "R11-20",
+    "procedure": "node --test products/billable/tests/excellence-ui.e2e.cjs",
+    "expected": "All assertions pass without failures, cancellations or skips",
+    "observed": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "classification": "approved",
+    "defectSeverity": "none in tested scenario"
+  },
+  {
+    "product": "billable",
+    "test": "import-review-ui.e2e.cjs",
+    "initialExit": 0,
+    "finalExit": 0,
+    "log": "logs/billable-import-review-ui.e2e.txt",
+    "id": "R11-21",
+    "procedure": "node --test products/billable/tests/import-review-ui.e2e.cjs",
+    "expected": "All assertions pass without failures, cancellations or skips",
+    "observed": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "classification": "approved",
+    "defectSeverity": "none in tested scenario"
+  },
+  {
+    "product": "billable",
+    "test": "overview-cohorts.e2e.cjs",
+    "initialExit": 0,
+    "finalExit": 0,
+    "log": "logs/billable-overview-cohorts.e2e.txt",
+    "id": "R11-22",
+    "procedure": "node --test products/billable/tests/overview-cohorts.e2e.cjs",
+    "expected": "All assertions pass without failures, cancellations or skips",
+    "observed": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "classification": "approved",
+    "defectSeverity": "none in tested scenario"
+  },
+  {
+    "product": "billable",
+    "test": "pdf-layout.e2e.cjs",
+    "initialExit": 0,
+    "finalExit": 0,
+    "log": "logs/billable-pdf-layout.e2e.txt",
+    "id": "R11-23",
+    "procedure": "node --test products/billable/tests/pdf-layout.e2e.cjs",
+    "expected": "All assertions pass without failures, cancellations or skips",
+    "observed": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "classification": "approved",
+    "defectSeverity": "none in tested scenario"
+  },
+  {
+    "product": "billable",
+    "test": "protected-backup-ui.e2e.cjs",
+    "initialExit": 0,
+    "finalExit": 0,
+    "log": "logs/billable-protected-backup-ui.e2e.txt",
+    "id": "R11-24",
+    "procedure": "node --test products/billable/tests/protected-backup-ui.e2e.cjs",
+    "expected": "All assertions pass without failures, cancellations or skips",
+    "observed": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "classification": "approved",
+    "defectSeverity": "none in tested scenario"
+  },
+  {
+    "product": "billable",
+    "test": "theme-ui.e2e.cjs",
+    "initialExit": 0,
+    "finalExit": 0,
+    "log": "logs/billable-theme-ui.e2e.txt",
+    "id": "R11-25",
+    "procedure": "node --test products/billable/tests/theme-ui.e2e.cjs",
+    "expected": "All assertions pass without failures, cancellations or skips",
+    "observed": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "classification": "approved",
+    "defectSeverity": "none in tested scenario"
+  },
+  {
+    "product": "billable",
+    "test": "workspace-scale.e2e.cjs",
+    "initialExit": 0,
+    "finalExit": 0,
+    "log": "logs/billable-workspace-scale.e2e.txt",
+    "id": "R11-26",
+    "procedure": "node --test products/billable/tests/workspace-scale.e2e.cjs",
+    "expected": "All assertions pass without failures, cancellations or skips",
+    "observed": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "classification": "approved",
+    "defectSeverity": "none in tested scenario"
+  }
+]

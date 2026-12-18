@@ -1,0 +1,11 @@
+{
+  "product": "billable",
+  "asarSha256": "F78A502F3E4B4BD355FC6ACF40220E1210031BFB24FCD09A6BD091129962A303",
+  "electron": "45.7.0",
+  "isolatedProfile": true,
+  "secure": true,
+  "nodeAccess": "undefined",
+  "indexedDB": true,
+  "heading": "Overview",
+  "url": "prisma-billable://app/"
+}

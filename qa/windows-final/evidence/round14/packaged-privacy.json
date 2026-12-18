@@ -1,0 +1,127 @@
+{
+  "scope": "Static ASAR patterns and packaged notice integrity; not a legal or exhaustive security audit",
+  "results": [
+    {
+      "product": "fieldops",
+      "asarSha256": "4f39aad80ed3f47ad42545ccc22a91a6b0af01d05b875c198d2da402ca306e27",
+      "files": 50,
+      "scannedTextFiles": 49,
+      "licenseChecks": [
+        {
+          "name": "LICENSE.electron.txt",
+          "sourceSha256": "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d",
+          "packagedSha256": "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d",
+          "match": true
+        },
+        {
+          "name": "LICENSES.chromium.html",
+          "sourceSha256": "438eec3367c72097014af514ec0b7ddb3c8cc0830f7f699ab396931ed96ee888",
+          "packagedSha256": "438eec3367c72097014af514ec0b7ddb3c8cc0830f7f699ab396931ed96ee888",
+          "match": true
+        },
+        {
+          "name": "LICENSE-NSIS.txt",
+          "sourceSha256": "388357c1215ff403c5ebde3a5ecd273e68f8b79a579996775245d1ee65442aba",
+          "packagedSha256": "388357c1215ff403c5ebde3a5ecd273e68f8b79a579996775245d1ee65442aba",
+          "match": true
+        },
+        {
+          "name": "THIRD-PARTY-NOTICES.txt",
+          "sourceSha256": "cded365d5d33be401dfb40830efb9b37648ed70f4d49ab160c3ac1d34dda6eb4",
+          "packagedSha256": "cded365d5d33be401dfb40830efb9b37648ed70f4d49ab160c3ac1d34dda6eb4",
+          "match": true
+        },
+        {
+          "name": "default_app.asar",
+          "sourceSha256": "eac55d6cfcf4eab7e31a45356567f549ef7eb669e3699226b48a8492ad34f510",
+          "packagedSha256": "eac55d6cfcf4eab7e31a45356567f549ef7eb669e3699226b48a8492ad34f510",
+          "match": true
+        }
+      ],
+      "secretPatternFindings": [],
+      "referencedHttpHosts": []
+    },
+    {
+      "product": "changeorder",
+      "asarSha256": "084e93e46c0ad48d8e19ec8b210b47ef0900dfe282b651635279d2494d74c5cd",
+      "files": 21,
+      "scannedTextFiles": 18,
+      "licenseChecks": [
+        {
+          "name": "LICENSE.electron.txt",
+          "sourceSha256": "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d",
+          "packagedSha256": "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d",
+          "match": true
+        },
+        {
+          "name": "LICENSES.chromium.html",
+          "sourceSha256": "438eec3367c72097014af514ec0b7ddb3c8cc0830f7f699ab396931ed96ee888",
+          "packagedSha256": "438eec3367c72097014af514ec0b7ddb3c8cc0830f7f699ab396931ed96ee888",
+          "match": true
+        },
+        {
+          "name": "LICENSE-NSIS.txt",
+          "sourceSha256": "388357c1215ff403c5ebde3a5ecd273e68f8b79a579996775245d1ee65442aba",
+          "packagedSha256": "388357c1215ff403c5ebde3a5ecd273e68f8b79a579996775245d1ee65442aba",
+          "match": true
+        },
+        {
+          "name": "THIRD-PARTY-NOTICES.txt",
+          "sourceSha256": "caa8351412e95ddc62e192aaa297d8107fbdd385c149f5a35c77efc91b7d04ca",
+          "packagedSha256": "caa8351412e95ddc62e192aaa297d8107fbdd385c149f5a35c77efc91b7d04ca",
+          "match": true
+        },
+        {
+          "name": "default_app.asar",
+          "sourceSha256": "eac55d6cfcf4eab7e31a45356567f549ef7eb669e3699226b48a8492ad34f510",
+          "packagedSha256": "eac55d6cfcf4eab7e31a45356567f549ef7eb669e3699226b48a8492ad34f510",
+          "match": true
+        }
+      ],
+      "secretPatternFindings": [],
+      "referencedHttpHosts": []
+    },
+    {
+      "product": "billable",
+      "asarSha256": "9a79eaa8be791b0895cb60b562ad0d92cef4c6e3057e1226d15a644b957d9c4b",
+      "files": 23,
+      "scannedTextFiles": 22,
+      "licenseChecks": [
+        {
+          "name": "LICENSE.electron.txt",
+          "sourceSha256": "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d",
+          "packagedSha256": "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d",
+          "match": true
+        },
+        {
+          "name": "LICENSES.chromium.html",
+          "sourceSha256": "438eec3367c72097014af514ec0b7ddb3c8cc0830f7f699ab396931ed96ee888",
+          "packagedSha256": "438eec3367c72097014af514ec0b7ddb3c8cc0830f7f699ab396931ed96ee888",
+          "match": true
+        },
+        {
+          "name": "LICENSE-NSIS.txt",
+          "sourceSha256": "388357c1215ff403c5ebde3a5ecd273e68f8b79a579996775245d1ee65442aba",
+          "packagedSha256": "388357c1215ff403c5ebde3a5ecd273e68f8b79a579996775245d1ee65442aba",
+          "match": true
+        },
+        {
+          "name": "THIRD-PARTY-NOTICES.txt",
+          "sourceSha256": "594ddcba9ad8e6b003a65a06d1091eebdaab869a54ef5557aec1d20abbf14c3e",
+          "packagedSha256": "594ddcba9ad8e6b003a65a06d1091eebdaab869a54ef5557aec1d20abbf14c3e",
+          "match": true
+        },
+        {
+          "name": "default_app.asar",
+          "sourceSha256": "eac55d6cfcf4eab7e31a45356567f549ef7eb669e3699226b48a8492ad34f510",
+          "packagedSha256": "eac55d6cfcf4eab7e31a45356567f549ef7eb669e3699226b48a8492ad34f510",
+          "match": true
+        }
+      ],
+      "secretPatternFindings": [],
+      "referencedHttpHosts": [
+        "www.w3.org"
+      ]
+    }
+  ]
+}

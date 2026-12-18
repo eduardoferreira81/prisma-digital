@@ -1,0 +1,31 @@
+{
+  "signtoolInPath": false,
+  "signatures": [
+    {
+      "product": "fieldops",
+      "status": "NotSigned"
+    },
+    {
+      "product": "changeorder",
+      "status": "NotSigned"
+    },
+    {
+      "product": "billable",
+      "status": "NotSigned"
+    }
+  ],
+  "stores": [
+    {
+      "codeSigningCertificates": 0,
+      "store": "Cert:\\CurrentUser\\My",
+      "withPrivateKey": 0,
+      "readable": true
+    },
+    {
+      "codeSigningCertificates": 0,
+      "store": "Cert:\\LocalMachine\\My",
+      "withPrivateKey": 0,
+      "readable": true
+    }
+  ]
+}

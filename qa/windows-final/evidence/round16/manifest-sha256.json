@@ -1,0 +1,46 @@
+[
+  {
+    "file": "billable-audit.json",
+    "sha256": "a948b1d51589fc904b346840d5b80ae70d6f056b5ab28c5404750118c5c6db65"
+  },
+  {
+    "file": "billable-tests.txt",
+    "sha256": "d7afd7d7bb2d28d284d5fd75326084abb882d573fcd3589e3a7fcaca9fcdb9d5"
+  },
+  {
+    "file": "changeorder-audit.json",
+    "sha256": "a948b1d51589fc904b346840d5b80ae70d6f056b5ab28c5404750118c5c6db65"
+  },
+  {
+    "file": "changeorder-tests.txt",
+    "sha256": "5cf3451138fd6b0f7d61333a06d044376293cfe0dea71c33eb1dbc72a0137871"
+  },
+  {
+    "file": "fieldops-audit.json",
+    "sha256": "a948b1d51589fc904b346840d5b80ae70d6f056b5ab28c5404750118c5c6db65"
+  },
+  {
+    "file": "fieldops-domain.txt",
+    "sha256": "2e5ced224a9b471c17478eb3f7bd7d2629bd2c1947ba5a46200fa91e57131df7"
+  },
+  {
+    "file": "fieldops-tests.txt",
+    "sha256": "012e08a5ee41edaf228f2cc26e936d92b55762f4b66fdc0d2e67c6f3029c7e89"
+  },
+  {
+    "file": "handbook-finance.txt",
+    "sha256": "e4464694aa045a2cc7da4058701a9fe3fa81bc41421c42e9210d5c8a96e78094"
+  },
+  {
+    "file": "handbook-tests.txt",
+    "sha256": "f4a76118ee6b42b56630842a0ca67c1c91d0be79df783bfb34454c81b1bef3f9"
+  },
+  {
+    "file": "release-integrity.json",
+    "sha256": "b6c0f2244cd718295e12c96ce1c88615bec6f1b2eae7826139ddeaaeee62ecbb"
+  },
+  {
+    "file": "remote-version-inventory.json",
+    "sha256": "e5200de60aca0d5c777e0d0752cfccac4aee862e2858f2ed78114eb3d1d4c92a"
+  }
+]

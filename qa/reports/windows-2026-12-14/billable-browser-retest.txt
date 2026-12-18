@@ -1,0 +1,76 @@
+TAP version 13
+# Chromium 159.0.4402.55 : local app journey, offline screen changes and backup verified; no remote requests.
+# Subtest: Billable real UI: demo, timer recovery, rate lock, bills, receipts, CSV, PDF and private backup
+ok 1 - Billable real UI: demo, timer recovery, rate lock, bills, receipts, CSV, PDF and private backup
+  ---
+  duration_ms: 12800.407
+  type: 'test'
+  ...
+# Long Chromium PDF: 5 pages, 140 source rows, repeated table headings verified.
+# Subtest: Billable report PDF: repeated headings, 140 rows, first and final data at large page count
+ok 2 - Billable report PDF: repeated headings, 140 rows, first and final data at large page count
+  ---
+  duration_ms: 4393.8969
+  type: 'test'
+  ...
+# Subtest: all twelve report selectors render with fictitious data; billing status is filterable
+ok 3 - all twelve report selectors render with fictitious data; billing status is filterable
+  ---
+  duration_ms: 4711.3016
+  type: 'test'
+  ...
+# Subtest: Calendar UI: new timed entry, focus/edit, drag, resize, locked records and narrow viewport
+ok 4 - Calendar UI: new timed entry, focus/edit, drag, resize, locked records and narrow viewport
+  ---
+  duration_ms: 7539.9357
+  type: 'test'
+  ...
+# Subtest: Screen matrix: six viewport/scale cases, all ten areas, no page overflow and intact financial cells
+ok 5 - Screen matrix: six viewport/scale cases, all ten areas, no page overflow and intact financial cells
+  ---
+  duration_ms: 14809.8637
+  type: 'test'
+  ...
+# Subtest: CSV wizard reviews mapped values, downloads rejections and imports one Clockify time transaction
+ok 6 - CSV wizard reviews mapped values, downloads rejections and imports one Clockify time transaction
+  ---
+  duration_ms: 6296.8405
+  type: 'test'
+  ...
+# Subtest: dashboard shows six first-fold indicators; issue-cohort, posting cash, and lifetime drilldowns reconcile separately
+ok 7 - dashboard shows six first-fold indicators; issue-cohort, posting cash, and lifetime drilldowns reconcile separately
+  ---
+  duration_ms: 5794.7575
+  type: 'test'
+  ...
+# Billable PDFs checked: 12 internal + 12 client + 1 empty. Client CSV checks included.
+# Subtest: twelve native-layout PDF templates and client copies: pagination, amounts, branding and isolation
+ok 8 - twelve native-layout PDF templates and client copies: pagination, amounts, branding and isolation
+  ---
+  duration_ms: 16419.9856
+  type: 'test'
+  ...
+# Subtest: Password backup UI creates a protected file, verifies it offline and restores only after a successful transaction
+ok 9 - Password backup UI creates a protected file, verifies it offline and restores only after a successful transaction
+  ---
+  duration_ms: 8068.6038
+  type: 'test'
+  ...
+# Chromium 159.0.4402.55: protected download and restore worked offline; incorrect password and simulated storage quota kept the prior revision.
+# {"engine":"159.0.4402.55","platform":"win32","architecture":"x64","records":100000,"generateMs":315,"validateAndSaveIndexedDbMs":2239,"reloadDiagramMs":3567,"openPaginatedTimeMs":825,"visibleRows":100}
+# Subtest: 100,000 synthetic rows: real Chromium saves, reloads, aggregates, paginates and preserves IDs
+ok 10 - 100,000 synthetic rows: real Chromium saves, reloads, aggregates, paginates and preserves IDs
+  ---
+  duration_ms: 10702.9514
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 99346.3954
+

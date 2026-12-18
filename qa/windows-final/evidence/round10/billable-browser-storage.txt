@@ -1,0 +1,17 @@
+✔ Billable backup binds format and preserves binary expense files byte-for-byte (63.2216ms)
+✔ Damaged, trailing, truncated and foreign backup files fail closed (8.6755ms)
+✔ Unsafe metadata, false file type, oversize file and formula cells are constrained (4.6862ms)
+✔ Ledger invariants reject duplicate allocations even inside a correctly checksummed backup (3.9255ms)
+✔ 100,000 time records match exactly across portable backup (6484.7506ms)
+ℹ node v24.22.0, win32/x64; 22989461 B; prepare 311 ms; serialize/hash 1934 ms; restore/validate 4065 ms
+✔ Chromium IndexedDB preserves optimistic revisions, receipt blobs and clean-profile restoration (4525.8472ms)
+ℹ Chromium 159.0.4402.55 / Node v24.22.0; injected IndexedDB quota failure preserves prior revision and bytes.
+✔ Restores a real .pbak produced by the frozen 0.1.0 authoring code (8.5327ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11546.6638

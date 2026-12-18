@@ -1,0 +1,17 @@
+[
+  {
+    "sha256": "ea279b0ece2d0bb374cc34092906418e04239306523c2f8f2e4b2e2a9bb821e3",
+    "authenticode": "NotSigned",
+    "product": "fieldops"
+  },
+  {
+    "sha256": "00bdfd159b4219321048ad918b4ec1b5605531677d880a49cf2f864c0903c20f",
+    "authenticode": "NotSigned",
+    "product": "changeorder"
+  },
+  {
+    "sha256": "9b41e134ff18787433dea2a8ab86b9d834db8215732409d0858e1118c0212230",
+    "authenticode": "NotSigned",
+    "product": "billable"
+  }
+]

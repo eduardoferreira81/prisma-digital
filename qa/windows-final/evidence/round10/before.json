@@ -1,0 +1,370 @@
+{
+  "axeVersion": "4.14.1",
+  "results": [
+    {
+      "product": "fieldops",
+      "view": "initial",
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "product": "fieldops",
+      "view": "▦ Overview",
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "product": "fieldops",
+      "view": "↗ Operational intelligence",
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": [
+            [
+              "button[data-id=\"capacity\"]"
+            ],
+            [
+              "button[data-id=\"conversion\"]"
+            ],
+            [
+              "button[data-id=\"returns\"]"
+            ],
+            [
+              "button[data-id=\"duration\"]"
+            ]
+          ]
+        }
+      ],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "product": "fieldops",
+      "view": "◌ Local alerts",
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "product": "fieldops",
+      "view": "◎ Requests",
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "product": "fieldops",
+      "view": "▤ Estimates",
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "product": "fieldops",
+      "view": "▣ Work orders",
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "product": "fieldops",
+      "view": "▥ Schedule & dispatch",
+      "violations": [
+        {
+          "id": "select-name",
+          "impact": "critical",
+          "nodes": [
+            [
+              "select[data-filter=\"calendar\"]"
+            ],
+            [
+              "select[data-filter=\"teamFilter\"]"
+            ],
+            [
+              "select[data-filter=\"jobFilter\"]"
+            ]
+          ]
+        }
+      ],
+      "incomplete": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "product": "fieldops",
+      "view": "◩ Capacity",
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "product": "fieldops",
+      "view": "◇ Team",
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "product": "fieldops",
+      "view": "◈ Customers & locations",
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "product": "fieldops",
+      "view": "◫ Assets",
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "product": "fieldops",
+      "view": "▧ Inventory",
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "product": "fieldops",
+      "view": "⊞ Purchasing",
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "product": "fieldops",
+      "view": "↻ Maintenance",
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "product": "fieldops",
+      "view": "◈ Service agreements",
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "product": "fieldops",
+      "view": "☑ Inspections",
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "product": "fieldops",
+      "view": "◉ Expenses",
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "product": "fieldops",
+      "view": "$ Billing & receipts",
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "product": "fieldops",
+      "view": "↗ Profitability",
+      "violations": [
+        {
+          "id": "select-name",
+          "impact": "critical",
+          "nodes": [
+            [
+              "select[data-filter=\"customerFilter\"]"
+            ],
+            [
+              "select[data-filter=\"locationFilter\"]"
+            ],
+            [
+              "select[data-filter=\"categoryFilter\"]"
+            ],
+            [
+              "select[data-filter=\"group\"]"
+            ]
+          ]
+        }
+      ],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "product": "fieldops",
+      "view": "▨ Reports",
+      "violations": [
+        {
+          "id": "select-name",
+          "impact": "critical",
+          "nodes": [
+            [
+              "select[data-filter=\"reportKey\"]"
+            ],
+            [
+              "select[data-filter=\"customerFilter\"]"
+            ],
+            [
+              "select[data-filter=\"locationFilter\"]"
+            ],
+            [
+              "select[data-filter=\"assetFilter\"]"
+            ],
+            [
+              "select[data-filter=\"teamFilter\"]"
+            ]
+          ]
+        }
+      ],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "product": "fieldops",
+      "view": "⚙ Settings & backup",
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "product": "changeorder",
+      "view": "initial",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "product": "changeorder",
+      "view": "Dashboard",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "product": "changeorder",
+      "view": "Change orders",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "product": "changeorder",
+      "view": "Customers",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "product": "changeorder",
+      "view": "Projects",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "product": "changeorder",
+      "view": "Reports",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "product": "changeorder",
+      "view": "Settings & backup",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "product": "billable",
+      "view": "initial",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "product": "billable",
+      "view": "Overview",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "product": "billable",
+      "view": "Time",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "product": "billable",
+      "view": "Calendar",
+      "violations": [],
+      "incomplete": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "product": "billable",
+      "view": "Clients",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "product": "billable",
+      "view": "Projects",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "product": "billable",
+      "view": "Billing",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "product": "billable",
+      "view": "Expenses",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "product": "billable",
+      "view": "Profitability",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "product": "billable",
+      "view": "Reports",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "product": "billable",
+      "view": "Settings & Backup",
+      "violations": [],
+      "incomplete": []
+    }
+  ]
+}

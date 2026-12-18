@@ -1,0 +1,11 @@
+{
+  "product": "changeorder",
+  "asarSha256": "D30C7835AC6F8F290CC7E4780A86F97F09A1FCBFA2948ED542072288AD69E70E",
+  "electron": "45.7.0",
+  "isolatedProfile": true,
+  "secure": true,
+  "nodeAccess": "undefined",
+  "indexedDB": true,
+  "heading": "Dashboard",
+  "url": "prisma://changeorder/"
+}

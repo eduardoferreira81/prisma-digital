@@ -1,0 +1,29 @@
+
+> prisma-fieldops-desktop@0.4.1 test
+> node --test ../tests/storage.test.mjs test/*.test.cjs
+
+✔ fresh, durable reopen, and separate live/demo workspaces (137.4823ms)
+✔ stale and concurrent writes rejected without overwriting committed file (34.5165ms)
+✔ bad schemas, duplicates, malformed IDs, orphan records, and unsafe keys rejected (4.4042ms)
+✔ valid attachment and SHA; invalid format/hash/owner/path/oversize are blocked (9.3563ms)
+✔ plain and authenticated backup round-trip attachments and distinguish source mode (2813.8846ms)
+✔ modified, truncated, extended, wrong-product, or mode-flipped backup rejected (3081.5961ms)
+✔ backup preview does not mutate; restore is bound to fresh token and destination revision (69.438ms)
+✔ write interrupted before rename leaves previous data; retry succeeds and stale stages purge safely (50.1532ms)
+✔ bounded native file reads and staged writes do not follow selected symbolic links on Linux (9.8164ms)
+✔ packaged protocol serves exact bundled modules and rejects unknown origins, paths, and methods (85.1578ms)
+✔ 100,000 synthetic work orders with associations and 24 MiB attachments back up and restore intact (5636.4098ms)
+ℹ {"OS":"win32","arch":"x64","node":"v24.22.0","recordCount":100000,"attachmentMiB":24,"archiveBytes":54934021,"saveMs":984,"encryptBackupMs":2100,"decryptPreviewMs":1401,"restoreMs":901,"maxRssKiB":717192}
+✔ desktop bootstrap resolves Electron nativeImage for the tray icon (23.5117ms)
+✔ NSIS inputs and outputs are anchored to the desktop project root (2.2214ms)
+✔ guided installer uses existing current-user scope and offers opt-in launch (1.2644ms)
+✔ new QA profile cleanup cannot remove old workspace stages or installer stages (44.214ms)
+✔ refuses a profile alias or a workspace alias before opening storage (20.616ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12435.8412

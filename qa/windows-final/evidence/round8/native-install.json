@@ -1,0 +1,29 @@
+[
+  {
+    "steps": [
+      "Install 1 and installed hashes verified",
+      "Install 2 and installed hashes verified",
+      "Uninstall completed"
+    ],
+    "product": "fieldops",
+    "setupSha256": "EA279B0ECE2D0BB374CC34092906418E04239306523C2F8F2E4B2E2A9BB821E3"
+  },
+  {
+    "steps": [
+      "Install 1 and installed hashes verified",
+      "Install 2 and installed hashes verified",
+      "Uninstall completed"
+    ],
+    "product": "changeorder",
+    "setupSha256": "00BDFD159B4219321048AD918B4EC1B5605531677D880A49CF2F864C0903C20F"
+  },
+  {
+    "steps": [
+      "Install 1 and installed hashes verified",
+      "Install 2 and installed hashes verified",
+      "Uninstall completed"
+    ],
+    "product": "billable",
+    "setupSha256": "9B41E134FF18787433DEA2A8AB86B9D834DB8215732409D0858E1118C0212230"
+  }
+]

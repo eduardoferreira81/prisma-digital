@@ -1,0 +1,23 @@
+{
+  "chapters": 27,
+  "longParagraphs": 440,
+  "crossChapterExactRepeats": [],
+  "claimFlagsForReview": [
+    {
+      "chapter": "ch21.md",
+      "line": 20,
+      "text": "Juniper produced $3,200 in additional contribution while using 80 fewer field hours. Per field hour, the comparison is about $16.67 for Bay Street and $45.00 for Juniper. Those amounts are not billing rates or a guarantee that more Juniper work is available. They show what each account returned for each hour of field time, capacity Ben frequently runs out of. If his real bottleneck were office hours instead, he would measure the result per hour of office capacity, or show both and explain which sets the practical limit."
+    },
+    {
+      "chapter": "ch21.md",
+      "line": 32,
+      "text": "For a fictional follow-up quarter, hold the old volume, price, direct costs, and field hours constant for comparison. The $3,100 in Bay Street service costs included $1,300 tied to avoidable extra handling that Ben expects the new process to reduce by $900. There is no guarantee he can release the full $900; an actual time record will show whether tasks disappeared or merely moved. The recurring appointment window will also tie up capacity on some days. Juniper's existing work remains unchanged in the illustration."
+    },
+    {
+      "chapter": "ch21.md",
+      "line": 42,
+      "text": "A higher minimum is one option. Ben can also change what the service includes. He could price a recurring route that includes confirmed access and a completion packet, and spell out when a return visit falls outside the route. If Bay Street wants guaranteed urgent response during a particular window, he can price the reserved capacity explicitly. Bay Street doesn't have to resemble Juniper to be worth keeping. Ben does need to know which service he's selling and what other work the commitment might displace."
+    }
+  ],
+  "scope": "Internal exact normalized matches and selected English phrases only; human review required"
+}

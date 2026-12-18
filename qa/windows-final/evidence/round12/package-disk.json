@@ -1,0 +1,29 @@
+[
+  {
+    "product": "fieldops",
+    "setupSha256": "ee3a2df8dc4c7307c0960da7a47190c435db3417a4bf23db7a8d931f2730f8e9",
+    "installerBytes": 146386130,
+    "unpacked": {
+      "bytes": 325286790,
+      "files": 22
+    }
+  },
+  {
+    "product": "changeorder",
+    "setupSha256": "00bdfd159b4219321048ad918b4ec1b5605531677d880a49cf2f864c0903c20f",
+    "installerBytes": 108556760,
+    "unpacked": {
+      "bytes": 324975879,
+      "files": 22
+    }
+  },
+  {
+    "product": "billable",
+    "setupSha256": "37c5950480db9dc992ee4e8f0265824c40ad18f6f3f368fcf637d13879406f71",
+    "installerBytes": 108493432,
+    "unpacked": {
+      "bytes": 324913691,
+      "files": 22
+    }
+  }
+]

@@ -1,0 +1,12 @@
+✔ Dispatch calendar reassigns by keyboard, rejects a conflicting drop, moves by time and reopens (5239.7527ms)
+✔ weekly professional matrix navigates dates and confirms cross-row drag before writing (5026.2925ms)
+✔ dense dispatch exposes all appointments and professionals across keyboard-accessible pages (5416.6579ms)
+ℹ {"professionals":87,"collidingVisits":203,"weeklyPages":8,"throughAllViewsMs":2704,"viewport":[1366,768]}
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16571.0099

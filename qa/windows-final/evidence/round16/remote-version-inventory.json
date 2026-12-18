@@ -1,0 +1,308 @@
+{
+  "scope": "Fetched origin refs; refs can include aliases",
+  "records": [
+    {
+      "ref": "origin/archive/billable-source-candidates",
+      "commit": "c72ca3bcb5c96f4ff17a950b100d692bd3c5fbb5",
+      "apps": {
+        "fieldops": "0.4.1",
+        "changeorder": "1.1.1",
+        "billable": "0.3.0"
+      },
+      "handbook": [
+        "0.1.0",
+        "0.2.0",
+        "0.3.0",
+        "0.4.0",
+        "0.4.1"
+      ],
+      "maker": [
+        "1.0"
+      ]
+    },
+    {
+      "ref": "origin/archive/handbook-review-010",
+      "commit": "1fe855bd649a5a34442be1594944df9ea7cd8131",
+      "apps": {
+        "fieldops": "0.4.1",
+        "changeorder": "1.1.1",
+        "billable": "0.3.0"
+      },
+      "handbook": [
+        "0.1.0",
+        "0.2.0",
+        "0.3.0",
+        "0.4.0",
+        "0.4.1"
+      ],
+      "maker": [
+        "1.0"
+      ]
+    },
+    {
+      "ref": "origin/docs/historical-billable-source-index",
+      "commit": "3ccba73915bdc989150a67aae37f2d74aed49b85",
+      "apps": {
+        "fieldops": "0.4.1",
+        "changeorder": "1.1.1",
+        "billable": "0.3.0"
+      },
+      "handbook": [
+        "0.1.0",
+        "0.2.0",
+        "0.3.0",
+        "0.4.0",
+        "0.4.1"
+      ],
+      "maker": [
+        "1.0"
+      ]
+    },
+    {
+      "ref": "origin/docs/verified-historical-source-archives",
+      "commit": "62c88214c5b0a582342ea2f612efbc015735647e",
+      "apps": {
+        "fieldops": "0.4.1",
+        "changeorder": "1.1.1",
+        "billable": "0.3.0"
+      },
+      "handbook": [
+        "0.1.0",
+        "0.2.0",
+        "0.3.0",
+        "0.4.0",
+        "0.4.1"
+      ],
+      "maker": [
+        "1.0"
+      ]
+    },
+    {
+      "ref": "origin/main",
+      "commit": "7951749d5d047f103e60aa2e73c28080eeef80bc",
+      "apps": {
+        "fieldops": "0.4.1",
+        "changeorder": "1.1.1",
+        "billable": "0.3.0"
+      },
+      "handbook": [
+        "0.1.0",
+        "0.2.0",
+        "0.3.0",
+        "0.4.0",
+        "0.4.1"
+      ],
+      "maker": [
+        "1.0"
+      ]
+    },
+    {
+      "ref": "origin/prisma/handbook-historical-artifacts",
+      "commit": "8f4d865ac778ce677f34d1efc10fb1bfb0240404",
+      "apps": {
+        "fieldops": "0.4.1",
+        "changeorder": "1.1.1",
+        "billable": "0.3.0"
+      },
+      "handbook": [
+        "0.2.0",
+        "0.3.0",
+        "0.4.0",
+        "0.4.1"
+      ],
+      "maker": [
+        "1.0"
+      ]
+    },
+    {
+      "ref": "origin/prisma/handbook-intake-041",
+      "commit": "036a0ef69e8ca9656babcbf7906760bfe609f804",
+      "apps": {
+        "fieldops": "0.4.1",
+        "changeorder": "1.1.1",
+        "billable": "0.3.0"
+      },
+      "handbook": [
+        "0.4.1"
+      ],
+      "maker": [
+        "1.0"
+      ]
+    },
+    {
+      "ref": "origin/prisma/portfolio-intake",
+      "commit": "40cde4dbeca1561520925e9637cb02fc1928a285",
+      "apps": {
+        "fieldops": "0.4.1",
+        "changeorder": "1.1.1",
+        "billable": "0.3.0"
+      },
+      "handbook": [],
+      "maker": [
+        "1.0"
+      ]
+    },
+    {
+      "ref": "origin/qa/fieldops-windows-round-3",
+      "commit": "ef753504e108306f333a2afa8951b53478540f39",
+      "apps": {
+        "fieldops": "0.4.1",
+        "changeorder": "1.1.1",
+        "billable": "0.3.0"
+      },
+      "handbook": [
+        "0.2.0",
+        "0.3.0",
+        "0.4.0",
+        "0.4.1"
+      ],
+      "maker": [
+        "1.0"
+      ]
+    },
+    {
+      "ref": "origin/qa/final-windows-release-gate",
+      "commit": "fc51b71531b5cd73d94652626dc75b92c4506c85",
+      "apps": {
+        "fieldops": "0.4.1",
+        "changeorder": "1.1.1",
+        "billable": "0.3.0"
+      },
+      "handbook": [
+        "0.2.0",
+        "0.3.0",
+        "0.4.0",
+        "0.4.1"
+      ],
+      "maker": [
+        "1.0"
+      ]
+    },
+    {
+      "ref": "origin/qa/first-release-closure",
+      "commit": "5349250d69d6481e93fae6c0823e6732ab69c39e",
+      "apps": {
+        "fieldops": "0.4.1",
+        "changeorder": "1.1.1",
+        "billable": "0.3.0"
+      },
+      "handbook": [
+        "0.2.0",
+        "0.3.0",
+        "0.4.0",
+        "0.4.1"
+      ],
+      "maker": [
+        "1.0"
+      ]
+    },
+    {
+      "ref": "origin/qa/master-portfolio-2026-12-16",
+      "commit": "7c88710408ce929a036af92fa9cbdbb6a47669e6",
+      "apps": {
+        "fieldops": "0.4.1",
+        "changeorder": "1.1.1",
+        "billable": "0.3.0"
+      },
+      "handbook": [
+        "0.2.0",
+        "0.3.0",
+        "0.4.0",
+        "0.4.1"
+      ],
+      "maker": [
+        "1.0"
+      ]
+    },
+    {
+      "ref": "origin/qa/src01-crlf",
+      "commit": "c21e1ffdeca2912f671341e54a168bb4da4c90ef",
+      "apps": {
+        "fieldops": "0.4.1",
+        "changeorder": "1.1.1",
+        "billable": "0.3.0"
+      },
+      "handbook": [
+        "0.2.0",
+        "0.3.0",
+        "0.4.0",
+        "0.4.1"
+      ],
+      "maker": [
+        "1.0"
+      ]
+    },
+    {
+      "ref": "origin/qa/windows-findings-remediation",
+      "commit": "f49c4778dc36800e5a2efd252226ac2c11492510",
+      "apps": {
+        "fieldops": "0.4.1",
+        "changeorder": "1.1.1",
+        "billable": "0.3.0"
+      },
+      "handbook": [
+        "0.2.0",
+        "0.3.0",
+        "0.4.0",
+        "0.4.1"
+      ],
+      "maker": [
+        "1.0"
+      ]
+    },
+    {
+      "ref": "origin/qa/windows-homologation-round-2",
+      "commit": "b174796ef2fa4e5930633b65959017bc7dbf2684",
+      "apps": {
+        "fieldops": "0.4.1",
+        "changeorder": "1.1.1",
+        "billable": "0.3.0"
+      },
+      "handbook": [
+        "0.2.0",
+        "0.3.0",
+        "0.4.0",
+        "0.4.1"
+      ],
+      "maker": [
+        "1.0"
+      ]
+    },
+    {
+      "ref": "origin/qa/windows-installer-path-fix",
+      "commit": "a5ccc6f9562c0789ef3121e89cc542d1134fe23a",
+      "apps": {
+        "fieldops": "0.4.1",
+        "changeorder": "1.1.1",
+        "billable": "0.3.0"
+      },
+      "handbook": [
+        "0.2.0",
+        "0.3.0",
+        "0.4.0",
+        "0.4.1"
+      ],
+      "maker": [
+        "1.0"
+      ]
+    },
+    {
+      "ref": "origin/qa/windows-release-candidates",
+      "commit": "9e1acc28415ad8db5afe0f0c5d910a3b6268add6",
+      "apps": {
+        "fieldops": "0.4.1",
+        "changeorder": "1.1.1",
+        "billable": "0.3.0"
+      },
+      "handbook": [
+        "0.2.0",
+        "0.3.0",
+        "0.4.0",
+        "0.4.1"
+      ],
+      "maker": [
+        "1.0"
+      ]
+    }
+  ]
+}

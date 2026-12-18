@@ -1,0 +1,10 @@
+[
+  {
+    "file": "release-page.json",
+    "sha256": "7447b8908588adf49164e0fbf42a7ac117d4284cc4111e7d15b4639ad80c9106"
+  },
+  {
+    "file": "remote-version-inventory.json",
+    "sha256": "e5200de60aca0d5c777e0d0752cfccac4aee862e2858f2ed78114eb3d1d4c92a"
+  }
+]

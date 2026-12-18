@@ -1,0 +1,77 @@
+{
+  "scope": "Integrity only; excludes legal, commercial and runtime approval",
+  "checks": [
+    {
+      "check": "maker-candidate",
+      "exitCode": 0,
+      "status": "pass"
+    },
+    {
+      "check": "frozen-assets",
+      "exitCode": 0,
+      "status": "pass"
+    },
+    {
+      "check": "evidence-round10",
+      "exitCode": 0,
+      "status": "pass"
+    },
+    {
+      "check": "evidence-round11",
+      "exitCode": 0,
+      "status": "pass"
+    },
+    {
+      "check": "evidence-round12",
+      "exitCode": 0,
+      "status": "pass"
+    },
+    {
+      "check": "evidence-round13",
+      "exitCode": 0,
+      "status": "pass"
+    },
+    {
+      "check": "evidence-round14",
+      "exitCode": 0,
+      "status": "pass"
+    },
+    {
+      "check": "evidence-round15",
+      "exitCode": 0,
+      "status": "pass"
+    },
+    {
+      "check": "evidence-round7",
+      "exitCode": 0,
+      "status": "pass"
+    },
+    {
+      "check": "evidence-round8",
+      "exitCode": 0,
+      "status": "pass"
+    },
+    {
+      "check": "evidence-round9",
+      "exitCode": 0,
+      "status": "pass"
+    }
+  ],
+  "setups": [
+    {
+      "product": "fieldops",
+      "sha256": "ee3a2df8dc4c7307c0960da7a47190c435db3417a4bf23db7a8d931f2730f8e9",
+      "status": "pass"
+    },
+    {
+      "product": "changeorder",
+      "sha256": "00bdfd159b4219321048ad918b4ec1b5605531677d880a49cf2f864c0903c20f",
+      "status": "pass"
+    },
+    {
+      "product": "billable",
+      "sha256": "37c5950480db9dc992ee4e8f0265824c40ad18f6f3f368fcf637d13879406f71",
+      "status": "pass"
+    }
+  ]
+}

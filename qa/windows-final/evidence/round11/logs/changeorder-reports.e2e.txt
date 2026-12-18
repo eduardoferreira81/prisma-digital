@@ -1,0 +1,18 @@
+PDF verified: Change Order Report
+PDF verified: Project Summary
+PDF verified: Approved Extras
+PDF verified: Unbilled Services
+PDF verified: Financial Summary
+PDF verified: Customer History
+60 stored Blob photographs: 12 selectively loaded and printed across multiple pages.
+Company branding, logo removal, scoped photo selection and two embedded PDF images verified.
+Native print control, 96-row report (9 pages), repeated headings, filters, HTML escaping and 360px layout verified. Browser 159.0.4402.55
+✔ products\changeorder\tests\reports.e2e.cjs (12026.0229ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12044.1183

@@ -1,0 +1,11 @@
+{
+  "product": "fieldops",
+  "asarSha256": "4F39AAD80ED3F47AD42545CCC22A91A6B0AF01D05B875C198D2DA402CA306E27",
+  "electron": "45.8.1",
+  "isolatedProfile": true,
+  "secure": true,
+  "nodeAccess": "undefined",
+  "indexedDB": true,
+  "heading": "Dispatch overview",
+  "url": "prisma-fieldops://app/"
+}

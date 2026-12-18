@@ -1,0 +1,11 @@
+✔ FieldOps estimate matches independent tax allocation across 100 scenarios (7.3899ms)
+✔ ChangeOrder markup, margin, ledger and realized result match references (4.6982ms)
+✔ Billable time rounding and quotes match independent reference amounts (1.734ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 374.1103

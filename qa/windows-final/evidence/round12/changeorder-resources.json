@@ -1,0 +1,119 @@
+{
+  "product": "changeorder",
+  "electron": "45.8.1",
+  "asarSha256": "084e93e46c0ad48d8e19ec8b210b47ef0900dfe282b651635279d2494d74c5cd",
+  "startupMs": 1439,
+  "workload": {
+    "iterations": 40,
+    "records": 4,
+    "revision": 40,
+    "elapsedMs": 306
+  },
+  "peak": {
+    "cpuPercent": 32.8582319427708,
+    "workingSetKiB": 480148,
+    "processes": 4
+  },
+  "profileDisk": {
+    "bytes": 7657627,
+    "files": 68
+  },
+  "samples": [
+    {
+      "ms": 295,
+      "cpuPercent": 0,
+      "workingSetKiB": 192540,
+      "processes": 2
+    },
+    {
+      "ms": 403,
+      "cpuPercent": 32.8582319427708,
+      "workingSetKiB": 206336,
+      "processes": 2
+    },
+    {
+      "ms": 509,
+      "cpuPercent": 12.538424604812416,
+      "workingSetKiB": 308460,
+      "processes": 3
+    },
+    {
+      "ms": 622,
+      "cpuPercent": 12.59317570837064,
+      "workingSetKiB": 410000,
+      "processes": 4
+    },
+    {
+      "ms": 729,
+      "cpuPercent": 18.986151748724673,
+      "workingSetKiB": 429464,
+      "processes": 4
+    },
+    {
+      "ms": 841,
+      "cpuPercent": 8.378048127060042,
+      "workingSetKiB": 430036,
+      "processes": 4
+    },
+    {
+      "ms": 950,
+      "cpuPercent": 8.388214350870813,
+      "workingSetKiB": 430480,
+      "processes": 4
+    },
+    {
+      "ms": 1061,
+      "cpuPercent": 8.371793544720997,
+      "workingSetKiB": 430484,
+      "processes": 4
+    },
+    {
+      "ms": 1168,
+      "cpuPercent": 8.394057345976432,
+      "workingSetKiB": 431016,
+      "processes": 4
+    },
+    {
+      "ms": 1279,
+      "cpuPercent": 8.319859526803478,
+      "workingSetKiB": 431020,
+      "processes": 4
+    },
+    {
+      "ms": 1387,
+      "cpuPercent": 8.292638263300445,
+      "workingSetKiB": 431296,
+      "processes": 4
+    },
+    {
+      "ms": 1439,
+      "cpuPercent": 8.46954419009712,
+      "workingSetKiB": 431824,
+      "processes": 4
+    },
+    {
+      "ms": 1496,
+      "cpuPercent": 20.76179572631385,
+      "workingSetKiB": 454920,
+      "processes": 4
+    },
+    {
+      "ms": 1606,
+      "cpuPercent": 22.06715294685879,
+      "workingSetKiB": 462728,
+      "processes": 4
+    },
+    {
+      "ms": 1718,
+      "cpuPercent": 22.48394817665254,
+      "workingSetKiB": 479496,
+      "processes": 4
+    },
+    {
+      "ms": 1748,
+      "cpuPercent": 19.93538499345575,
+      "workingSetKiB": 480148,
+      "processes": 4
+    }
+  ]
+}

@@ -1,0 +1,1363 @@
+{
+  "source_commit": "cd4862141f2fd37cea56437894bfe4c7df807241",
+  "note": "Six manifest entries match bytes at nested Release 0.4.1 paths; this normalizes known relocated assets in the working-copy audit.",
+  "entries": [
+    {
+      "Manifest": "shared\\prisma-core\\i18n\\SHA256SUMS.txt",
+      "File": "i18n.mjs",
+      "Status": "MATCH",
+      "Expected": "a993452f7c3e0b67d5232f663011f82443020b68229e7b8bec77168f5bd0fa9a",
+      "Actual": "a993452f7c3e0b67d5232f663011f82443020b68229e7b8bec77168f5bd0fa9a"
+    },
+    {
+      "Manifest": "shared\\prisma-core\\i18n\\SHA256SUMS.txt",
+      "File": "example-catalogs.mjs",
+      "Status": "MATCH",
+      "Expected": "348662f48e2a8f79fab268503daef11ec3d5d1ef46ea6834a7a25bc95c835a28",
+      "Actual": "348662f48e2a8f79fab268503daef11ec3d5d1ef46ea6834a7a25bc95c835a28"
+    },
+    {
+      "Manifest": "shared\\prisma-core\\i18n\\SHA256SUMS.txt",
+      "File": "i18n.test.mjs",
+      "Status": "MATCH",
+      "Expected": "898211aa06f1e26f6fecea585ee235e7b69e4bbfb64ac028e461749a9bdfc665",
+      "Actual": "898211aa06f1e26f6fecea585ee235e7b69e4bbfb64ac028e461749a9bdfc665"
+    },
+    {
+      "Manifest": "shared\\prisma-core\\i18n\\SHA256SUMS.txt",
+      "File": "README.md",
+      "Status": "MATCH",
+      "Expected": "97bff15ca626cd8893237a188be9c524a5c60c01753977e7a55f7b4df9c38fbd",
+      "Actual": "97bff15ca626cd8893237a188be9c524a5c60c01753977e7a55f7b4df9c38fbd"
+    },
+    {
+      "Manifest": "shared\\prisma-core\\i18n\\SHA256SUMS.txt",
+      "File": "QA-Node24-Linux.txt",
+      "Status": "MATCH",
+      "Expected": "ad2f02c722dc49244940d774f0f2e3ab13a5adbf23c481895d4defc17538fe8c",
+      "Actual": "ad2f02c722dc49244940d774f0f2e3ab13a5adbf23c481895d4defc17538fe8c"
+    },
+    {
+      "Manifest": "products\\profit-handbook\\Worksheets\\SHA256SUMS.txt",
+      "File": "Prisma-Contractor-Toolkit-Clean.xlsx",
+      "Status": "RELOCATED_MATCH",
+      "Expected": "7a26af365e68fa9054db20378d01046979a05064036fb1816e22618cd3999e4d",
+      "Actual": "7a26af365e68fa9054db20378d01046979a05064036fb1816e22618cd3999e4d",
+      "FoundAt": "products\\profit-handbook\\Releases\\0.4.1\\Prisma-Contractor-Toolkit-Clean.xlsx"
+    },
+    {
+      "Manifest": "products\\profit-handbook\\Worksheets\\SHA256SUMS.txt",
+      "File": "Prisma-Contractor-Toolkit-Demo.xlsx",
+      "Status": "RELOCATED_MATCH",
+      "Expected": "67e54602425b734187e3b7a8843c7c0fea08367603afe12e909050b0dd9aece6",
+      "Actual": "67e54602425b734187e3b7a8843c7c0fea08367603afe12e909050b0dd9aece6",
+      "FoundAt": "products\\profit-handbook\\Releases\\0.4.1\\Prisma-Contractor-Toolkit-Demo.xlsx"
+    },
+    {
+      "Manifest": "products\\profit-handbook\\Releases\\SHA256-Release-Candidate-0.4.1.txt",
+      "File": "The-Small-Contractors-Profit-Handbook-Release-Candidate-0.4.1.pdf",
+      "Status": "RELOCATED_MATCH",
+      "Expected": "e12b78cdb4059ec0f5a253e31cf6056b4f757a2f2a23d7b897beeb1f2f104b5d",
+      "Actual": "e12b78cdb4059ec0f5a253e31cf6056b4f757a2f2a23d7b897beeb1f2f104b5d",
+      "FoundAt": "products\\profit-handbook\\Releases\\0.4.1\\The-Small-Contractors-Profit-Handbook-Release-Candidate-0.4.1.pdf"
+    },
+    {
+      "Manifest": "products\\profit-handbook\\Releases\\SHA256-Release-Candidate-0.4.1.txt",
+      "File": "The-Small-Contractors-Profit-Handbook-Release-Candidate-0.4.1.epub",
+      "Status": "RELOCATED_MATCH",
+      "Expected": "7253d062f4d5114a16b40aacc9fd8de2df47ebfb06f7dcbc822090f9d6b6c346",
+      "Actual": "7253d062f4d5114a16b40aacc9fd8de2df47ebfb06f7dcbc822090f9d6b6c346",
+      "FoundAt": "products\\profit-handbook\\Releases\\0.4.1\\The-Small-Contractors-Profit-Handbook-Release-Candidate-0.4.1.epub"
+    },
+    {
+      "Manifest": "products\\profit-handbook\\Releases\\SHA256-Release-Candidate-0.4.1.txt",
+      "File": "Prisma-Contractor-Toolkit-Clean.xlsx",
+      "Status": "RELOCATED_MATCH",
+      "Expected": "7a26af365e68fa9054db20378d01046979a05064036fb1816e22618cd3999e4d",
+      "Actual": "7a26af365e68fa9054db20378d01046979a05064036fb1816e22618cd3999e4d",
+      "FoundAt": "products\\profit-handbook\\Releases\\0.4.1\\Prisma-Contractor-Toolkit-Clean.xlsx"
+    },
+    {
+      "Manifest": "products\\profit-handbook\\Releases\\SHA256-Release-Candidate-0.4.1.txt",
+      "File": "Prisma-Contractor-Toolkit-Demo.xlsx",
+      "Status": "RELOCATED_MATCH",
+      "Expected": "67e54602425b734187e3b7a8843c7c0fea08367603afe12e909050b0dd9aece6",
+      "Actual": "67e54602425b734187e3b7a8843c7c0fea08367603afe12e909050b0dd9aece6",
+      "FoundAt": "products\\profit-handbook\\Releases\\0.4.1\\Prisma-Contractor-Toolkit-Demo.xlsx"
+    },
+    {
+      "Manifest": "products\\profit-handbook\\Releases\\SHA256-Release-Candidate-0.4.1.txt",
+      "File": "Handbook-Reading-Sample-PRIVATE.pdf",
+      "Status": "MISSING",
+      "Expected": "ac78194ce15984697f6fa13967a309e42e4626c832a6e91e27c2e179c6bf8b74",
+      "Actual": null
+    },
+    {
+      "Manifest": "products\\profit-handbook\\Releases\\SHA256-Release-Candidate-0.4.1.txt",
+      "File": "Prisma-Handbook-RC-0.4.1-Audit.zip",
+      "Status": "MISSING",
+      "Expected": "c18ef8f598fb913aec6404058ea872d6f576c3020b309ec80162c53de5c1d8cb",
+      "Actual": null
+    },
+    {
+      "Manifest": "products\\profit-handbook\\Releases\\SHA256-Release-Candidate-0.4.1.txt",
+      "File": "Prisma-Handbook-RC-0.4.1-Legal-Addendum.zip",
+      "Status": "MISSING",
+      "Expected": "94f8c0b51674f8eabffba7fe51bc66b2c2bd8748650399c86b71eade6167b21d",
+      "Actual": null
+    },
+    {
+      "Manifest": "products\\profit-handbook\\Releases\\0.4.1\\SHA256SUMS.txt",
+      "File": "The-Small-Contractors-Profit-Handbook-Release-Candidate-0.4.1.pdf",
+      "Status": "MATCH",
+      "Expected": "e12b78cdb4059ec0f5a253e31cf6056b4f757a2f2a23d7b897beeb1f2f104b5d",
+      "Actual": "e12b78cdb4059ec0f5a253e31cf6056b4f757a2f2a23d7b897beeb1f2f104b5d"
+    },
+    {
+      "Manifest": "products\\profit-handbook\\Releases\\0.4.1\\SHA256SUMS.txt",
+      "File": "The-Small-Contractors-Profit-Handbook-Release-Candidate-0.4.1.epub",
+      "Status": "MATCH",
+      "Expected": "7253d062f4d5114a16b40aacc9fd8de2df47ebfb06f7dcbc822090f9d6b6c346",
+      "Actual": "7253d062f4d5114a16b40aacc9fd8de2df47ebfb06f7dcbc822090f9d6b6c346"
+    },
+    {
+      "Manifest": "products\\profit-handbook\\Releases\\0.4.1\\SHA256SUMS.txt",
+      "File": "Prisma-Contractor-Toolkit-Clean.xlsx",
+      "Status": "MATCH",
+      "Expected": "7a26af365e68fa9054db20378d01046979a05064036fb1816e22618cd3999e4d",
+      "Actual": "7a26af365e68fa9054db20378d01046979a05064036fb1816e22618cd3999e4d"
+    },
+    {
+      "Manifest": "products\\profit-handbook\\Releases\\0.4.1\\SHA256SUMS.txt",
+      "File": "Prisma-Contractor-Toolkit-Demo.xlsx",
+      "Status": "MATCH",
+      "Expected": "67e54602425b734187e3b7a8843c7c0fea08367603afe12e909050b0dd9aece6",
+      "Actual": "67e54602425b734187e3b7a8843c7c0fea08367603afe12e909050b0dd9aece6"
+    },
+    {
+      "Manifest": "products\\profit-handbook\\Releases\\0.4.0\\SHA256SUMS.txt",
+      "File": "The-Small-Contractors-Profit-Handbook-Editorial-Review-0.4.0.epub",
+      "Status": "MATCH",
+      "Expected": "efe572571b66e745cab6a52b74b03345fdf36854ac54611f6761604773f56155",
+      "Actual": "efe572571b66e745cab6a52b74b03345fdf36854ac54611f6761604773f56155"
+    },
+    {
+      "Manifest": "products\\profit-handbook\\Releases\\0.4.0\\SHA256SUMS.txt",
+      "File": "The-Small-Contractors-Profit-Handbook-Editorial-Review-0.4.0.pdf",
+      "Status": "MATCH",
+      "Expected": "b10e859414c858c8c7d3a175f3caf2c464c2bbcccf2e3abdc50e77629456ed13",
+      "Actual": "b10e859414c858c8c7d3a175f3caf2c464c2bbcccf2e3abdc50e77629456ed13"
+    },
+    {
+      "Manifest": "products\\profit-handbook\\Releases\\0.4.0\\SHA256SUMS.txt",
+      "File": "Prisma-Contractor-Toolkit-Clean.xlsx",
+      "Status": "MATCH",
+      "Expected": "a2590122f56f075af45d82d330a0d34e9b661d405ac5fd73681334c1e1ca140a",
+      "Actual": "a2590122f56f075af45d82d330a0d34e9b661d405ac5fd73681334c1e1ca140a"
+    },
+    {
+      "Manifest": "products\\profit-handbook\\Releases\\0.4.0\\SHA256SUMS.txt",
+      "File": "Prisma-Contractor-Toolkit-Demo.xlsx",
+      "Status": "MATCH",
+      "Expected": "ec56ccd039ead2013c28bdb2fa1478ec8eff8a3a1450d1b3631b64a44ab01563",
+      "Actual": "ec56ccd039ead2013c28bdb2fa1478ec8eff8a3a1450d1b3631b64a44ab01563"
+    },
+    {
+      "Manifest": "products\\profit-handbook\\Releases\\0.3.0\\SHA256SUMS.txt",
+      "File": "The-Small-Contractors-Profit-Handbook-Editorial-Review-0.3.0.epub",
+      "Status": "MATCH",
+      "Expected": "b68db7854e1f8caa564ae3678421888df4e265bf27707d63506b624bf2cbe36f",
+      "Actual": "b68db7854e1f8caa564ae3678421888df4e265bf27707d63506b624bf2cbe36f"
+    },
+    {
+      "Manifest": "products\\profit-handbook\\Releases\\0.3.0\\SHA256SUMS.txt",
+      "File": "The-Small-Contractors-Profit-Handbook-Editorial-Review-0.3.0.pdf",
+      "Status": "MATCH",
+      "Expected": "a10775fd865c0f37b07e2fde97dba6cb6079ec22c27d5a63a8e9d9cd43e020c2",
+      "Actual": "a10775fd865c0f37b07e2fde97dba6cb6079ec22c27d5a63a8e9d9cd43e020c2"
+    },
+    {
+      "Manifest": "products\\profit-handbook\\Releases\\0.3.0\\SHA256SUMS.txt",
+      "File": "Prisma-Contractor-Toolkit-Clean.xlsx",
+      "Status": "MATCH",
+      "Expected": "11709528e6fbb6ed2480f2d39c578f83aaf0d1b0b6baca441a2cc0e518c4f38e",
+      "Actual": "11709528e6fbb6ed2480f2d39c578f83aaf0d1b0b6baca441a2cc0e518c4f38e"
+    },
+    {
+      "Manifest": "products\\profit-handbook\\Releases\\0.3.0\\SHA256SUMS.txt",
+      "File": "Prisma-Contractor-Toolkit-Demo.xlsx",
+      "Status": "MATCH",
+      "Expected": "dd4b3e86c2998c8351b967bcd9d0bfe53ffce03d81deae9a4c8b4d68fc278c4b",
+      "Actual": "dd4b3e86c2998c8351b967bcd9d0bfe53ffce03d81deae9a4c8b4d68fc278c4b"
+    },
+    {
+      "Manifest": "products\\profit-handbook\\Releases\\0.2.0\\SHA256SUMS.txt",
+      "File": "The-Small-Contractors-Profit-Handbook-Editorial-Review-0.2.0.epub",
+      "Status": "MATCH",
+      "Expected": "afc7b2506fd6ff8728d646322ee17d9334a04c65cbf7d6bfd4a003178befe22a",
+      "Actual": "afc7b2506fd6ff8728d646322ee17d9334a04c65cbf7d6bfd4a003178befe22a"
+    },
+    {
+      "Manifest": "products\\profit-handbook\\Releases\\0.2.0\\SHA256SUMS.txt",
+      "File": "The-Small-Contractors-Profit-Handbook-Editorial-Review-0.2.0.pdf",
+      "Status": "MATCH",
+      "Expected": "06083f25d047e8f83e7ffba29460bc3eff06847ac75d4b8cd12f7a7ba4aa466f",
+      "Actual": "06083f25d047e8f83e7ffba29460bc3eff06847ac75d4b8cd12f7a7ba4aa466f"
+    },
+    {
+      "Manifest": "products\\profit-handbook\\Releases\\0.2.0\\SHA256SUMS.txt",
+      "File": "Prisma-Contractor-Toolkit-Clean.xlsx",
+      "Status": "MATCH",
+      "Expected": "a5758e025ac6261895718aa87fcffa33a0f155711936eb4b6f8bc5b278a65883",
+      "Actual": "a5758e025ac6261895718aa87fcffa33a0f155711936eb4b6f8bc5b278a65883"
+    },
+    {
+      "Manifest": "products\\profit-handbook\\Releases\\0.2.0\\SHA256SUMS.txt",
+      "File": "Prisma-Contractor-Toolkit-Demo.xlsx",
+      "Status": "MATCH",
+      "Expected": "b2b8949961bc0ea758a68cee624058b27ae340d46b6bd2b8bc55b822b991b36c",
+      "Actual": "b2b8949961bc0ea758a68cee624058b27ae340d46b6bd2b8bc55b822b991b36c"
+    },
+    {
+      "Manifest": "products\\maker-profit-kit\\releases\\1.0\\SHA256SUMS.txt",
+      "File": "Prisma-Maker-Profit-Kit.xlsx",
+      "Status": "MATCH",
+      "Expected": "2a5ab8a6e14c48618dffb9a79ac66e48b6554cb4d411078f53b6b1038f6c65de",
+      "Actual": "2a5ab8a6e14c48618dffb9a79ac66e48b6554cb4d411078f53b6b1038f6c65de"
+    },
+    {
+      "Manifest": "products\\maker-profit-kit\\releases\\1.0\\SHA256SUMS.txt",
+      "File": "Prisma-Maker-Profit-Kit-Demo.xlsx",
+      "Status": "MATCH",
+      "Expected": "bcf190f15c9de709528f0ba415ed7b23ddd497bedcfebb48b2254a74e4efa7cb",
+      "Actual": "bcf190f15c9de709528f0ba415ed7b23ddd497bedcfebb48b2254a74e4efa7cb"
+    },
+    {
+      "Manifest": "products\\maker-profit-kit\\releases\\1.0\\SHA256SUMS.txt",
+      "File": "Prisma-Pricing-and-Break-Even.xlsx",
+      "Status": "MATCH",
+      "Expected": "59a76f832a57c507b7f10e5c365ec4dc1246d3a972a5cb9c3e92a6dd3f30c3be",
+      "Actual": "59a76f832a57c507b7f10e5c365ec4dc1246d3a972a5cb9c3e92a6dd3f30c3be"
+    },
+    {
+      "Manifest": "products\\maker-profit-kit\\releases\\1.0\\SHA256SUMS.txt",
+      "File": "Prisma-Maker-Profit-Kit-Quick-Start.pdf",
+      "Status": "MATCH",
+      "Expected": "3f00dc98e31d797a3a09adfef4199a3e4366dcade12631fd2205ae5ca5662690",
+      "Actual": "3f00dc98e31d797a3a09adfef4199a3e4366dcade12631fd2205ae5ca5662690"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "README.md",
+      "Status": "MISMATCH",
+      "Expected": "fdcf7902c2aa7c7e9474ca8d7ebf99fba7b602a4f7a40f8da530f7885715798c",
+      "Actual": "7b9328d8998d9ff6ef06e5ea617a3569d8dd5b543cd39b0f483817e577a42611"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "assets/alerts-030.css",
+      "Status": "MATCH",
+      "Expected": "433d8c9e4250f5bd159889be9622762c0f7ad52b9a950f31dbcb6ee48feb1a58",
+      "Actual": "433d8c9e4250f5bd159889be9622762c0f7ad52b9a950f31dbcb6ee48feb1a58"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "assets/analytics-030.css",
+      "Status": "MATCH",
+      "Expected": "99d056b273fc3c02fdec8ff5ae9a3a28dea60b51f467943732996f4ebd5feda7",
+      "Actual": "99d056b273fc3c02fdec8ff5ae9a3a28dea60b51f467943732996f4ebd5feda7"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "assets/dashboard-020.css",
+      "Status": "MATCH",
+      "Expected": "30f7bf587afa6fd0a01d8af69d8e67bb8f9a2647a9e13578694a09e27f61e43a",
+      "Actual": "30f7bf587afa6fd0a01d8af69d8e67bb8f9a2647a9e13578694a09e27f61e43a"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "assets/inspections-020.css",
+      "Status": "MATCH",
+      "Expected": "b52b67495ab8734bed82cf5985c3f4c420aac95cd44e3af730ae5cdf2603fa35",
+      "Actual": "b52b67495ab8734bed82cf5985c3f4c420aac95cd44e3af730ae5cdf2603fa35"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "assets/prisma-digital-original.png",
+      "Status": "MATCH",
+      "Expected": "8f4ac9cb068227cc96f722f58f05b099241f109ff107ec96d61a24acfa18fda7",
+      "Actual": "8f4ac9cb068227cc96f722f58f05b099241f109ff107ec96d61a24acfa18fda7"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "assets/reports-020.css",
+      "Status": "MATCH",
+      "Expected": "2e5f26d3470f8bee30232ceb2c37d40f64d547c169a0773e9739a7f66151fa7b",
+      "Actual": "2e5f26d3470f8bee30232ceb2c37d40f64d547c169a0773e9739a7f66151fa7b"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "assets/schedule-020.css",
+      "Status": "MATCH",
+      "Expected": "7f2b550f65367cad34b3a8490ed3e05071d6649be4916b45de13730a9795bde8",
+      "Actual": "7f2b550f65367cad34b3a8490ed3e05071d6649be4916b45de13730a9795bde8"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "assets/style.css",
+      "Status": "MATCH",
+      "Expected": "bacac81af2e452d14a0f16adb0c3cbcc01873c3ad7a8a77ecca1f1cc30102e0d",
+      "Actual": "bacac81af2e452d14a0f16adb0c3cbcc01873c3ad7a8a77ecca1f1cc30102e0d"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "desktop/BUILD-WINDOWS.md",
+      "Status": "MATCH",
+      "Expected": "7602f78bd800e92a74467b68aacbfa5dad473bafb2c99e190c0a32f7867d57b8",
+      "Actual": "7602f78bd800e92a74467b68aacbfa5dad473bafb2c99e190c0a32f7867d57b8"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "desktop/THIRD-PARTY-NOTICES.txt",
+      "Status": "MATCH",
+      "Expected": "cf5104fcb099a85d77f620ef896de78be42711f71d64dfde429a87952a3ccfb8",
+      "Actual": "cf5104fcb099a85d77f620ef896de78be42711f71d64dfde429a87952a3ccfb8"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "desktop/build-windows.cjs",
+      "Status": "MATCH",
+      "Expected": "b6f86f67a41557c010d5f33f3278b6cceba4ac168f4b52bbae4ffcab8bf17b96",
+      "Actual": "b6f86f67a41557c010d5f33f3278b6cceba4ac168f4b52bbae4ffcab8bf17b96"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "desktop/build/icon.ico",
+      "Status": "MATCH",
+      "Expected": "d4f8ebd86633dd20adcc7ee27a8d6498a2e1a2cdaeed35d703ca233ada23ba62",
+      "Actual": "d4f8ebd86633dd20adcc7ee27a8d6498a2e1a2cdaeed35d703ca233ada23ba62"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "desktop/installer/LICENSE-NSIS.txt",
+      "Status": "MATCH",
+      "Expected": "6cc665347be5c84b76bf0fd6f85fbb0c33261e89b3408aa3e3e55dbe95e12d89",
+      "Actual": "6cc665347be5c84b76bf0fd6f85fbb0c33261e89b3408aa3e3e55dbe95e12d89"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "desktop/installer/install-marker.txt",
+      "Status": "MATCH",
+      "Expected": "f83f73407666f2dbd404666c9f8b850014a9f45feb8ead350d67357f00440d42",
+      "Actual": "f83f73407666f2dbd404666c9f8b850014a9f45feb8ead350d67357f00440d42"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "desktop/installer/setup.nsi",
+      "Status": "MATCH",
+      "Expected": "fd77bf022c0d6b5df030ad2ba94e6731b1e029a4ae555c4e2ef825da2a25e5a7",
+      "Actual": "fd77bf022c0d6b5df030ad2ba94e6731b1e029a4ae555c4e2ef825da2a25e5a7"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "desktop/main.cjs",
+      "Status": "MATCH",
+      "Expected": "625bc9feb9f7153f73fe15d9533eebf061157228604478e7549584062125066e",
+      "Actual": "625bc9feb9f7153f73fe15d9533eebf061157228604478e7549584062125066e"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "desktop/notifications-030.cjs",
+      "Status": "MATCH",
+      "Expected": "a884b9c3c6da8425765f5c59f5f1049879ea8152fe5d7249af178dfc575dc052",
+      "Actual": "a884b9c3c6da8425765f5c59f5f1049879ea8152fe5d7249af178dfc575dc052"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "desktop/package-lock.json",
+      "Status": "MATCH",
+      "Expected": "ed77e6ff256adb8ea38e0392f8b4b4549fd2ccba9dd3a669899f43f5164dff1f",
+      "Actual": "ed77e6ff256adb8ea38e0392f8b4b4549fd2ccba9dd3a669899f43f5164dff1f"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "desktop/package.json",
+      "Status": "MATCH",
+      "Expected": "ef50e5b85078845a72728984aaf7005dcb32b1bcce36081477441ea1b5fa8db4",
+      "Actual": "ef50e5b85078845a72728984aaf7005dcb32b1bcce36081477441ea1b5fa8db4"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "desktop/preload.cjs",
+      "Status": "MATCH",
+      "Expected": "37a480bfe917acceacf1b9467a80d4638cfd0aa8b971d242f5f4eee027e25f34",
+      "Actual": "37a480bfe917acceacf1b9467a80d4638cfd0aa8b971d242f5f4eee027e25f34"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "desktop/protocol.cjs",
+      "Status": "MATCH",
+      "Expected": "f66a44034e0766f6428fdf1f2e708ec369b15434c4afd57769772aa3e1381cc6",
+      "Actual": "f66a44034e0766f6428fdf1f2e708ec369b15434c4afd57769772aa3e1381cc6"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "desktop/storage.cjs",
+      "Status": "MATCH",
+      "Expected": "0b335ebdbfc68d2270b7c7b52749422be0941ff52dcb5a887253490080d21304",
+      "Actual": "0b335ebdbfc68d2270b7c7b52749422be0941ff52dcb5a887253490080d21304"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "desktop/validators.cjs",
+      "Status": "MATCH",
+      "Expected": "2c857839962a08d30fd8340b4c762dbe976c29bfb54186ff3d356aa08ce87d89",
+      "Actual": "2c857839962a08d30fd8340b4c762dbe976c29bfb54186ff3d356aa08ce87d89"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "desktop/validators.entry.mjs",
+      "Status": "MATCH",
+      "Expected": "20ad66b1574b814f404aad5e3bdb4f729fa73093a01a3dce71d7e1b9b683f582",
+      "Actual": "20ad66b1574b814f404aad5e3bdb4f729fa73093a01a3dce71d7e1b9b683f582"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "desktop/validators.manifest.json",
+      "Status": "MATCH",
+      "Expected": "a31c2d681f7d563e6e8ee36b0b06296cb3a27ca43e330a4f03756ad9290de0fd",
+      "Actual": "a31c2d681f7d563e6e8ee36b0b06296cb3a27ca43e330a4f03756ad9290de0fd"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/ANALYTICS-030.md",
+      "Status": "MATCH",
+      "Expected": "dfbb0e09ef3db6951b64a02a8a4b97fe6af97d6dafb64f091a550d589b32edfd",
+      "Actual": "dfbb0e09ef3db6951b64a02a8a4b97fe6af97d6dafb64f091a550d589b32edfd"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/ASSET-LICENSES.md",
+      "Status": "MATCH",
+      "Expected": "3dbc8db19a5a0177f333fbe2e592de7d3fd8117ad7ec1abba06346722ede1192",
+      "Actual": "3dbc8db19a5a0177f333fbe2e592de7d3fd8117ad7ec1abba06346722ede1192"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/BENCHMARK-020.md",
+      "Status": "MATCH",
+      "Expected": "3781e5c3ffb2f33c0c50471b46b256a503eee7ca383e1ac2a031aca20318c5ff",
+      "Actual": "3781e5c3ffb2f33c0c50471b46b256a503eee7ca383e1ac2a031aca20318c5ff"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/BENCHMARK-030.md",
+      "Status": "MATCH",
+      "Expected": "47ce3c3dbe4c4755f0f12ee04c6f37b96caea9e39109f37a51321a70a3624a04",
+      "Actual": "47ce3c3dbe4c4755f0f12ee04c6f37b96caea9e39109f37a51321a70a3624a04"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/BENCHMARK-040.md",
+      "Status": "MATCH",
+      "Expected": "ff3180e50cc8859f10b0c5b7725e48c36b81ee741dd6cf676240e870adb35103",
+      "Actual": "ff3180e50cc8859f10b0c5b7725e48c36b81ee741dd6cf676240e870adb35103"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/BENCHMARK.md",
+      "Status": "MATCH",
+      "Expected": "d759fcb535d5a517fff92ae7df35c09870111d25a199c6890bb96b0bd7653631",
+      "Actual": "d759fcb535d5a517fff92ae7df35c09870111d25a199c6890bb96b0bd7653631"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/COMMERCIAL-020-DRAFT.md",
+      "Status": "MATCH",
+      "Expected": "7d90c7fea821404729fa716065cd8cf376e92e3bf4b25be243a0c14dea5b79dc",
+      "Actual": "7d90c7fea821404729fa716065cd8cf376e92e3bf4b25be243a0c14dea5b79dc"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/COMMERCIAL-030-DRAFT.md",
+      "Status": "MATCH",
+      "Expected": "1f10a3a03140927565df7b3b2c1d5890a6d67a9cf5d0d8649fd6fccee5449ea8",
+      "Actual": "1f10a3a03140927565df7b3b2c1d5890a6d67a9cf5d0d8649fd6fccee5449ea8"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/COMMERCIAL-040-DRAFT.md",
+      "Status": "MATCH",
+      "Expected": "8a37e3e0329946f6aff59127f20dabb94177f2430df0e17f9cac9b80ef1fe568",
+      "Actual": "8a37e3e0329946f6aff59127f20dabb94177f2430df0e17f9cac9b80ef1fe568"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/COMMERCIAL-DRAFT.md",
+      "Status": "MATCH",
+      "Expected": "726f5112a0b963d938a822375c1535439b1971b92374b41650901800e3058c2c",
+      "Actual": "726f5112a0b963d938a822375c1535439b1971b92374b41650901800e3058c2c"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/COMPARISON-MATRIX.md",
+      "Status": "MATCH",
+      "Expected": "c0a5901349730f14683395dabf6e0b09a44acef5693847742382b5026cda1413",
+      "Actual": "c0a5901349730f14683395dabf6e0b09a44acef5693847742382b5026cda1413"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/COMPATIBILITY-040.md",
+      "Status": "MATCH",
+      "Expected": "186fde730fc2ff0f91911b889554c59d174d2a3cb44f4919bc2440200cd843e6",
+      "Actual": "186fde730fc2ff0f91911b889554c59d174d2a3cb44f4919bc2440200cd843e6"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/CONTRACT.md",
+      "Status": "MATCH",
+      "Expected": "1e8b9de8e7506c2410ba36acb245d604d665270a7c7e1229be95a8a21efdd06d",
+      "Actual": "1e8b9de8e7506c2410ba36acb245d604d665270a7c7e1229be95a8a21efdd06d"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/CURRENCY-030.md",
+      "Status": "MATCH",
+      "Expected": "a7b8790661ee60878c1712632195cde5bdaa703fec0dee2072fbb9060e45bdce",
+      "Actual": "a7b8790661ee60878c1712632195cde5bdaa703fec0dee2072fbb9060e45bdce"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/EXCELENCIA-ESTOQUE-CAPACIDADE.pt-BR.md",
+      "Status": "MISSING",
+      "Expected": "367381c6cfa3783e65176529b31789139367b57e41d4c1cf1cfcb5ecc4c4d1c5",
+      "Actual": null
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/EXCELENCIA-ORCAMENTOS.pt-BR.md",
+      "Status": "MATCH",
+      "Expected": "28d65328d2b4479411a3049301be695dd9f194969447db73af0aaa0df20b2f5b",
+      "Actual": "28d65328d2b4479411a3049301be695dd9f194969447db73af0aaa0df20b2f5b"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/EXTRAS.md",
+      "Status": "MATCH",
+      "Expected": "6f539dee5baf7a69f49d0e549c64970b59ce287d958ca280b7315ac2b2047729",
+      "Actual": "6f539dee5baf7a69f49d0e549c64970b59ce287d958ca280b7315ac2b2047729"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/FINANCE.md",
+      "Status": "MATCH",
+      "Expected": "20687ded5f5ead5329d096723169cda487954f4f52fd44704e6c769de2382c52",
+      "Actual": "20687ded5f5ead5329d096723169cda487954f4f52fd44704e6c769de2382c52"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/INSPECTIONS-030.md",
+      "Status": "MATCH",
+      "Expected": "34a6c659bc53bd4a8a45c0a0ea82bf67cb3331024f927c93cc3b73315516ab03",
+      "Actual": "34a6c659bc53bd4a8a45c0a0ea82bf67cb3331024f927c93cc3b73315516ab03"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/LOCAL-ALERTS-030.md",
+      "Status": "MATCH",
+      "Expected": "b46cc564c75fd16a7f9bbb315c7fce7175f9bd2dc647cb7e968051620cb17787",
+      "Actual": "b46cc564c75fd16a7f9bbb315c7fce7175f9bd2dc647cb7e968051620cb17787"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/LOCAL-ALERTS-040.md",
+      "Status": "MATCH",
+      "Expected": "cbe745ddba29ebf189ab2fdc37de6d2850682f73d8caa6985a12d104bbacb9fe",
+      "Actual": "cbe745ddba29ebf189ab2fdc37de6d2850682f73d8caa6985a12d104bbacb9fe"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/MIGRATION-030.md",
+      "Status": "MATCH",
+      "Expected": "a47058e04fbfebc326acc86172f80d07db30d2a2e41b2610d8edf02dc820e113",
+      "Actual": "a47058e04fbfebc326acc86172f80d07db30d2a2e41b2610d8edf02dc820e113"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/PLANNING-040.md",
+      "Status": "MATCH",
+      "Expected": "9eb57cf6125525f9b810e27dba52ddb4cee50140bb75d6ac1ff402bee5288721",
+      "Actual": "9eb57cf6125525f9b810e27dba52ddb4cee50140bb75d6ac1ff402bee5288721"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/QUOTE-GROUPS-040.md",
+      "Status": "MATCH",
+      "Expected": "69e900da524778be04b79f8978cc7fe3dbb9b5bef4535577e38a5a40bf445c23",
+      "Actual": "69e900da524778be04b79f8978cc7fe3dbb9b5bef4535577e38a5a40bf445c23"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/RELATORIO-INTEGRACAO.pt-BR.md",
+      "Status": "MATCH",
+      "Expected": "f274969b1f155b262706a439608e4be38c83ce8b3c191f8627ab570f25b122a5",
+      "Actual": "f274969b1f155b262706a439608e4be38c83ce8b3c191f8627ab570f25b122a5"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/RELEASE-020.pt-BR.md",
+      "Status": "MATCH",
+      "Expected": "ca49e4a434840808d930863ffdef6fd02108f313928e6712fb83aa39565e6b08",
+      "Actual": "ca49e4a434840808d930863ffdef6fd02108f313928e6712fb83aa39565e6b08"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/RELEASE-030.pt-BR.md",
+      "Status": "MATCH",
+      "Expected": "c7ab1cecb50169085c5ab5f88c1e532ea271fe80fda24ce2895b6004207c2bc7",
+      "Actual": "c7ab1cecb50169085c5ab5f88c1e532ea271fe80fda24ce2895b6004207c2bc7"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/RELEASE-040.pt-BR.md",
+      "Status": "MATCH",
+      "Expected": "7325aa42a7e09a7b3cbd121e010a0d252257c74d80189cdb1ee70b740d3ebd09",
+      "Actual": "7325aa42a7e09a7b3cbd121e010a0d252257c74d80189cdb1ee70b740d3ebd09"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/RELEASE-041.pt-BR.md",
+      "Status": "MATCH",
+      "Expected": "efb4cc4b31ab8bde4340020c04de20f44055e32708623ae7998a658a9a6dba0a",
+      "Actual": "efb4cc4b31ab8bde4340020c04de20f44055e32708623ae7998a658a9a6dba0a"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/RELEASE-REPORT.pt-BR.md",
+      "Status": "MATCH",
+      "Expected": "8f8c0fdcd49ec2f1cc2b5be5ef15ebcf48dc8f0491f3fd3ce961db1a870466bf",
+      "Actual": "8f8c0fdcd49ec2f1cc2b5be5ef15ebcf48dc8f0491f3fd3ce961db1a870466bf"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/REPORT-BUILDER-030.md",
+      "Status": "MATCH",
+      "Expected": "465c6882a4eaccb2f03acc274ac528eb44117ee004334e5a23fa420f47cdf9ae",
+      "Actual": "465c6882a4eaccb2f03acc274ac528eb44117ee004334e5a23fa420f47cdf9ae"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/REPORT-BUILDER-040.md",
+      "Status": "MATCH",
+      "Expected": "12b7b2794cfbc0a3ccd39f59df30667f34fde96956ae09ecadcfad9504aa4603",
+      "Actual": "12b7b2794cfbc0a3ccd39f59df30667f34fde96956ae09ecadcfad9504aa4603"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/REPORTS-020.md",
+      "Status": "MATCH",
+      "Expected": "fc260a8ead9922892c061203b63504fbccbf860bfa278c7408619c90f0df876e",
+      "Actual": "fc260a8ead9922892c061203b63504fbccbf860bfa278c7408619c90f0df876e"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/SCHEDULE.md",
+      "Status": "MATCH",
+      "Expected": "2137d5f3eac8fcc7152f2810426b6cc61dc677c9785cd7b46bb7bc87a143dfe8",
+      "Actual": "2137d5f3eac8fcc7152f2810426b6cc61dc677c9785cd7b46bb7bc87a143dfe8"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/SECURITY-UPDATE-040.md",
+      "Status": "MATCH",
+      "Expected": "af77d007b4f691d57bde667700c81cfdb5a38bc4bd4f60f1078f607d4d23ddb3",
+      "Actual": "af77d007b4f691d57bde667700c81cfdb5a38bc4bd4f60f1078f607d4d23ddb3"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/SECURITY.md",
+      "Status": "MATCH",
+      "Expected": "51fab761fc5a42dba6464d405d9c9311fec28b7793f02274b5fdf6ee8d1da5ff",
+      "Actual": "51fab761fc5a42dba6464d405d9c9311fec28b7793f02274b5fdf6ee8d1da5ff"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/SERVICE-ASSURANCE-020.md",
+      "Status": "MATCH",
+      "Expected": "9d10ffe32c460bcba989768c4a60e546838feec3a883d576a1ade6ee672f7526",
+      "Actual": "9d10ffe32c460bcba989768c4a60e546838feec3a883d576a1ade6ee672f7526"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/USER-GUIDE.md",
+      "Status": "MATCH",
+      "Expected": "a23345da4ed56f2df94142280a99e63c1ff366694f28a79d965545aabe210255",
+      "Actual": "a23345da4ed56f2df94142280a99e63c1ff366694f28a79d965545aabe210255"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/WINDOWS-QA-041.md",
+      "Status": "MATCH",
+      "Expected": "deba165383797a50509c60c3aed3d036f0a676b19d2fd12cbe85ef8251f00ca3",
+      "Actual": "deba165383797a50509c60c3aed3d036f0a676b19d2fd12cbe85ef8251f00ca3"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/WINDOWS-QA.md",
+      "Status": "MATCH",
+      "Expected": "f799d7f2b591812928839a3e81fa15a5102e893150ab9e4ac2be9e28b743b2ee",
+      "Actual": "f799d7f2b591812928839a3e81fa15a5102e893150ab9e4ac2be9e28b743b2ee"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "docs/WORK.md",
+      "Status": "MATCH",
+      "Expected": "75510f77e03b100df16e91b4b973eae63652637d805024b52159fe886cd76e48",
+      "Actual": "75510f77e03b100df16e91b4b973eae63652637d805024b52159fe886cd76e48"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "index.html",
+      "Status": "MATCH",
+      "Expected": "6bb956f1425514db150d13782fc00f2e5ae304fdd9d7905ab259c6c644cac42f",
+      "Actual": "6bb956f1425514db150d13782fc00f2e5ae304fdd9d7905ab259c6c644cac42f"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "qa/alerts-030-browser.cjs",
+      "Status": "MATCH",
+      "Expected": "272a1d6b37f07f182624fddcbe2cfd97855ca3e62dc44d287b94e368b43b9038",
+      "Actual": "272a1d6b37f07f182624fddcbe2cfd97855ca3e62dc44d287b94e368b43b9038"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "qa/assurance-020-browser.cjs",
+      "Status": "MATCH",
+      "Expected": "4266804ff8f17b355458a3f34291193f8a6c587e245b24973deccf86d4899b21",
+      "Actual": "4266804ff8f17b355458a3f34291193f8a6c587e245b24973deccf86d4899b21"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "qa/browser-desktop-bridge.cjs",
+      "Status": "MATCH",
+      "Expected": "467674db278310b101abcc8037267ee840ca7d914b01acf579e630e857e0de5b",
+      "Actual": "467674db278310b101abcc8037267ee840ca7d914b01acf579e630e857e0de5b"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "qa/browser.cjs",
+      "Status": "MATCH",
+      "Expected": "aad2da45eb2675690a854787f6b626f0ad27d4ce3b73a0757a55dea3c2c953c1",
+      "Actual": "aad2da45eb2675690a854787f6b626f0ad27d4ce3b73a0757a55dea3c2c953c1"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "qa/currency-030-browser.cjs",
+      "Status": "MATCH",
+      "Expected": "18e394b8eabb9d15233165c5a79d5e859ef6a0584a0f0e02db13ddf357535013",
+      "Actual": "18e394b8eabb9d15233165c5a79d5e859ef6a0584a0f0e02db13ddf357535013"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "qa/dense-jobs-rc.cjs",
+      "Status": "MATCH",
+      "Expected": "68aca7757217b8418fbbce066e0bf679ff2f930a0e161e7fe43ef378c7e4f360",
+      "Actual": "68aca7757217b8418fbbce066e0bf679ff2f930a0e161e7fe43ef378c7e4f360"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "qa/estimate-020-browser.cjs",
+      "Status": "MATCH",
+      "Expected": "d17b85d5c196cc21185a1d7be9cce03f181fa51a4fffc0a64bc76edf97f70676",
+      "Actual": "d17b85d5c196cc21185a1d7be9cce03f181fa51a4fffc0a64bc76edf97f70676"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "qa/fixtures/fieldops-020-fictional.pfbak",
+      "Status": "MATCH",
+      "Expected": "bc764907e939557d113f87aebfe2ffeb08a71d2e69fbf6882e968cd646840ed9",
+      "Actual": "bc764907e939557d113f87aebfe2ffeb08a71d2e69fbf6882e968cd646840ed9"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "qa/fixtures/fieldops-030-fictional.pfbak",
+      "Status": "MATCH",
+      "Expected": "0232123d05f58a6e56ff209abb489f0aa036eacdc2d7325f2a6105f650695cbb",
+      "Actual": "0232123d05f58a6e56ff209abb489f0aa036eacdc2d7325f2a6105f650695cbb"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "qa/focus-rc.cjs",
+      "Status": "MATCH",
+      "Expected": "489dd2c93ef1490386bee6d800dab0c8aabfe1319ce8653fe1a1d02d970788a6",
+      "Actual": "489dd2c93ef1490386bee6d800dab0c8aabfe1319ce8653fe1a1d02d970788a6"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "qa/frozen-compat.cjs",
+      "Status": "MATCH",
+      "Expected": "14db4f9de2e32201c739e869bbf577f94d604edf9dc26a1e483071a1bd94a9af",
+      "Actual": "14db4f9de2e32201c739e869bbf577f94d604edf9dc26a1e483071a1bd94a9af"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "qa/grouped-quote-browser.cjs",
+      "Status": "MATCH",
+      "Expected": "46537b8b87241a176a1eaf5018a465e927fe63e12d1d6a7beae0669182b3309e",
+      "Actual": "46537b8b87241a176a1eaf5018a465e927fe63e12d1d6a7beae0669182b3309e"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "qa/inspection-020-browser.cjs",
+      "Status": "MATCH",
+      "Expected": "43bf85b2669110e49122c21d24b399239a508e8bb10bfb8b6a78f935014786a7",
+      "Actual": "43bf85b2669110e49122c21d24b399239a508e8bb10bfb8b6a78f935014786a7"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "qa/inspection-020-fixture.png",
+      "Status": "MATCH",
+      "Expected": "63805fadb16cf20f3d04c2a2cc020d6a88855b6564bd3c6484ec45fbe8d9063c",
+      "Actual": "63805fadb16cf20f3d04c2a2cc020d6a88855b6564bd3c6484ec45fbe8d9063c"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "qa/inspection-030-browser.cjs",
+      "Status": "MATCH",
+      "Expected": "56aba9b31a6b205eee6676d3df3ff1014bcb655facd68e0e3640c8de1b0fb2ec",
+      "Actual": "56aba9b31a6b205eee6676d3df3ff1014bcb655facd68e0e3640c8de1b0fb2ec"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "qa/migration-030-browser.cjs",
+      "Status": "MATCH",
+      "Expected": "03777a0f66432838ad52edeed9169261a07230f9c2f309a8e3580ecb51323a1e",
+      "Actual": "03777a0f66432838ad52edeed9169261a07230f9c2f309a8e3580ecb51323a1e"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "qa/procurement-browser.cjs",
+      "Status": "MATCH",
+      "Expected": "f34af9ebbdf5f009d9ff3285a9156b1251c4fbb7b674d5be4a49fd81fa17fdf7",
+      "Actual": "f34af9ebbdf5f009d9ff3285a9156b1251c4fbb7b674d5be4a49fd81fa17fdf7"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "qa/quote-browser.cjs",
+      "Status": "MATCH",
+      "Expected": "67c577a583cf46a353468fb990d00b2ee25ee8ef95bfad07f2087dee3206f42f",
+      "Actual": "67c577a583cf46a353468fb990d00b2ee25ee8ef95bfad07f2087dee3206f42f"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "qa/report-fixture-020.mjs",
+      "Status": "MATCH",
+      "Expected": "5b1e23ad399f7389988e9d4f45b83eb5eaf26a4b90836b4be268d89718c4fc45",
+      "Actual": "5b1e23ad399f7389988e9d4f45b83eb5eaf26a4b90836b4be268d89718c4fc45"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "qa/reports-020-browser.cjs",
+      "Status": "MATCH",
+      "Expected": "d22e6aa064670556639237d61b39b6585f52fe9dbf97d53274648c0b38108503",
+      "Actual": "d22e6aa064670556639237d61b39b6585f52fe9dbf97d53274648c0b38108503"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "qa/reports-030-browser.cjs",
+      "Status": "MATCH",
+      "Expected": "90dc7bd7505db80d392734013a123dc47ed0a793363447d1bd5672ada42033cd",
+      "Actual": "90dc7bd7505db80d392734013a123dc47ed0a793363447d1bd5672ada42033cd"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "qa/reports-040-browser.cjs",
+      "Status": "MATCH",
+      "Expected": "e6718659188e4ae80a7768f00f8f3f4ff91debea82849cd7cf6d9e002c6fbbf3",
+      "Actual": "e6718659188e4ae80a7768f00f8f3f4ff91debea82849cd7cf6d9e002c6fbbf3"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "qa/stock-browser.cjs",
+      "Status": "MATCH",
+      "Expected": "d845ce282aa180cf8f632ac20f565364a96190c37ead9bf32e94348b29eb85e3",
+      "Actual": "d845ce282aa180cf8f632ac20f565364a96190c37ead9bf32e94348b29eb85e3"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "qa/tray-040-browser.cjs",
+      "Status": "MATCH",
+      "Expected": "5c34748610c0eb9b4258fb9dd832800964e26a05e0ea167dbfa66c7462509d03",
+      "Actual": "5c34748610c0eb9b4258fb9dd832800964e26a05e0ea167dbfa66c7462509d03"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "scripts/build-validators.cjs",
+      "Status": "MATCH",
+      "Expected": "8e18a266efd9ad5f2d9e5366e1471db0218dc713daa66d88da6d79384efe190a",
+      "Actual": "8e18a266efd9ad5f2d9e5366e1471db0218dc713daa66d88da6d79384efe190a"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "scripts/verify-validators.cjs",
+      "Status": "MATCH",
+      "Expected": "9f3e625c18c87c05b0dc5fdb35325703bfbec8f8c89e1a34f45c6336dfb453d5",
+      "Actual": "9f3e625c18c87c05b0dc5fdb35325703bfbec8f8c89e1a34f45c6336dfb453d5"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "scripts/verify-windows.py",
+      "Status": "MATCH",
+      "Expected": "5d38de75773f9a7a2916c57940fcfdef502cf4b4c7a03ff0ec2f098d609f046b",
+      "Actual": "5d38de75773f9a7a2916c57940fcfdef502cf4b4c7a03ff0ec2f098d609f046b"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "src/alerts-030.mjs",
+      "Status": "MATCH",
+      "Expected": "00c27881eb4697dfce218f1f3daf9fa43b5bcf919044c825a3c125544b831112",
+      "Actual": "00c27881eb4697dfce218f1f3daf9fa43b5bcf919044c825a3c125544b831112"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "src/analytics-030.mjs",
+      "Status": "MATCH",
+      "Expected": "c6214e400e802d61b008416e819d4cbbdd8b68adc08737abd65de33f011ccc23",
+      "Actual": "c6214e400e802d61b008416e819d4cbbdd8b68adc08737abd65de33f011ccc23"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "src/app.mjs",
+      "Status": "MATCH",
+      "Expected": "fcc8faf8c685056a025ce34a043521a8ee724b1c410f9bdb34670a950d40eeb4",
+      "Actual": "fcc8faf8c685056a025ce34a043521a8ee724b1c410f9bdb34670a950d40eeb4"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "src/assurance-020.mjs",
+      "Status": "MATCH",
+      "Expected": "fc18f8b0a90a2082eecbec31132b7c269951996ebb3baebca0772686503774cb",
+      "Actual": "fc18f8b0a90a2082eecbec31132b7c269951996ebb3baebca0772686503774cb"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "src/dashboard-020.mjs",
+      "Status": "MATCH",
+      "Expected": "fe660e1ea48c8f1d996af50f4847b28a29cb30bf2262c177e2b37778c25444f8",
+      "Actual": "fe660e1ea48c8f1d996af50f4847b28a29cb30bf2262c177e2b37778c25444f8"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "src/demo.mjs",
+      "Status": "MATCH",
+      "Expected": "a962522a2f5896e358a7455fad9ec4b227f3734ea2e52b0534736ba0c271befb",
+      "Actual": "a962522a2f5896e358a7455fad9ec4b227f3734ea2e52b0534736ba0c271befb"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "src/domain/alerts-030.mjs",
+      "Status": "MATCH",
+      "Expected": "42e66553f9c26b31eb2531d0d7d01ca61ae6e1aa9aa0c0b400e0dc3ca858d322",
+      "Actual": "42e66553f9c26b31eb2531d0d7d01ca61ae6e1aa9aa0c0b400e0dc3ca858d322"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "src/domain/analytics-030.mjs",
+      "Status": "MATCH",
+      "Expected": "c5d997483554dab25944f910ae0bd428593b2fa6890aade1e71d98c0e53df9a5",
+      "Actual": "c5d997483554dab25944f910ae0bd428593b2fa6890aade1e71d98c0e53df9a5"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "src/domain/currency-030.mjs",
+      "Status": "MATCH",
+      "Expected": "42b8b218948ca397c97676067a34e23c1a5c0be8e20252835ea49dfa073df344",
+      "Actual": "42b8b218948ca397c97676067a34e23c1a5c0be8e20252835ea49dfa073df344"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "src/domain/dashboard-020.mjs",
+      "Status": "MATCH",
+      "Expected": "dda9826e7fdd11c2a52b4ccf7aad7f2ba8d87ac9783d351db823e541dd80f556",
+      "Actual": "dda9826e7fdd11c2a52b4ccf7aad7f2ba8d87ac9783d351db823e541dd80f556"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "src/domain/dispatch-planning.mjs",
+      "Status": "MATCH",
+      "Expected": "f0859802fdd2a137946c34d91b891484bfa28cc9ea9a489d6791cbb0be926bc8",
+      "Actual": "f0859802fdd2a137946c34d91b891484bfa28cc9ea9a489d6791cbb0be926bc8"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "src/domain/extras.mjs",
+      "Status": "MATCH",
+      "Expected": "48a1a2576c66baa3f9533275ea7e5e50e98daf6253975f4872471bc6b6f0b306",
+      "Actual": "48a1a2576c66baa3f9533275ea7e5e50e98daf6253975f4872471bc6b6f0b306"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "src/domain/finance.mjs",
+      "Status": "MATCH",
+      "Expected": "de6cde4970ecd488fcf05d8935e698140116551e658379b2fb603f7678d9c7f0",
+      "Actual": "de6cde4970ecd488fcf05d8935e698140116551e658379b2fb603f7678d9c7f0"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "src/domain/forecast-040.mjs",
+      "Status": "MATCH",
+      "Expected": "3aa7aec7127dc7b45d5e697712c2a1871b8c9bb3e66cc12341ccf1402a2f1488",
+      "Actual": "3aa7aec7127dc7b45d5e697712c2a1871b8c9bb3e66cc12341ccf1402a2f1488"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "src/domain/inspections-020.mjs",
+      "Status": "MATCH",
+      "Expected": "a37dded69c58f3dbca2d905b902deb6c6f277764189d38f7ed112ccf3cc2c5b2",
+      "Actual": "a37dded69c58f3dbca2d905b902deb6c6f277764189d38f7ed112ccf3cc2c5b2"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "src/domain/planning-core.mjs",
+      "Status": "MATCH",
+      "Expected": "db42ec2babf97adeccf14b277200ed3c68cb0df0df201479f2e9d1b8235ee2d0",
+      "Actual": "db42ec2babf97adeccf14b277200ed3c68cb0df0df201479f2e9d1b8235ee2d0"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "src/domain/procurement.mjs",
+      "Status": "MATCH",
+      "Expected": "f997c152fc86a33fcd67f0e7a0d420cc106ed149921ecafa264ea8f32323ec3d",
+      "Actual": "f997c152fc86a33fcd67f0e7a0d420cc106ed149921ecafa264ea8f32323ec3d"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "src/domain/purchase-manifest.mjs",
+      "Status": "MATCH",
+      "Expected": "865ec880fe8f2b9b7599f54bd28959a2fa9b3cc2d6433485f6ff1eae0be7bb91",
+      "Actual": "865ec880fe8f2b9b7599f54bd28959a2fa9b3cc2d6433485f6ff1eae0be7bb91"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "src/domain/quote-scenarios.mjs",
+      "Status": "MATCH",
+      "Expected": "47468f410cf68d71d1137c88b8e49eb7ff496da708fc9c18e2d1dbe10b29e64c",
+      "Actual": "47468f410cf68d71d1137c88b8e49eb7ff496da708fc9c18e2d1dbe10b29e64c"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "src/domain/report-builder-030.mjs",
+      "Status": "MATCH",
+      "Expected": "a324ea22cf96ae3439bc3e86a04ef4e99aff0966870ec3101442dbeb4a9de955",
+      "Actual": "a324ea22cf96ae3439bc3e86a04ef4e99aff0966870ec3101442dbeb4a9de955"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "src/domain/reports-020.mjs",
+      "Status": "MATCH",
+      "Expected": "3f809d1d0cb64c2865297d487547a0a3c2ba202502cbf3fc64997526a3f416b1",
+      "Actual": "3f809d1d0cb64c2865297d487547a0a3c2ba202502cbf3fc64997526a3f416b1"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "src/domain/schedule.mjs",
+      "Status": "MATCH",
+      "Expected": "f58d04bcdf74e6c222ad3cd9aabe559859cc323b772e32c2124ebfbfaa763d5c",
+      "Actual": "f58d04bcdf74e6c222ad3cd9aabe559859cc323b772e32c2124ebfbfaa763d5c"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "src/domain/service-assurance-020.mjs",
+      "Status": "MATCH",
+      "Expected": "7a848e97c4ada1f574d5ea36400c9ea6981deee873dc5ea3ada683ab39d51ed9",
+      "Actual": "7a848e97c4ada1f574d5ea36400c9ea6981deee873dc5ea3ada683ab39d51ed9"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "src/domain/stock-control.mjs",
+      "Status": "MATCH",
+      "Expected": "0821830e6413a7ea52f736c94d4bf31ccb690049c9ee217d65d571ff8d93769b",
+      "Actual": "0821830e6413a7ea52f736c94d4bf31ccb690049c9ee217d65d571ff8d93769b"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "src/domain/work.mjs",
+      "Status": "MATCH",
+      "Expected": "0ee93b42c85382ca428b14dac8d95db238dcc85b49e8fb4badd654ff2504eeb8",
+      "Actual": "0ee93b42c85382ca428b14dac8d95db238dcc85b49e8fb4badd654ff2504eeb8"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "src/engine.mjs",
+      "Status": "MATCH",
+      "Expected": "0da1e131050a782e9bcc3084c58fa3a9d8d82f0db172a276f312e143b781640c",
+      "Actual": "0da1e131050a782e9bcc3084c58fa3a9d8d82f0db172a276f312e143b781640c"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "src/forms.mjs",
+      "Status": "MATCH",
+      "Expected": "6b2c3aa72dae4b35efdeaef7c6d4ea3bc329ab52a599f535cd9dcee7b6f9ce62",
+      "Actual": "6b2c3aa72dae4b35efdeaef7c6d4ea3bc329ab52a599f535cd9dcee7b6f9ce62"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "src/inspections-020.mjs",
+      "Status": "MATCH",
+      "Expected": "6819b5e3ed84734886ec1217507376f9d1a5346deb0db54d90f5ac2855cbbb3f",
+      "Actual": "6819b5e3ed84734886ec1217507376f9d1a5346deb0db54d90f5ac2855cbbb3f"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "src/report-builder-030.mjs",
+      "Status": "MATCH",
+      "Expected": "50429b2b593b97db53d1bcc9179b681bdca4c17207b7dd90030eb3e31296d4ce",
+      "Actual": "50429b2b593b97db53d1bcc9179b681bdca4c17207b7dd90030eb3e31296d4ce"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "src/schedule-020.mjs",
+      "Status": "MATCH",
+      "Expected": "e0ebf5ba571db3eb1d545cbf82f6ba95feb9438d95761d75298090c7dd306388",
+      "Actual": "e0ebf5ba571db3eb1d545cbf82f6ba95feb9438d95761d75298090c7dd306388"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "src/views.mjs",
+      "Status": "MATCH",
+      "Expected": "d59478a2b4b233b1051856ea2a7c4b14d16446aeb31ee2a645ec0b7c25ad59f8",
+      "Actual": "d59478a2b4b233b1051856ea2a7c4b14d16446aeb31ee2a645ec0b7c25ad59f8"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "tests/alerts-030.test.mjs",
+      "Status": "MATCH",
+      "Expected": "692e79e2770a32b614dfbd19527ddd264db82a2fb51dce552386129b2fc9cec6",
+      "Actual": "692e79e2770a32b614dfbd19527ddd264db82a2fb51dce552386129b2fc9cec6"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "tests/analytics-030.browser.cjs",
+      "Status": "MATCH",
+      "Expected": "d820e1963dc452a9990615a8ec459abf68eb295daf67721cf0df658ff85fef23",
+      "Actual": "d820e1963dc452a9990615a8ec459abf68eb295daf67721cf0df658ff85fef23"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "tests/analytics-030.test.mjs",
+      "Status": "MATCH",
+      "Expected": "d13b46acd2cf51f9a266da6d49dad0529e5fb110269f186a3f3f51fa0dc3c285",
+      "Actual": "d13b46acd2cf51f9a266da6d49dad0529e5fb110269f186a3f3f51fa0dc3c285"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "tests/currency-030.test.mjs",
+      "Status": "MATCH",
+      "Expected": "1859de21097b784c13da89f2fcb29da25a69313c11f2951c486a22f8cddf8afe",
+      "Actual": "1859de21097b784c13da89f2fcb29da25a69313c11f2951c486a22f8cddf8afe"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "tests/dashboard-020.browser.cjs",
+      "Status": "MATCH",
+      "Expected": "13a568a3377511dc7a252d8b56ea04106e54f9503f532905edb8c8194aa62a78",
+      "Actual": "13a568a3377511dc7a252d8b56ea04106e54f9503f532905edb8c8194aa62a78"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "tests/dashboard-020.test.mjs",
+      "Status": "MATCH",
+      "Expected": "74c2b06b913baf582886f5a1cfe0bd386a0987b5f56130e447765699f4d2ffe1",
+      "Actual": "74c2b06b913baf582886f5a1cfe0bd386a0987b5f56130e447765699f4d2ffe1"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "tests/dense-dispatch-030.test.mjs",
+      "Status": "MATCH",
+      "Expected": "bdf44af77f55d4e62b0e34638993a9d432b879ad191b5da53aa9d239911d2c68",
+      "Actual": "bdf44af77f55d4e62b0e34638993a9d432b879ad191b5da53aa9d239911d2c68"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "tests/dispatch-planning.test.mjs",
+      "Status": "MATCH",
+      "Expected": "e6eee44d66626cb4f74bdfd28d8df893a45db83e3487a56b0db2daafafd122fd",
+      "Actual": "e6eee44d66626cb4f74bdfd28d8df893a45db83e3487a56b0db2daafafd122fd"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "tests/estimate-020.test.mjs",
+      "Status": "MATCH",
+      "Expected": "c5c34997b9893b61878f55e640051ef753b47404bcd0f31d9a52a88375982cec",
+      "Actual": "c5c34997b9893b61878f55e640051ef753b47404bcd0f31d9a52a88375982cec"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "tests/extras.test.mjs",
+      "Status": "MATCH",
+      "Expected": "c6fb272df638a26caadc3a2a394e28d216e335c9eb78a384abb2dcfae250c904",
+      "Actual": "c6fb272df638a26caadc3a2a394e28d216e335c9eb78a384abb2dcfae250c904"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "tests/finance.test.mjs",
+      "Status": "MATCH",
+      "Expected": "3b2d9e00e7448acf54dfa5b6af4d092e124403f2c6b83fa5fe5a9b51c0c1693a",
+      "Actual": "3b2d9e00e7448acf54dfa5b6af4d092e124403f2c6b83fa5fe5a9b51c0c1693a"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "tests/forecast-040.browser.cjs",
+      "Status": "MATCH",
+      "Expected": "5d250a07ded914c9e36eb057458cbeed89d0e2d4d4b99aef15570cc60864860b",
+      "Actual": "5d250a07ded914c9e36eb057458cbeed89d0e2d4d4b99aef15570cc60864860b"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "tests/forecast-040.test.mjs",
+      "Status": "MATCH",
+      "Expected": "4edd229a84e8dd8d812b96c2de1a9647b44122e1181f4084d11e9b5bc11e0f55",
+      "Actual": "4edd229a84e8dd8d812b96c2de1a9647b44122e1181f4084d11e9b5bc11e0f55"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "tests/inspection-020.test.mjs",
+      "Status": "MATCH",
+      "Expected": "9fcb25b997184102c5ebe1eba6ef88d288036179cf92bfef87c04d460c8a150e",
+      "Actual": "9fcb25b997184102c5ebe1eba6ef88d288036179cf92bfef87c04d460c8a150e"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "tests/inspection-030.test.mjs",
+      "Status": "MATCH",
+      "Expected": "e807eca19ba8fc6eb2f53cf4e84b555b9d219c14fedbdf4bb3fb30dee6041964",
+      "Actual": "e807eca19ba8fc6eb2f53cf4e84b555b9d219c14fedbdf4bb3fb30dee6041964"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "tests/migration-030.test.mjs",
+      "Status": "MATCH",
+      "Expected": "30e476ded80bd6f1004896f5bcef67194111fda03e63eb13981071428f67a9ec",
+      "Actual": "30e476ded80bd6f1004896f5bcef67194111fda03e63eb13981071428f67a9ec"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "tests/module-interop-040.test.mjs",
+      "Status": "MATCH",
+      "Expected": "8f58e542c7edb31c9889bb58d6fa2dfbf753b8a7edc7b691b5b53207c77c9073",
+      "Actual": "8f58e542c7edb31c9889bb58d6fa2dfbf753b8a7edc7b691b5b53207c77c9073"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "tests/procurement.test.mjs",
+      "Status": "MATCH",
+      "Expected": "d716082a3688044882f30acb78151157fb05d9e2a00176f2c6e535cd77e44718",
+      "Actual": "d716082a3688044882f30acb78151157fb05d9e2a00176f2c6e535cd77e44718"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "tests/quote-groups-040.test.mjs",
+      "Status": "MATCH",
+      "Expected": "f9baeef86ddc91e6f309ecde138747802568463d0bc4e826ab45b2ed737de1f0",
+      "Actual": "f9baeef86ddc91e6f309ecde138747802568463d0bc4e826ab45b2ed737de1f0"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "tests/quote-scenarios.test.mjs",
+      "Status": "MATCH",
+      "Expected": "cf6e955c847a07a67dcc5ede187001bfbcd393b2e5c486a409d1c06c5f3ea7b5",
+      "Actual": "cf6e955c847a07a67dcc5ede187001bfbcd393b2e5c486a409d1c06c5f3ea7b5"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "tests/quote-workflow.test.mjs",
+      "Status": "MATCH",
+      "Expected": "d0aed8990afef2b5913048c7ab406f1c21b1cd8e9bcd5d5873d7ba40ad94921c",
+      "Actual": "d0aed8990afef2b5913048c7ab406f1c21b1cd8e9bcd5d5873d7ba40ad94921c"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "tests/report-builder-030.test.mjs",
+      "Status": "MATCH",
+      "Expected": "12d8f234be2c66d97cc6b58bd398d3f8cee4a605a84885c2db4daa3badd97ae6",
+      "Actual": "12d8f234be2c66d97cc6b58bd398d3f8cee4a605a84885c2db4daa3badd97ae6"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "tests/report-builder-040.test.mjs",
+      "Status": "MATCH",
+      "Expected": "e87cfac77c8cca0b7af1098e432ae148938ec5d12bed330e6154aefe3199bf48",
+      "Actual": "e87cfac77c8cca0b7af1098e432ae148938ec5d12bed330e6154aefe3199bf48"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "tests/reports-020.test.mjs",
+      "Status": "MATCH",
+      "Expected": "d59a0a747b736e566df48d9d5ea85dd770e97b77a23b9c05568146a06388c996",
+      "Actual": "d59a0a747b736e566df48d9d5ea85dd770e97b77a23b9c05568146a06388c996"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "tests/schedule-020.browser.cjs",
+      "Status": "MATCH",
+      "Expected": "649bb01e0e65fe87354133bb0a840d9fd5392b1955ac283322d5fd44f30c09fc",
+      "Actual": "649bb01e0e65fe87354133bb0a840d9fd5392b1955ac283322d5fd44f30c09fc"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "tests/schedule-020.test.mjs",
+      "Status": "MATCH",
+      "Expected": "bae5ba1b19737f6d6abfbadfe88d6125e78b07f7119eea25dea86549882e8acc",
+      "Actual": "bae5ba1b19737f6d6abfbadfe88d6125e78b07f7119eea25dea86549882e8acc"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "tests/schedule-030.test.mjs",
+      "Status": "MATCH",
+      "Expected": "14241943c0509d616ea9bb2d259d01e7571ebe59b84717bbdf2a20a0aad09f18",
+      "Actual": "14241943c0509d616ea9bb2d259d01e7571ebe59b84717bbdf2a20a0aad09f18"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "tests/schedule.test.mjs",
+      "Status": "MATCH",
+      "Expected": "776acc0060af6e29cdca8dfbafefe0a24324f684b783d4eb575ca5d870017276",
+      "Actual": "776acc0060af6e29cdca8dfbafefe0a24324f684b783d4eb575ca5d870017276"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "tests/service-assurance-020.test.mjs",
+      "Status": "MATCH",
+      "Expected": "784158f34373e782cfd2ecf6b5461437184b69bd95be58b1fc65600919156a17",
+      "Actual": "784158f34373e782cfd2ecf6b5461437184b69bd95be58b1fc65600919156a17"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "tests/stock-control.test.mjs",
+      "Status": "MATCH",
+      "Expected": "d59653d36c3349b83156a18631425e0fb3f28ca616dcee27a9a71f72c7cf1410",
+      "Actual": "d59653d36c3349b83156a18631425e0fb3f28ca616dcee27a9a71f72c7cf1410"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "tests/storage.test.mjs",
+      "Status": "MATCH",
+      "Expected": "1d000d08bd89e04e6401e654697a7715cc76191bfffb6c707bdd59914ca53b23",
+      "Actual": "1d000d08bd89e04e6401e654697a7715cc76191bfffb6c707bdd59914ca53b23"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "tests/tray-040.test.mjs",
+      "Status": "MATCH",
+      "Expected": "c6561f92b51e919a6c073060472278adec94ad52ad027278de0a0c914fd19ce5",
+      "Actual": "c6561f92b51e919a6c073060472278adec94ad52ad027278de0a0c914fd19ce5"
+    },
+    {
+      "Manifest": "products\\fieldops\\SHA256SUMS.txt",
+      "File": "tests/work.test.mjs",
+      "Status": "MATCH",
+      "Expected": "efd21e2c8d9fc8eb7fdbb73ac91d2696626cace2ba1e49bfb671e1a05506043a",
+      "Actual": "efd21e2c8d9fc8eb7fdbb73ac91d2696626cace2ba1e49bfb671e1a05506043a"
+    }
+  ]
+}

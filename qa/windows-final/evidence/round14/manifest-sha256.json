@@ -1,0 +1,22 @@
+[
+  {
+    "file": "handbook-finance.txt",
+    "sha256": "248a3bd523deb9bbbf355edfed4e072e9d2e13ef72097c9f3df75251542d5c3a"
+  },
+  {
+    "file": "handbook-tests.txt",
+    "sha256": "674ef79f2ff075825a9d1dbd8fce32a4519ed2cf39b5e93e884f352b5e1f6961"
+  },
+  {
+    "file": "node-financial.txt",
+    "sha256": "83d32b4e656e5f01d2d336ebdace39e3c4c1d161ef9872928d966543fe89d61f"
+  },
+  {
+    "file": "packaged-privacy.json",
+    "sha256": "a825cc3af3058b895e753613a30395c99e5b0758e5f8d42378825902bd484915"
+  },
+  {
+    "file": "signatures.json",
+    "sha256": "4cca4e0fff337ac8b6ed7044d872c5f5594d950c38ecd02e11992928c8552b1d"
+  }
+]

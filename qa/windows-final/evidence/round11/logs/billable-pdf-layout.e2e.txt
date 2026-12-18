@@ -1,0 +1,10 @@
+Billable PDFs checked: 12 internal + 12 client + 1 empty. Client CSV checks included.
+✔ twelve native-layout PDF templates and client copies: pagination, amounts, branding and isolation (17121.3768ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18707.9722

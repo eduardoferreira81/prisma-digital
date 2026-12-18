@@ -1,0 +1,10 @@
+{"engine":"159.0.4402.55","platform":"win32","architecture":"x64","records":100000,"generateMs":464,"validateAndSaveIndexedDbMs":3210,"reloadDiagramMs":6393,"openPaginatedTimeMs":1279,"visibleRows":100}
+✔ 100,000 synthetic rows: real Chromium saves, reloads, aggregates, paginates and preserves IDs (16655.9537ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17956.1837

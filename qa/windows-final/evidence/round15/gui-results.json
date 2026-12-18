@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-17",
+  "environment": "Dell G7 Windows x64",
+  "evidenceType": "Inspeção visual e árvore de acessibilidade da sessão; verificações PowerShell locais",
+  "limitations": [
+    "Capturas da sessão não foram persistidas",
+    "Perfis de aplicativo preexistentes preservados; abertura opcional não acionada",
+    "Desinstalação silenciosa; assistente gráfico de desinstalação não testado",
+    "Sem teste de reputação de distribuição SmartScreen"
+  ],
+  "results": [
+    {
+      "product": "fieldops",
+      "setupSha256": "ee3a2df8dc4c7307c0960da7a47190c435db3417a4bf23db7a8d931f2730f8e9",
+      "procedure": [
+        "Abrir setup QA no Windows",
+        "Inspecionar tela inicial e acionar Install",
+        "Inspecionar progresso e Setup complete",
+        "Manter abertura opcional desmarcada e acionar Finish",
+        "Conferir identidade do app instalado e executar desinstalador /S",
+        "Verificar código de saída, diretório, registro e atalhos"
+      ],
+      "expected": "Assistente conclui e instalação de teste é removida",
+      "observed": {
+        "initial": true,
+        "progress": true,
+        "complete": true,
+        "finishClicked": true,
+        "optionalLaunchChecked": false,
+        "silentUninstallExit": 0,
+        "directoryPresentAfter": false,
+        "registryPresentAfter": false,
+        "desktopShortcutPresentAfter": false,
+        "startShortcutPresentAfter": false
+      },
+      "classification": "aprovado no escopo visual e remoção silenciosa",
+      "severity": null
+    },
+    {
+      "product": "changeorder",
+      "setupSha256": "00bdfd159b4219321048ad918b4ec1b5605531677d880a49cf2f864c0903c20f",
+      "procedure": [
+        "Abrir setup QA no Windows",
+        "Inspecionar tela inicial e acionar Install",
+        "Inspecionar progresso e Setup complete",
+        "Manter abertura opcional desmarcada e acionar Finish",
+        "Conferir identidade do app instalado e executar desinstalador /S",
+        "Verificar código de saída, diretório, registro e atalhos"
+      ],
+      "expected": "Assistente conclui e instalação de teste é removida",
+      "observed": {
+        "initial": true,
+        "progress": true,
+        "complete": true,
+        "finishClicked": true,
+        "optionalLaunchChecked": false,
+        "silentUninstallExit": 0,
+        "directoryPresentAfter": false,
+        "registryPresentAfter": false,
+        "desktopShortcutPresentAfter": false,
+        "startShortcutPresentAfter": false
+      },
+      "classification": "aprovado no escopo visual e remoção silenciosa",
+      "severity": null
+    },
+    {
+      "product": "billable",
+      "setupSha256": "37c5950480db9dc992ee4e8f0265824c40ad18f6f3f368fcf637d13879406f71",
+      "procedure": [
+        "Abrir setup QA no Windows",
+        "Inspecionar tela inicial e acionar Install",
+        "Inspecionar progresso e Setup complete",
+        "Manter abertura opcional desmarcada e acionar Finish",
+        "Conferir identidade do app instalado e executar desinstalador /S",
+        "Verificar código de saída, diretório, registro e atalhos"
+      ],
+      "expected": "Assistente conclui e instalação de teste é removida",
+      "observed": {
+        "initial": true,
+        "progress": true,
+        "complete": true,
+        "finishClicked": true,
+        "optionalLaunchChecked": false,
+        "silentUninstallExit": 0,
+        "directoryPresentAfter": false,
+        "registryPresentAfter": false,
+        "desktopShortcutPresentAfter": false,
+        "startShortcutPresentAfter": false
+      },
+      "classification": "aprovado no escopo visual e remoção silenciosa",
+      "severity": null
+    }
+  ]
+}

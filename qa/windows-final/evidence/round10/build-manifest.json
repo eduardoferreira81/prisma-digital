@@ -1,0 +1,37 @@
+{
+  "electron": "45.8.1",
+  "records": [
+    {
+      "product": "fieldops",
+      "setup": "Prisma-FieldOps-0.4.1-Setup-x64.exe",
+      "setupSha256": "ee3a2df8dc4c7307c0960da7a47190c435db3417a4bf23db7a8d931f2730f8e9",
+      "exeSha256": "746cfe979931d88c5f4ef6523647a43c083b0c5c0915bafd496768ea7a7d88c2",
+      "asarSha256": "4f39aad80ed3f47ad42545ccc22a91a6b0af01d05b875c198d2da402ca306e27",
+      "sourceCommit": "ba61fb1"
+    },
+    {
+      "product": "changeorder",
+      "setup": "Prisma-ChangeOrder-1.1.1-Setup-x64.exe",
+      "setupSha256": "00bdfd159b4219321048ad918b4ec1b5605531677d880a49cf2f864c0903c20f",
+      "exeSha256": "cbb7629365b56eaf94017805a09c333f5ed58a27a35990c0a0754dee2c209c0a",
+      "asarSha256": "084e93e46c0ad48d8e19ec8b210b47ef0900dfe282b651635279d2494d74c5cd",
+      "audit": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "sourceCommit": "9c23b15"
+    },
+    {
+      "product": "billable",
+      "setup": "Prisma-Billable-0.3.0-Setup-x64.exe",
+      "setupSha256": "37c5950480db9dc992ee4e8f0265824c40ad18f6f3f368fcf637d13879406f71",
+      "exeSha256": "163a9ab5b660ced61423f0b699cc3b14fe339dddff5895ce8fd0ffab4e75ed48",
+      "asarSha256": "9a79eaa8be791b0895cb60b562ad0d92cef4c6e3057e1226d15a644b957d9c4b",
+      "sourceCommit": "ba61fb1"
+    }
+  ]
+}

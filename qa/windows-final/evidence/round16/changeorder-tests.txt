@@ -1,0 +1,18 @@
+
+> prisma-changeorder-desktop@1.1.1 test
+> node --test test/*.test.cjs
+
+✔ NSIS inputs and outputs are anchored to the desktop project root (2.9365ms)
+✔ all marker checks address a file inside the program directory (1.088ms)
+✔ guided installer uses existing current-user scope and offers opt-in launch (1.2007ms)
+✔ only the fixed private host is an allowed app URL (4.4269ms)
+✔ bundled application and imports have expected mime and isolation headers (135.8153ms)
+✔ non-allowlisted files cannot be loaded by the private protocol (7.6494ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 460.2035

@@ -1,0 +1,9 @@
+✔ Billable appearance is immediate, profile-local, responsive to System and usable on every main screen (26492.1127ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27943.2439

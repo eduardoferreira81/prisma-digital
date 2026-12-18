@@ -1,0 +1,9 @@
+{
+  "electron": "45.8.1",
+  "success": true,
+  "reason": null,
+  "options": {
+    "silent": false,
+    "printBackground": true
+  }
+}

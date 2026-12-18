@@ -1,0 +1,47 @@
+✔ optional actual cost: exact signed variance and gross margin use approved completed revenue rather than collections (36.9877ms)
+✔ no completed margin for work still underway or cancelled, and no percentage on zero or absent revenue (2.5229ms)
+✔ workspace and verified archive distinguish absent, explicit null and zero, rejecting invalid minor-unit values (62.7376ms)
+✔ approval targets prioritize late, due today, upcoming, then aged undated records (9.791ms)
+✔ date validation preserves old records and new targets roundtrip with no extra rounding (52.9439ms)
+✔ monthly ledger keeps approval separate, signs reversals, excludes future dates and handles the new year (1.7595ms)
+✔ catalog CSV handles office dialects, embedded punctuation and decimals (8.7174ms)
+✔ CSV export safeguards formula-looking literals without breaking app round trip (4.7433ms)
+✔ catalog CSV is add-only, checks duplicates and never changes current inputs (6.686ms)
+✔ catalog CSV rejects migration ambiguity, corruption and over-capacity (8.0398ms)
+✔ catalog import validates allowed types, unique records, safe money and bounded lists (13.5394ms)
+✔ Money preserves every minor digit and distinguishes non-USD estimates (104.3626ms)
+✔ Financial calculations separate markup and equivalent margin (5.226ms)
+✔ Fractional line values round half up independently and reject overflow (0.7758ms)
+✔ Lifecycle rejects invalid transitions and enforces change order history (8.2129ms)
+✔ Approved value is a snapshot and remains unchanged after estimate edit (0.8419ms)
+✔ Partial invoices and receipts separate unbilled and outstanding, with final Billed gate (2.6729ms)
+✔ Imports reject invalid dates, missing relations, duplicate human references and broken base64 (2.2877ms)
+✔ Search includes related customer and line-item text; applies dates, amounts, status, and archive filters (2.0046ms)
+✔ Demo data validates, 8 statuses exist, and summary matches expected fixture values (4.1744ms)
+✔ Large synthetic dataset, 10,000 orders, validates and scopes results without orphaning records (278.7403ms)
+✔ Validating a legacy record fills omitted collection fields without mutating the input (1.0485ms)
+✔ approval age uses the last submission and never asserts a due date (1.0023ms)
+﹣ read a genuine 1.1.0 archive and round-trip it with 1.1.1 (2.5025ms) # SKIP
+✔ receipt correction is atomic, leaves original intact, updates outstanding, and can itself be reversed (24.2345ms)
+✔ already billed order can reopen work after receipt and billing reversals without altering lifecycle history (3.8487ms)
+✔ correction validates only final net balances and rejects overbilling, over-collection and blank reasons (4.677ms)
+✔ backup domain rules reject forged, reordered and repeated offsets without accepting a partial correction (4.5091ms)
+✔ only currently approved active scope changes the original contract value (74.4792ms)
+✔ workspace rejects malformed contract values and integer overflow before save (3.4123ms)
+✔ binary backup preserves optional original contract without synthesizing one on old projects (27.4164ms)
+✔ backup round-trips a fixture and rejects conflicting format, version, checksum and unsafe keys (40.814ms)
+✔ validated photo and text cannot be replaced by content with a false MIME type (13.7873ms)
+✔ maximum-size legacy JSON remains readable, with precise timestamp accounting (27538.0609ms)
+✔ raw attachment size rejects 5 MiB + 1 even when the encoded length is unchanged (218.4311ms)
+✔ non-JSON and unsafe workspace values cannot be accepted for future export (9.1447ms)
+✔ CSV escapes quotation, multiline fields and spreadsheet formulas (1.4405ms)
+﹣ real-browser IndexedDB reload, conflict, simultaneous writes and clean-profile attachment restore (1.8136ms) # SKIP
+✔ scalable backup rejects a changed attachment, truncated file, trailing bytes, malformed header and accepts legacy JSON (31.5354ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 2
+ℹ todo 0
+ℹ duration_ms 28575.8935

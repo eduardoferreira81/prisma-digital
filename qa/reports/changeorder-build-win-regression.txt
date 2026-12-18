@@ -1,0 +1,47 @@
+
+> prisma-changeorder-desktop@1.1.1 build:win
+> node build-windows.cjs
+
+  • electron-builder  version=26.18.0 os=10.0.19045
+  • loaded configuration  file=package.json ("build" field)
+  • skipped dependencies rebuild  reason=npmRebuild is set to false
+  • packaging       platform=win32 arch=x64 electron=45.7.0 appOutDir=out\win-unpacked
+  • using custom electronDist zip file  zipFile=C:\PrismaDigital\QA\Packages\electron-v45.7.0-win32-x64.zip
+  • searching for node modules  pm=npm searchDir=C:\PrismaDigital\QA\Work\prisma-digital-lf\products\changeorder\desktop
+  • no node modules found in collection, trying next search directory  pm=npm searchDir=C:\PrismaDigital\QA\Work\prisma-digital-lf\products\changeorder\desktop
+  • searching for node modules  pm=traversal searchDir=C:\PrismaDigital\QA\Work\prisma-digital-lf\products\changeorder\desktop
+  • using manual traversal of node_modules to build dependency tree
+  • no node modules found in collection, trying next search directory  pm=traversal searchDir=C:\PrismaDigital\QA\Work\prisma-digital-lf\products\changeorder\desktop
+  • no node modules returned while searching directories  searchDirectories=[""]
+  • updating asar integrity executable resource  executablePath=out\win-unpacked\Prisma ChangeOrder.exe
+  • executing @electron/fuses  electronPath=out\win-unpacked\Prisma ChangeOrder.exe
+  • file signing skipped via signExecutable configuration  file=out\win-unpacked\Prisma ChangeOrder.exe
+MakeNSIS v3.12 - Copyright 1999-2026 Contributors
+See the file COPYING for license details.
+Credits can be found in the Users Manual.
+
+Command line defined: "APP_VERSION=1.1.1"
+Command line defined: "PROJECT_DIR=C:\PrismaDigital\QA\Work\prisma-digital-lf\products\changeorder\desktop"
+Command line defined: "PAYLOAD=C:\PrismaDigital\QA\Work\prisma-digital-lf\products\changeorder\desktop\out\win-unpacked"
+Command line defined: "OUTPUT=C:\PrismaDigital\QA\Work\prisma-digital-lf\products\changeorder\desktop\out\Prisma-ChangeOrder-installer.pending.exe"
+Processing config: <profile-redacted>\AppData\Local\electron-builder\Cache\nsis@1.2.1\nsis-bundle-3.12-wfwns\windows\nsisconf.nsh
+Processing script file: "installer/setup.nsi" (ACP)
+
+Processed 1 file, writing output (x86-unicode):
+
+Output: "C:\PrismaDigital\QA\Work\prisma-digital-lf\products\changeorder\desktop\out\Prisma-ChangeOrder-installer.pending.exe"
+Install: 1 page (64 bytes), 1 section (16408 bytes), 167 instructions (4676 bytes), 145 strings (6158 bytes), 1 language table (198 bytes).
+Uninstall: 2 pages (192 bytes), 1 section (16408 bytes), 62 instructions (1736 bytes), 79 strings (3476 bytes), 1 language table (222 bytes).
+
+Using lzma (compress whole) compression.
+
+EXE header size:              165376 / 38912 bytes
+Install code:                          (27896 bytes)
+Install data:                          (324847424 bytes)
+Uninstall code+data:                   (162161 bytes)
+Compressed data:           108328969 / 325037481 bytes
+CRC (0xA6A471BE):                  4 / 4 bytes
+
+Total size:                108494349 / 325076397 bytes (33.3%)
+Unsigned offline installer: C:\PrismaDigital\QA\Work\prisma-digital-lf\products\changeorder\desktop\out\Prisma-ChangeOrder-1.1.1-Setup-x64.exe
+

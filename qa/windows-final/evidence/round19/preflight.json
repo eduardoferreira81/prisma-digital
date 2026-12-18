@@ -1,0 +1,21 @@
+{
+  "verifiedSetups": [
+    {
+      "setupSha256": "ee3a2df8dc4c7307c0960da7a47190c435db3417a4bf23db7a8d931f2730f8e9",
+      "product": "fieldops",
+      "status": "verified, not installed"
+    },
+    {
+      "setupSha256": "00bdfd159b4219321048ad918b4ec1b5605531677d880a49cf2f864c0903c20f",
+      "product": "changeorder",
+      "status": "verified, not installed"
+    },
+    {
+      "setupSha256": "37c5950480db9dc992ee4e8f0265824c40ad18f6f3f368fcf637d13879406f71",
+      "product": "billable",
+      "status": "verified, not installed"
+    }
+  ],
+  "negativeFixture": "Modified setup rejected before installation",
+  "installationExecuted": false
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "file": "billable-0.png",
+    "sha256": "15aa2f6d3451d0b2d9b09ca6f2667b38967a7ff52b99a00341c9ae98ab4fdda6"
+  },
+  {
+    "file": "billable-browser-tests.txt",
+    "sha256": "fbf1a03e20a3177b02fd76d5e948a5d5a6d7258273f5b6d718512d8c0329ecac"
+  },
+  {
+    "file": "billable-displays.json",
+    "sha256": "9cd0442fd88580610dd240821a0e5f8674e3e44a4669fd2296fe7f27ab1d2d95"
+  },
+  {
+    "file": "billable-node-tests.txt",
+    "sha256": "6b415d25ac7ee46b773b1321c5f750274c64df1272365bbea6c527e6303fdff7"
+  },
+  {
+    "file": "billable-npm-audit.json",
+    "sha256": "a948b1d51589fc904b346840d5b80ae70d6f056b5ab28c5404750118c5c6db65"
+  },
+  {
+    "file": "billable-startup.json",
+    "sha256": "08b7358c8f6d88b3b39076855cccb19058d325045357d37345f9154209d411c7"
+  },
+  {
+    "file": "build-manifest.json",
+    "sha256": "2a6f295e0fd3cf652fbe59784640a9f1d8cf167c4d9fa90d128ea21dff51343b"
+  },
+  {
+    "file": "changeorder-0.png",
+    "sha256": "a8c06faeb61831509d972a506d9b54643a342fcd2506fd2e808ea23c7f43b3ca"
+  },
+  {
+    "file": "changeorder-browser-tests.txt",
+    "sha256": "3f77c53c2a38917dd5c10eaa9989e70be7514064febfc2b2f22f1d7e9f7840f7"
+  },
+  {
+    "file": "changeorder-displays.json",
+    "sha256": "8caa23e88240045c8f73ead0c07eec042f11d6f9574f6c74a999a8fc0657812d"
+  },
+  {
+    "file": "changeorder-node-tests.txt",
+    "sha256": "69566201c38303f56ba36e23b573059897648023da96f0bf32fa58f9d78c671a"
+  },
+  {
+    "file": "changeorder-npm-audit.json",
+    "sha256": "a948b1d51589fc904b346840d5b80ae70d6f056b5ab28c5404750118c5c6db65"
+  },
+  {
+    "file": "changeorder-startup.json",
+    "sha256": "55a510c161796c5eb4138306629ffd67ef540f216d20cdd3ddd6159ad2cfd19a"
+  },
+  {
+    "file": "fieldops-0.png",
+    "sha256": "5774caa4382940762ca074ea8a282430e5f74829349af5dc00187080954a215d"
+  },
+  {
+    "file": "fieldops-displays.json",
+    "sha256": "baaf7a51d19b2387421375ab171a83edfbac443868866d422ff6f506d9fbd796"
+  },
+  {
+    "file": "fieldops-node-tests.txt",
+    "sha256": "416cac42e75e20df52a9f90751ccb6cd4bf0e87ee3128deaa91e2f6b4c17f826"
+  },
+  {
+    "file": "fieldops-npm-audit.json",
+    "sha256": "a948b1d51589fc904b346840d5b80ae70d6f056b5ab28c5404750118c5c6db65"
+  },
+  {
+    "file": "fieldops-startup.json",
+    "sha256": "0c31483a4af0449d5b80ea6ea2fe7bf6768eedb4aff99d596a8f5357554e4bb7"
+  },
+  {
+    "file": "fieldops-tray.json",
+    "sha256": "36485f7e94485eb0657d5c35938c321fbe847cbbda230bbf6f68f21e956edeea"
+  },
+  {
+    "file": "native-install.json",
+    "sha256": "92285357880f824bcee8613b485f13ae0f5f270a36b10e1f6cee7a49c2927a4e"
+  },
+  {
+    "file": "setup-payloads.json",
+    "sha256": "b90a7633a2ddd7660c7bdd843eb481ba06569f064abef81adbfb8bc9107b238a"
+  },
+  {
+    "file": "signatures.json",
+    "sha256": "de6b471ae36d459762775c92d15392bd20fd7a55c2aea141d7111142e50c45ed"
+  }
+]

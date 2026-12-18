@@ -1,0 +1,8 @@
+PASS pricing baseline contribution=11.0 break-even=8 result=80.0
+PASS pricing percentage contribution=10.40 break-even=9 result=71.00
+PASS pricing zero contribution=11.0 break-even=0 result=0.0
+PASS pricing decimal contribution=10.61029 break-even=2 result=61.92203
+PASS pricing extreme contribution=666699.0000 break-even=1500 result=65669900000.0000
+PASS pricing negative and empty inputs blocked
+PASS overhead 6100, hourly 30.5, break-even 15250
+PASS overhead zero, negative, partial empty and extreme cases

@@ -1,0 +1,13 @@
+Chromium 159.0.4402.55 : local app journey, offline screen changes and backup verified; no remote requests.
+✔ Billable real UI: demo, timer recovery, rate lock, bills, receipts, CSV, PDF and private backup (12724.5446ms)
+Long Chromium PDF: 5 pages, 140 source rows, repeated table headings verified.
+✔ Billable report PDF: repeated headings, 140 rows, first and final data at large page count (4082.7332ms)
+✔ all twelve report selectors render with fictitious data; billing status is filterable (4147.7768ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21873.3974

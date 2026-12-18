@@ -1,0 +1,9 @@
+✔ Screen matrix: six viewport/scale cases, all ten areas, no page overflow and intact financial cells (11614.9433ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13093.2559
