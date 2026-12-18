@@ -1,0 +1,26 @@
+[
+  {
+    "product": "fieldops",
+    "setupSha256": "ee3a2df8dc4c7307c0960da7a47190c435db3417a4bf23db7a8d931f2730f8e9",
+    "launchTarget": "app/Prisma FieldOps 0.4.1 QA.exe",
+    "exeSha256": "746cfe979931d88c5f4ef6523647a43c083b0c5c0915bafd496768ea7a7d88c2",
+    "defaultChecked": false,
+    "launchExecuted": false
+  },
+  {
+    "product": "changeorder",
+    "setupSha256": "00bdfd159b4219321048ad918b4ec1b5605531677d880a49cf2f864c0903c20f",
+    "launchTarget": "app/Prisma ChangeOrder.exe",
+    "exeSha256": "cbb7629365b56eaf94017805a09c333f5ed58a27a35990c0a0754dee2c209c0a",
+    "defaultChecked": false,
+    "launchExecuted": false
+  },
+  {
+    "product": "billable",
+    "setupSha256": "37c5950480db9dc992ee4e8f0265824c40ad18f6f3f368fcf637d13879406f71",
+    "launchTarget": "app/Prisma Billable.exe",
+    "exeSha256": "163a9ab5b660ced61423f0b699cc3b14fe339dddff5895ce8fd0ffab4e75ed48",
+    "defaultChecked": false,
+    "launchExecuted": false
+  }
+]

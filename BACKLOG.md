@@ -31,7 +31,7 @@ As aprovações técnicas valem para os builds locais identificados no relatóri
 |---|---|---|
 | QA-01 | FieldOps, bandeja | Janela e Tray nativos, menu, restauração e callback de saída passaram na rodada 8. Falta inspeção visual do ícone e clique no shell; a árvore de acessibilidade confirmou os itens do menu. |
 | QA-05 | Capturas dos assistentes | Renderers atuais capturados e inspecionados em 100%, 125% e 150% nativos nas rodadas 8 e 9. Telas iniciais dos assistentes inspecionadas em 150%. Progresso e conclusão foram inspecionados na rodada 15 na escala da sessão, sem capturas persistidas. Progresso e conclusão em 150% seguem sem verificação. |
-| QA-08 | Abertura opcional e reputação | Os três instaladores atuais passaram na instalação e remoção silenciosa e os ASARs iniciaram em perfis novos. Os assistentes gráficos atuais concluíram na rodada 15. Falta testar seus checkboxes com os EXEs instalados em perfil isolado. Não houve aviso SmartScreen na sessão; reputação de distribuição segue não comprovada. |
+| QA-08 | Abertura opcional e reputação | Os três instaladores atuais passaram na instalação e remoção silenciosa e os ASARs iniciaram em perfis novos. Os assistentes gráficos atuais concluíram na rodada 15. A [rodada 22](qa/windows-final/RODADA-22-2026-12-18.md) conferiu os destinos e hashes dos EXEs; falta acionar os checkboxes em perfil isolado. Não houve aviso SmartScreen na sessão; reputação de distribuição segue não comprovada. |
 
 Migração e reversão entre versões históricas foram dispensadas pelo proprietário.
 Não repetir cenários aprovados sem mudança relevante de código ou pacote.
@@ -52,4 +52,3 @@ Não repetir cenários aprovados sem mudança relevante de código ou pacote.
 Ao concluir um item, registrar ID, commit, ambiente, hashes, procedimento,
 resultado e referência de evidência sanitizada no histórico. Preservar versões
 congeladas e arquivos privados fora do Git.
-
