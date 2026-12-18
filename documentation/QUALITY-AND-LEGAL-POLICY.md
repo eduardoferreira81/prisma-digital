@@ -45,7 +45,12 @@ Before commercial publication, document:
 3. independent calculation and tool validation;
 4. functional, security and privacy testing;
 5. editorial and accessibility review;
-6. jurisdiction-specific legal review by qualified counsel;
+6. documented jurisdiction-specific risk review, including applicable laws,
+   unresolved issues and the owner's decision on residual risk;
 7. known limitations, remediation and residual risks.
 
-AI-generated review alone does not constitute legal approval. No product is approved for release solely because it builds, installs or passes automated tests.
+An AI-assisted review is informational and does not constitute a lawyer's
+opinion or legal certification. Seek qualified counsel when available or
+required, especially for concrete disputes or new markets. The owner may
+record a decision after reviewing the documented limitations. No product is
+approved solely because it builds, installs or passes automated tests.
