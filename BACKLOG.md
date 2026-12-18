@@ -21,11 +21,13 @@ As aprovações técnicas valem para os builds locais identificados no relatóri
 | ID | Escopo | Trabalho | Critério de conclusão |
 |---|---|---|---|
 | LEG-01 | Handbook | Triagem documental Brasil e EUA concluída. | [Riscos e fontes](documentation/REVISAO-RISCOS-BR-EUA-2026-12-18.md) registrados. Titular deve decidir sobre riscos residuais de direitos, capa e similaridade. Sem parecer de advogado. |
-| LEG-02 | Produtos | Triagem de marca, licenças, privacidade e oferta concluída no escopo documentado. | [Busca preliminar](documentation/BUSCA-MARCAS-2026-12-18.md) encontrou FIELDOPS ativo para software no Brasil e EUA. Decidir nome e aprofundar a busca. [Minutas e checklist](documentation/CHECKLIST-COMERCIAL-PRIVACIDADE.md) preparados. Identificar vendedor, definir termos do checkout e registrar riscos. Outros países exigem análise própria. |
+| LEG-02 | Produtos | Triagem de marca, licenças, privacidade e oferta concluída no escopo documentado. | [Busca preliminar](documentation/BUSCA-MARCAS-2026-12-18.md) encontrou FIELDOPS ativo para software no Brasil e EUA. Nome alternativo CairnDispatch escolhido; [triagem e limites](documentation/RENOMEACAO-CAIRNDISPATCH-2026-12-18.md). [Minutas e checklist](documentation/CHECKLIST-COMERCIAL-PRIVACIDADE.md) preparados. Identificar vendedor, definir termos do checkout e registrar riscos. Outros países exigem análise própria. |
 | QA-06 | Apps | Decidir assinatura dos instaladores. | Os três estão sem Authenticode. Nenhum certificado de assinatura foi encontrado no usuário local. Assinar com certificado autorizado e retestar hashes, ou registrar decisão do responsável sobre distribuição sem assinatura. SmartScreen depende de reputação e ambiente. |
 | REL-01 | Todos | Decisão comercial por produto. | Registrar hashes finais, riscos aceitos e aprovação do responsável. Nenhuma publicação automática. |
 
 A [revisão independente de marca](documentation/REVISAO-NAO-MARCAS-2026-12-18.md) registra uma correção editorial no aviso NSIS do FieldOps para o próximo build. O pacote congelado permanece intacto.
+
+A candidata CairnDispatch exige instalação gráfica e abertura empacotada no Windows. Ver [renomeação](documentation/RENOMEACAO-CAIRNDISPATCH-2026-12-18.md).
 
 ## Verificações Windows ainda sem evidência completa
 

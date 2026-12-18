@@ -18,7 +18,7 @@
 
 | Produto | USD de pesquisa anterior | USD sugerido quando ausente | BRL futuro |
 |---|---|---|---|
-| FieldOps | 39,90, hipótese de benchmark | — | 199,90 |
+| CairnDispatch (antes FieldOps) | 39,90, hipótese de benchmark | — | 199,90 |
 | ChangeOrder | 29,90, hipótese de benchmark | — | 149,90 |
 | Billable | Não localizado como preço aprovado | 19,90 | 99,90 |
 | Maker Profit Kit | Não localizado como preço aprovado | 14,90 | 79,90 |
