@@ -4,6 +4,21 @@ Nome escolhido para a candidata privada 0.4.1 QA. O projeto original e seus
 instaladores congelados foram preservados. O novo fonte está em
 `products/cairndispatch`.
 
+## Correção posterior da identidade visual
+
+Por orientação do titular, o logo original da Prisma Digital foi restaurado na
+interface, nos relatórios e nos ícones e imagens do instalador. O nome do produto
+continua CairnDispatch. O ícone criado na primeira candidata foi descartado do
+fonte. A nova candidata local é
+`CairnDispatch-0.4.1-LogoRestored-Setup-x64.exe`, SHA-256
+`9d9565adccff2d5d3d954311f920a5513ce94e3fd03dccf7056ce68a14859bc9`.
+Os hashes do PNG e ICO restaurados correspondem aos originais. A extração 7-Zip,
+os 42 arquivos web e os controles de integridade passaram na nova candidata.
+A evidência e o hash abaixo referem-se à candidata anterior.
+
+A validação gráfica da nova candidata permanece pendente. A assinatura
+Authenticode continua ausente. Não foi contratado serviço de assinatura.
+
 ## Triagem de nome
 
 Em 18/12/2026, a busca pública de marcas nominativas no
